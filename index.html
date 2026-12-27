@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP and UDP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP and HTTPS. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=1b974f6b">
+<link rel="stylesheet" href="site.css?v=f51f4c3d">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -526,9 +526,53 @@
 <div class="quiz" id="udp-quiz"></div>
 <div class="end"><p><b>Remember:</b> TCP is for things that must be complete. UDP is for things that must be on time.</p><a class="go" href="#home">Open the course map</a></div>
 </div></section></main>
+<main id="http" hidden>
+<section class="band alt" id="http-what" data-t="What"><div class="in">
+<h1>HTTP and HTTPS</h1><p class="lead">The connection to the website is open. But how do you ask for a page? With HTTP, the language that browsers and web servers speak. The letters stand for Hypertext Transfer Protocol, and the S in HTTPS stands for Secure.</p>
+<h2 class="gap">Think of ordering in a restaurant</h2>
+<p class="lead">You tell the waiter what you want. The waiter goes to the kitchen and comes back, either with your dish or with a short answer such as “we do not have that”.</p>
+<div class="who" id="http-cast"></div>
+<div class="note"><h3>Who does what?</h3><p>HTTP only decides what is said. TCP makes sure that it arrives complete, IP finds the way, and in HTTPS, TLS does the encryption. TLS has its own lesson, right after this one.</p></div>
+</div></section>
+
+<section class="band" id="http-watch" data-t="Watch"><div class="in">
+<h2>Watch a request, first open, then encrypted</h2><p class="lead">You visit the website of a restaurant. Later you log in, and somebody is listening on the way.</p>
+<div class="stage"><div><svg class="scene" id="http-scene" role="img" aria-label="A browser asks a server for a page and gets it. A stranger in the middle can read a login sent with HTTP, but not the same login sent with HTTPS"></svg>
+<div class="msgs"><div class="msg" id="http-msg"></div><div class="msg" id="http-line"></div></div></div>
+<div><div class="cap" id="http-cap" aria-live="polite"></div>
+<input type="range" id="http-scrub" min="0" max="5" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="http-back">Back</button><button id="http-play" class="go">Play</button><button id="http-next">Next</button></div>
+<div class="speed"><label for="http-speed">Speed</label><select id="http-speed"><option value="13000">Slow</option><option value="9500" selected>Normal</option><option value="6000">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="http-methods" data-t="Methods"><div class="in"><h2>The method says what should happen</h2>
+<p class="lead">The restaurant keeps a list of booked tables. Choose a method and see what it does to the list.</p>
+<div class="view" id="http-verbs"></div><div class="nlist sign wide" id="http-tables"></div><p class="exp" id="http-verb" aria-live="polite"></p></div></section>
+
+<section class="band" id="http-status" data-t="Codes"><div class="in"><h2>Status codes: the short answer</h2>
+<p class="lead">You have surely seen one of them. The first digit already tells you most: 2 means it worked, 3 means look somewhere else, 4 means a problem with your request, 5 means a problem on the server.</p>
+<div class="view" id="http-codes"></div><div class="code" id="http-code" aria-live="polite"></div></div></section>
+
+<section class="band alt" id="http-safe" data-t="The S"><div class="in"><h2>What does the S change?</h2>
+<p class="lead">Requests, methods and codes stay the same. HTTPS only wraps them, so nobody on the way can look inside.</p>
+<div class="vs wide3"><div class="hd"><span></span><h3>HTTP</h3><h3>HTTPS</h3></div>
+<div><strong>Can others on the way read it?</strong><p><b>Yes, everything</b></p><p><b>No</b></p></div>
+<div><strong>Can others change it without being noticed?</strong><p><b>Yes</b></p><p><b>No</b></p></div>
+<div><strong>Which port?</strong><p><b>80</b></p><p><b>443</b></p></div>
+<div><strong>What does the browser show?</strong><p><b>“Not secure”</b></p><p><b>No warning</b></p></div></div>
+<div class="note"><h3>HTTPS does not mean that a website is honest</h3><p>It means that your connection is private and that you really reached the name in the address bar. A fake shop or a phishing page can use HTTPS too. So always read the name itself: examp1e.com, with the number 1, is not example.com.</p></div></div></section>
+
+<section class="band cream" id="http-practice" data-t="Practice"><div class="in"><h2>Your turn: be the web server</h2>
+<p class="lead">Requests are coming in. Look at your pages and answer with the right status code.</p>
+<div class="game"><div><p class="big ask2" id="http-q"></p><div class="codes" id="http-opt"></div><p class="hint" id="http-hint" aria-live="polite"></p><button id="http-again">Start again</button></div><div class="nlist" id="http-list"></div></div></div></section>
+
+<section class="band" id="http-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="http-quiz"></div>
+<div class="end"><p><b>Remember:</b> your browser sends a request, and the server answers with a status code and the page. HTTPS is the same, but nobody on the way can read it.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section></main>
 <footer class="band"><div class="in"><p>© 2026 Lorenc Çala</p></div></footer>
 
-<script src="common.js?v=f7a29685"></script>
+<script src="common.js?v=46969bcf"></script>
 <script src="map.js?v=0ae1e959"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
@@ -544,5 +588,6 @@
 <script src="switch.js?v=458ca293"></script>
 <script src="tcp.js?v=fbc73d1d"></script>
 <script src="udp.js?v=0ba83cc1"></script>
+<script src="http.js?v=f6fab059"></script>
 <script>start()</script>
 </body></html>
