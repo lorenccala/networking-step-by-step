@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP and switches. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches and TCP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=f305aca5">
+<link rel="stylesheet" href="site.css?v=6eab1e84">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -452,9 +452,47 @@
 <div class="quiz" id="switch-quiz"></div>
 <div class="end"><p><b>Remember:</b> a switch learns which device is at which socket. Then it sends each envelope only to the right one.</p><a class="go" href="#home">Open the course map</a></div>
 </div></section></main>
+<main id="tcp" hidden>
+<section class="band alt" id="tcp-what" data-t="What"><div class="in">
+<h1>TCP</h1><p class="lead">Packets can get lost or arrive in the wrong order. So why does a downloaded file still work? Because TCP checks every piece and repairs what is missing. The letters stand for Transmission Control Protocol.</p>
+<h2 class="gap">Think of reading a text to a friend on the phone</h2>
+<p class="lead">First you say hello and check that you hear each other. Then you read sentence by sentence, and your friend says “got it”. If the line crackles, you say that sentence again.</p>
+<div class="who" id="tcp-cast"></div>
+<div class="note"><h3>Is TCP a device?</h3><p>No, it is a set of rules. A program inside your laptop and a program inside the server both follow them. The routers in between know nothing about it. They only pass packets on.</p></div>
+</div></section>
+
+<section class="band" id="tcp-watch" data-t="Watch"><div class="in">
+<h2>Watch a message arrive, even with a problem</h2><p class="lead">The message is “Please do not wait”, cut into four pieces. One of them will get lost.</p>
+<div class="stage"><div><svg class="scene" id="tcp-scene" role="img" aria-label="A laptop and a server greet each other with three messages. Then four numbered pieces are sent. Piece 3 gets lost and is sent again"></svg>
+<p class="lab">The three greetings</p><ol class="hs" id="tcp-hs"></ol>
+<p class="lab">On the server’s desk</p><ol class="hs tray" id="tcp-tray"></ol><p class="lab" id="tcp-read" aria-live="polite"></p></div>
+<div><div class="cap" id="tcp-cap" aria-live="polite"></div>
+<input type="range" id="tcp-scrub" min="0" max="7" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="tcp-back">Back</button><button id="tcp-play" class="go">Play</button><button id="tcp-next">Next</button></div>
+<div class="speed"><label for="tcp-speed">Speed</label><select id="tcp-speed"><option value="12500">Slow</option><option value="9000" selected>Normal</option><option value="5600">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="tcp-pace" data-t="Speed"><div class="in"><h2>TCP also finds the right speed</h2>
+<p class="lead">On the phone, you read faster or slower depending on your friend and on the line. TCP does the same. Choose a situation.</p>
+<div class="view" id="tcp-pick"></div><div class="slots flow" id="tcp-flow" style="margin-top:18px"></div><p class="nums" id="tcp-many"></p><p class="exp" id="tcp-why" aria-live="polite"></p></div></section>
+
+<section class="band" id="tcp-use" data-t="When"><div class="in"><h2>When is TCP the right choice?</h2>
+<p class="lead">Checking everything takes a little time. It is worth it whenever something must arrive complete.</p>
+<div class="two"><div style="--c:var(--l4)"><h3>Good for</h3><p>Websites, emails, file downloads, online banking and databases. One missing piece would be a real problem.</p></div><div style="--c:var(--l1)"><h3>The price</h3><p>Three greetings before the first piece, a confirmation for what arrives, and waiting when something gets lost.</p></div></div>
+<div class="why"><div><h3>You know these numbers</h3><p>In the Packets lesson, each packet had a piece number. That number comes from TCP.</p></div><div><h3>Ending the call</h3><p>When everything has arrived, both sides also say goodbye, and the connection is closed.</p></div><div><h3>See it yourself</h3><p>Open a command window and type <b>netstat -n</b>. Every line marked TCP is a connection of your computer.</p></div></div></div></section>
+
+<section class="band cream" id="tcp-practice" data-t="Practice"><div class="in"><h2>Your turn: be the server</h2>
+<p class="lead">A laptop wants to send you a message. Decide how you answer each time.</p>
+<div class="game"><div><p class="big ask2" id="tcp-q"></p><div class="books one" id="tcp-opt"></div><p class="hint" id="tcp-hint" aria-live="polite"></p><button id="tcp-again">Start again</button></div><div class="nlist sock" id="tcp-list"></div></div></div></section>
+
+<section class="band" id="tcp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="tcp-quiz"></div>
+<div class="end"><p><b>Remember:</b> TCP says hello first, numbers every piece, waits for “got it”, and sends again what is lost.</p><a class="go" href="#home">Open the course map</a></div>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: TCP really counts bytes, not pieces, and an ACK names the next byte it is waiting for.</p>
+</div></section></main>
 <footer class="band"><div class="in"><p>Created by Lorenc Çala. Built with Claude.</p></div></footer>
 
-<script src="common.js?v=e3d528d4"></script>
+<script src="common.js?v=9962d4ba"></script>
 <script src="map.js?v=0ae1e959"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
@@ -468,5 +506,6 @@
 <script src="mac.js?v=aa7b7eb7"></script>
 <script src="arp.js?v=efac6d8f"></script>
 <script src="switch.js?v=458ca293"></script>
+<script src="tcp.js?v=fbc73d1d"></script>
 <script>start()</script>
 </body></html>
