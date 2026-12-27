@@ -2,6 +2,8 @@
 
 An animated course that explains computer networking to beginners, in plain language.
 
+The course opens on a map: one road through all 20 topics, with layers to switch on (Addresses, Devices, Conversation, Protection) and lines between topics that belong together.
+
 Each lesson has a short explanation with an everyday comparison, a step-by-step animation, a hands-on exercise and a quick quiz. It works on computers, tablets and phones.
 
 ## Lessons
@@ -37,7 +39,8 @@ Download the repository and open `index.html` in a browser. There is nothing to 
 
 - `index.html`: the text of all lessons
 - `site.css`: the design
-- `common.js`: icons, step player, quiz and course map
+- `common.js`: icons, step player, quiz and lesson order
+- `map.js`: the home page map
 - One script per lesson: `osi.js`, `packets.js`, `ip.js`, `router.js`, `dns.js`, `ports.js`, `nat.js`, `subnet.js`, `dhcp.js`
 
 To add a lesson, write its section in `index.html` and its script, then give it an id in the `PATH` list in `common.js`.

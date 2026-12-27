@@ -2,14 +2,26 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="claude:search" content="An animated beginner course on computer networking, with lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting and DHCP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. Light page with flat black icons, metro-style routes and a transit-map course menu.">
+<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting and DHCP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. Light page with flat black icons and a yellow road.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="site.css">
 </head><body>
-<header><b>Networking step by step</b>
+<header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
-<button class="go openmap" id="open">Course map</button></header>
-<main id="osi">
+<a class="go" id="open" href="#home">Course map</a></header>
+<main id="home">
+<div class="band alt" id="intro"><div class="in"><div>
+<h1>Networking step by step</h1>
+<p class="lead">You click a link and a web page appears. This map shows everything that happens in between: one road, 20 stops, one topic at each stop.</p>
+<div id="go-on"></div></div>
+<div class="legend"><h2>Legend</h2><ul>
+<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 15h64" stroke="#1b1a1d" stroke-width="26"/><path d="M0 15h64" stroke="var(--sun)" stroke-width="19"/></svg>Open road: lessons you can take now</li>
+<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 15h64" stroke="#1b1a1d" stroke-width="26" stroke-dasharray="8 6"/><path d="M0 15h64" stroke="#f7f6f3" stroke-width="20"/></svg>Planned road: coming soon</li>
+<li><svg viewBox="0 0 64 30" aria-hidden="true"><circle cx="32" cy="15" r="14" fill="#1b1a1d"/><path d="M25 15l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Black stop: lesson done</li></ul></div></div></div>
+<div id="tools"><div class="in"><div id="layers-on" role="group" aria-label="Map layers"></div><p id="map-say" aria-live="polite"></p></div></div>
+<div id="town"><svg id="land" aria-hidden="true"></svg><ol id="stops"></ol></div>
+</main>
+<main id="osi" hidden>
 <section class="band" id="watch" data-t="Watch"><div class="in">
 <h1>The OSI model</h1>
 <p class="lead">How does a message get from your laptop to a server? It goes through seven layers, one after another, and cannot skip any. Step through and watch.</p>
@@ -326,10 +338,8 @@
 </div></section></main>
 <footer class="band"><div class="in"><p>Created by Lorenc Çala. Built with Claude.</p></div></footer>
 
-<dialog id="menu" aria-labelledby="mh"><div class="band"><div class="in"><div class="mt"><h2 id="mh">Course map</h2><button class="go" id="close">Close</button></div>
-<p class="lead">20 lessons, in order. Start at 1 and follow the numbers.</p><div id="go-on"></div><ol id="lines"></ol></div></div></dialog>
-
 <script src="common.js"></script>
+<script src="map.js"></script>
 <script src="osi.js"></script>
 <script src="packets.js"></script>
 <script src="ip.js"></script>

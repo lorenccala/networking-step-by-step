@@ -39,32 +39,30 @@ function makeQuiz(el,Q,st,save){
  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.ans[b.dataset.i]=+b.dataset.k;save();draw();$(b.id).focus({preventScroll:true})};
  draw()}
 
-// Course map: 20 lessons in one fixed order. This list decides lesson numbers, "next lesson" links and the start page.
+// The course: 20 lessons in one fixed order. This list decides lesson numbers, "next lesson" links and the road on the map (map.js).
 // Each lesson: name, short explanation, id of its <main> once it is built.
 const PATH=[['OSI model','Which steps does a message go through?','osi'],['Packets','Why is it cut into small pieces?','packets'],['IP addresses','How do machines find each other?','ip'],['Router','Which way to the website?','router'],['DNS','How does a name become an address?','dns'],
 ['Ports','Which program should get it?','ports'],['NAT','How do many devices share one address?','nat'],['Subnetting','How do I split a big network?','subnet'],['DHCP','Who gives my laptop its address?','dhcp'],['MAC addresses','How do nearby devices know each other?'],
 ['ARP','Who has this address?'],['Switch','How does it reach only one device?'],['TCP','What if something gets lost?'],['UDP','What if speed matters more?'],['HTTP and HTTPS','How do I ask for a page?'],
 ['TLS','How does it stay private?'],['Firewalls','Who may come in?'],['VPN','How do I work safely from outside?'],['Proxies','Who can speak on my behalf?'],['Load balancers','How do many servers share the work?']].map((l,i)=>({name:l[0],about:l[1],id:l[2],no:i+1}));
 const BUILT=PATH.filter(l=>l.id);
-let here=BUILT[0].id;
 function start(){
- const menu=$('menu'),mains=[...document.querySelectorAll('main')],nav=document.querySelector('header nav');
+ const mains=[...document.querySelectorAll('main')],nav=document.querySelector('header nav');
+ let here='';
  const halt=()=>Object.values(lessons).forEach(l=>l.stop());
- // in every lesson: where it sits on the path, and what comes next
+ // in every lesson: where it sits on the road, and what comes next
  BUILT.forEach((l,i)=>{const m=$(l.id),n=BUILT[i+1],b=m.querySelector('.end').lastElementChild;
   m.querySelector('h1').insertAdjacentHTML('beforebegin',`<p class="crumb"><b>Lesson ${l.no} of ${PATH.length}</b></p>`);
-  b.outerHTML=n?`<a class="go" href="#${n.id}">Next: lesson ${n.no}, ${n.name}</a>`:'<button class="go openmap">Open the course map</button>'});
- const lines=()=>{const next=BUILT.find(l=>!lessons[l.id].done()),done=BUILT.filter(l=>lessons[l.id].done()).length;
-  $('go-on').innerHTML=next?`<a class="go" href="#${next.id}">${done?'Continue with':'Start with'} lesson ${next.no}: ${next.name}</a><span>${done} of ${BUILT.length} open lessons done</span>`:`<span>You have finished all ${BUILT.length} open lessons. More are coming.</span>`;
-  $('lines').innerHTML=PATH.map(l=>{const ok=l.id&&lessons[l.id].done(),at=l.id&&l.id==here,tags=[at&&'You are here',ok&&'Done',!l.id&&'Coming soon'].filter(Boolean),t=l.id?'a':'div';
-   return `<li class="${l.id?'open':'soon'}${at?' now':''}"><${t} class="stop"${l.id?` href="#${l.id}"`:''}><i>${l.no}</i><span><b>${l.name}</b> ${tags.map(x=>`<em>${x}</em>`).join(' ')}<small>${l.about}</small></span></${t}></li>`}).join('')};
- document.querySelectorAll('.openmap').forEach(b=>b.onclick=()=>{halt();lines();menu.showModal()});
- $('close').onclick=()=>menu.close();
- const show=()=>{const t=$(location.hash.slice(1)),m=t?.closest('main')||$(BUILT[0].id);halt();here=m.id;
-  mains.forEach(x=>x.hidden=x!==m);
+  b.outerHTML=n?`<a class="go" href="#${n.id}">Next: lesson ${n.no}, ${n.name}</a>`:'<a class="go" href="#home">Open the course map</a>'});
+ atlas.build();
+ // The page opens on the map. Coming back from a lesson, the map opens at that lesson's stop.
+ const show=()=>{const t=$(location.hash.slice(1)),m=t?.closest('main')||$('home'),home=m.id=='home';halt();
+  mains.forEach(x=>x.hidden=x!==m);document.body.classList.toggle('on-map',home);
   nav.innerHTML=[...m.querySelectorAll('section')].map(s=>`<a href="#${s.id}">${s.dataset.t}</a>`).join('');
-  t&&t!==m?t.scrollIntoView():scrollTo({top:0,behavior:'instant'})};
- menu.onclick=e=>{const a=e.target.closest('a');if(a){menu.close();if(a.hash==location.hash)show()}};
+  if(home)atlas.update(here);else here=m.id;
+  if(home&&here)atlas.see(PATH.find(l=>l.id==here).no,'instant');
+  else t&&t!==m?t.scrollIntoView():scrollTo({top:0,behavior:'instant'})};
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash=='#'+x.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
  document.querySelectorAll('main section').forEach(s=>io.observe(s));
+ document.querySelectorAll('.home-link').forEach(a=>a.onclick=()=>{if(!$('home').hidden)scrollTo({top:0,behavior:calm.matches?'instant':'smooth'})});
  addEventListener('hashchange',show);show()}
