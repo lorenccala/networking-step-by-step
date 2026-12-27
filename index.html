@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting and DHCP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. Light page with flat black icons and a yellow road.">
+<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting and DHCP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="site.css">
 </head><body>
@@ -10,14 +10,15 @@
 <nav aria-label="This lesson"></nav>
 <a class="go" id="open" href="#home">Course map</a></header>
 <main id="home">
-<div class="band alt" id="intro"><div class="in"><div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="band" id="intro"><div class="in"><div>
 <h1>Networking step by step</h1>
-<p class="lead">You click a link and a web page appears. This map shows everything that happens in between: one road, 20 stops, one topic at each stop.</p>
+<p class="lead">You click a link and a web page appears. This map shows everything that happens in between: one line, 20 stops, one topic at each stop.</p>
 <div id="go-on"></div></div>
 <div class="legend"><h2>Legend</h2><ul>
-<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 15h64" stroke="#1b1a1d" stroke-width="26"/><path d="M0 15h64" stroke="var(--sun)" stroke-width="19"/></svg>Open road: lessons you can take now</li>
-<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 15h64" stroke="#1b1a1d" stroke-width="26" stroke-dasharray="8 6"/><path d="M0 15h64" stroke="#f7f6f3" stroke-width="20"/></svg>Planned road: coming soon</li>
-<li><svg viewBox="0 0 64 30" aria-hidden="true"><circle cx="32" cy="15" r="14" fill="#1b1a1d"/><path d="M25 15l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Black stop: lesson done</li></ul></div></div></div>
+<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 11h64M0 19h64" stroke="#c98b66"/><path d="M0 15h64" stroke="#f34345" stroke-width="2"/></svg>Open line: lessons you can take now</li>
+<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M2 15h62" stroke="#c98b66" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/></svg>Dotted line: coming soon</li>
+<li><svg viewBox="0 0 64 30" aria-hidden="true"><circle cx="32" cy="15" r="12" fill="#f34345"/><path d="M26 15l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Red check: lesson done</li></ul></div></div></div>
 <div id="tools"><div class="in"><div id="layers-on" role="group" aria-label="Map layers"></div><p id="map-say" aria-live="polite"></p></div></div>
 <div id="town"><svg id="land" aria-hidden="true"></svg><ol id="stops"></ol></div>
 </main>

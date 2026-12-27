@@ -1,78 +1,96 @@
-// Home page: the course as a map. One road runs through all 20 topics of PATH, in order.
-// STOPS adds what only the map needs: layers, linked lesson numbers, a map comparison and a picture (150x130).
+// Home page: the course as a map. One line runs through all 20 topics of PATH, in order.
+// STOPS adds what only the map needs: layers, linked lesson numbers, a map comparison and a line emblem (drawn around 0,0 within -66..66).
+const L='#eadfce',C='#c98b66',R='#f34345',BG='#11171b';
 const LAYERS={
- a:['Addresses','var(--l3)','How machines find each other.'],
- d:['Devices','var(--l7)','The boxes that pass data along or watch over it.'],
- c:['Conversation','var(--l2)','How a message is packed, sent and answered.'],
- p:['Protection','var(--l4)','What keeps data and networks safe.']};
-const pen=(d,c=INK,w=8)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ a:['Addresses','#e5a866','How machines find each other.'],
+ d:['Devices','#f34345','The boxes that pass data along or watch over it.'],
+ c:['Conversation','#eadfce','How a message is packed, sent and answered.'],
+ p:['Protection','#7fb5ab','What keeps data and networks safe.']};
+const ln=(d,c=L,w=2,k='')=>`<path class="${k}" d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ci=(x,y,r,c=L,w=2,k='',f='none')=>`<circle class="${k}" cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+const di=(x,y,r,c=L,f='none',k='')=>`<path class="${k}" d="M${x} ${y-r}L${x+r} ${y} ${x} ${y+r} ${x-r} ${y}z" fill="${f}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;
+const sq=(x,y,w,c=L,f='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${f}" stroke="${c}" stroke-width="2"/>`;
 const STOPS=[
-['c',[2,3,10,13,15],'Like the layers of a map: each one has its own job.',flat(28,14,94,102,INK,12)+[7,6,5,4,3,2,1].map((n,i)=>flat(37,22+i*12.6,76,9.500,col(n),3)).join('')],
-['c',[1,4,13,14],'Like map tiles: one big picture, sent in small squares.',[[14,14],[54,34],[94,54]].map(p=>flat(p[0],p[1],44,58,INK,7)+flat(p[0]+5,p[1]+5,34,14,'var(--l3)',2)+flat(p[0]+5,p[1]+23,34,30,'#fff',2)).join('')],
-['a',[1,4,5,7,8,9,11],'Like coordinates: they say exactly where something is.',`<path d="M75 122C48 88 35 72 35 51a40 40 0 0 1 80 0c0 21-13 37-40 71z" fill="${INK}"/><circle cx="75" cy="51" r="21" fill="var(--sun)"/><circle cx="75" cy="51" r="7" fill="${INK}"/>`],
-['d',[2,3,7,8,12],'Like route finding, one junction at a time.',router(75,65,2.3)],
-['a',[3,9,14],'Like geocoding: a name becomes a location.',book(75,65,1.12,'var(--l6)')],
-['c',[7,13,14,17],'Like the room number inside a building.',flat(34,8,82,112,INK,8)+[0,1,2].map(r=>[0,1,2].map(c=>flat(44+c*22,18+r*24,16,16,r==1&&c==2?'var(--sun)':'#fff',2)).join('')).join('')+flat(63,92,24,28,'var(--sun)',3)],
-['a',[3,4,6],'Like one shared entrance for many homes.',homeRouter(75,48,1.35)+pen('M32 102h34M56 93l10 9-10 9','var(--l4)',0)+pen('M30 104H64M54 94l10 10-10 10M120 104H86M96 94L86 104l10 10')],
-['a',[3,4,9],'Like dividing a big parcel into smaller plots.',flat(20,14,110,102,INK,8)+flat(28,22,44,86,'var(--sun)',2)+flat(80,22,42,38,'#fff',2)+flat(80,68,42,40,'var(--l1)',2)],
-['a',[3,5,8],'Like a town office that gives out house numbers.',`<path d="M27 88a48 48 0 0 1 96 0z" fill="${INK}"/>`+flat(16,94,118,18,INK,9)+flat(67,22,16,18,INK,4)+flat(58,16,34,10,INK,5)+pen('M44 76q5-19 23-24','var(--sun)',7)],
-['a',[1,11,12],'Like a parcel ID: it stays the same when the address changes.',flat(18,28,114,82,INK,11)+flat(61,16,28,18,INK,5)+flat(28,42,38,54,'var(--sun)',4)+`<circle cx="47" cy="60" r="9" fill="${INK}"/><path d="M33 90a14 15 0 0 1 28 0z" fill="${INK}"/>`+pen('M80 54h38M80 70h38M80 86h22','#fff',7)],
-['a',[3,10],'Like asking on the street: who lives at number 10?',`<path d="M28 14h94a12 12 0 0 1 12 12v56a12 12 0 0 1-12 12H76l-26 26V94H28a12 12 0 0 1-12-12V26a12 12 0 0 1 12-12z" fill="${INK}"/>`+pen('M61 41q2-14 15-14 15 1 14 15-1 8-14 14v4','var(--sun)',9)+`<circle cx="76" cy="79" r="6" fill="var(--sun)"/>`],
-['d',[4,10],'Like a local postal worker who knows every door.',flat(10,40,130,54,INK,10)+[0,1,2,3].map(i=>flat(21+i*28,60,20,22,i==2?'var(--sun)':'#fff',3)+`<circle cx="${31+i*28}" cy="50" r="3.500" fill="var(--l4)"/>`).join('')+pen('M30 100v14M116 100v14')],
-['c',[1,2,6,14,15],'Like registered mail: every letter is confirmed.',flat(14,28,104,72,INK,8)+flat(22,36,88,56,'#fff',3)+pen('M26 40l40 30 40-30',INK,7)+`<circle cx="112" cy="94" r="24" fill="${INK}"/>`+pen('M101 95l8 8 14-17','var(--l4)',7)],
-['c',[2,5,6,13],'Like live GPS positions: if one is lost, the next is already coming.',`<path d="M50 62L138 20 108 112 84 82z" fill="${INK}"/><path d="M84 82L122 38 92 92z" fill="var(--sun)"/>`+pen('M12 56h26M22 78h32M12 100h52')],
-['c',[1,13,16,19,20],'Like asking a map service for a map and getting it back.',flat(14,18,122,94,INK,10)+flat(22,42,106,62,'#fff',3)+[0,1,2].map(i=>`<circle cx="${28+i*13}" cy="30" r="4" fill="${['var(--l7)','var(--l6)','var(--l4)'][i]}"/>`).join('')+flat(30,50,40,46,'var(--sun)',2)+pen('M82 56h36M82 72h36M82 88h20',INK,6)],
-['cp',[15,18,19],'Like a sealed envelope, handed over after an ID check.',pen('M50 60V42a25 25 0 0 1 50 0v18',INK,12)+flat(30,56,90,64,INK,11)+`<circle cx="75" cy="82" r="10" fill="var(--sun)"/>`+flat(71,84,8,22,'var(--sun)',3)],
-['dp',[6,18],'Like a border crossing with clear rules.',flat(14,16,122,100,INK,6)+[0,1,2,3].map(r=>(r%2?[[20,26],[52,46],[104,26]]:[[20,52],[78,52]]).map(b=>flat(b[0],22+r*23,b[1],17,r==1&&b[0]==52?'var(--sun)':'var(--l7)',2)).join('')).join('')],
-['p',[16,17],'Like a private tunnel under a public road.',`<path d="M12 116V72a63 58 0 0 1 126 0v44z" fill="${INK}"/><path d="M34 116V76a41 40 0 0 1 82 0v40z" fill="#fff"/><path d="M62 116l8-46h10l8 46z" fill="var(--sun)"/>`],
-['dp',[15,16,20],'Like sending someone else to the archive for you.',`<circle cx="75" cy="38" r="24" fill="${INK}"/><path d="M33 116a42 44 0 0 1 84 0z" fill="${INK}"/>`+flat(55,31,40,12,'var(--sun)',6)+pen('M8 62h22M22 53l9 9-9 9M118 62h22M132 53l9 9-9 9',INK,7)],
-['d',[15,19],'Like traffic control: cars are sent to the free lanes.',pen('M75 34V60M75 58L28 88M75 58V88M75 58l47 30')+`<circle cx="75" cy="28" r="19" fill="${INK}"/><circle cx="75" cy="28" r="8" fill="var(--sun)"/>`+[8,55,102].map(x=>flat(x,82,40,36,INK,6)+flat(x+8,92,24,6,'#fff',3)+flat(x+8,104,14,6,'var(--l4)',3)).join('')]
+['c',[2,3,10,13,15],'Like the layers of a map: each one has its own job.',ln('M0-62V62',C,1)+[22,36,50,58,50,36,22].map((w,i)=>ln(`M${-w} ${-48+i*16}H${w}`,i==3?R:L,i==3?3:2)).join('')+`<g class="drop">${di(0,-48,6,R,R)}</g>`],
+['c',[1,4,13,14],'Like map tiles: one big picture, sent in small squares.',[0,1,2].map(r=>[0,1,2].map(c=>`<g class="seq" style="--i:${r*3+c}">${sq(-46+c*33,-46+r*33,26,r==1&&c==2?R:L)}${r==1&&c==2?sq(-38+c*33,-38+r*33,10,R,R):ln(`M${-46+c*33} ${-38+r*33}h26`,C,1)}</g>`).join('')).join('')],
+['a',[1,4,5,7,8,9,11],'Like coordinates: they say exactly where something is.',ci(0,0,44,C,1)+ci(0,0,24,L)+ln('M0-64V-24M0 24V64M-64 0H-24M24 0H64',L)+ci(0,0,24,R,1.5,'ping')+ci(0,0,7,R,0,'',R)],
+['d',[2,3,7,8,12],'Like route finding, one junction at a time.',ln('M0-14V-46M14 0H46M0 14V46M-14 0H-46',C)+ln('M14 0H46',R,3,'flow')+di(0,0,16,L)+[[0,-54],[0,54],[-54,0]].map(p=>di(p[0],p[1],8,C)).join('')+di(54,0,8,R,R)],
+['a',[3,9,14],'Like geocoding: a name becomes a location.',ln('M0-42L-34 0M-34 0L-50 40M-34 0L-18 40M34 0L18 40',C,1.5)+ln('M0-42L34 0 50 40',R,2.5,'flow')+di(0,-48,11,L)+di(-34,0,8,C)+di(34,0,8,L)+[-50,-18,18].map(x=>ci(x,46,5,C)).join('')+ci(50,46,6,R,0,'',R)],
+['c',[7,13,14,17],'Like the room number inside a building.',ln('M-60 34H60M-52-32H52',C,1.5)+[-44,-20,4,28].map((x,i)=>`<path d="M${x} 34V-10a8 10 0 0 1 16 0V34" fill="${i==2?R:'none'}" stroke="${i==2?R:L}" stroke-width="2"/>`).join('')+ln('M0-64V-44M-6-50L0-44 6-50',R)+di(0,54,5,C)],
+['a',[3,4,6],'Like one shared entrance for many homes.',ln('M-50-40L0 0M-50 0H0M-50 40L0 0',C,1.5,'flow')+ln('M0 0H52',R,3,'flow')+[-40,0,40].map(y=>ci(-54,y,7,L,2,'',BG)).join('')+di(0,0,20,L,BG)+di(0,0,9,R)+ci(56,0,7,R,0,'',R)],
+['a',[3,4,9],'Like dividing a big parcel into smaller plots.',sq(-50,-50,100,L)+ln('M0-50V50M0 0H50M25 0V50M25 25H50',L,1.5)+`<path class="beat" d="M4 4h17v42H4z" fill="${R}"/>`+ln('M-50-14H0M-50 18H0',C,1)],
+['a',[3,5,8],'Like a town office that gives out house numbers.',ci(0,0,46,C,1)+[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return ci(46*Math.sin(a),-46*Math.cos(a),7,L,1.5,'',i%3==1?L:BG)}).join('')+`<g class="hand">${ln('M0-14V-34',R,2.5)}${ci(0,-46,7,R,0,'',R)}</g>`+di(0,0,14,L)],
+['a',[1,11,12],'Like a parcel ID: it stays the same when the address changes.',sq(-32,-32,64,L)+[-20,-7,7,20].map(k=>ln(`M${k}-32V-48M${k} 32V48M-32 ${k}H-48M32 ${k}H48`,C,1.5)).join('')+di(0,0,20,C)+di(0,0,10,R,R,'beat')],
+['a',[3,10],'Like asking on the street: who lives at number 10?',[18,34,50].map((r,i)=>ci(0,0,r,i%2?C:L,1.5,'ping p'+i)).join('')+ci(0,0,5,L,0,'',L)+[[-38,-38],[-46,26],[8,-56]].map(p=>di(p[0],p[1],6,C,BG)).join('')+ln('M36 36L6 6',R,2,'flow')+di(40,40,9,R,R)],
+['d',[4,10],'Like a local postal worker who knows every door.',ln('M-56 0H56',L)+[-40,0,40].map(x=>ln(`M${x} 0V-34M${x} 0V34`,C,1.5)+di(x,-42,8,C)+(x==40?'':di(x,42,8,C))).join('')+ln('M-40-34V0H40V34',R,3,'flow')+di(40,42,8,R,R)],
+['c',[1,2,6,14,15],'Like registered mail: every letter is confirmed.',ln('M-44-56V56M44-56V56',L)+[[-44,44,-36],[44,-44,0],[-44,44,36]].map((a,i)=>`<g class="seq" style="--i:${i*3}">${ln(`M${a[0]} ${a[2]-8}L${a[1]} ${a[2]+8}`,i==1?R:C,2)}${di(a[1],a[2]+8,6,i==1?R:C,i==1?R:C)}</g>`).join('')],
+['c',[2,5,6,13],'Like live GPS positions: if one is lost, the next is already coming.',[-36,-12,12,36].map((y,i)=>ln(`M-56 ${y}H${[30,52,18,44][i]}`,i==1?R:C,i==1?3:1.5,'flow')+ln(`M${[24,46,12,38][i]} ${y-7}l8 7-8 7`,i==1?R:L)).join('')],
+['c',[1,13,16,19,20],'Like asking a map service for a map and getting it back.',ln('M-40-50H-56V50H-40M40-50H56V50H40',L)+ln('M-34-18H30',C,2,'flow')+ln('M22-27L32-18 22-9',C)+ln('M34 18H-30',R,3,'flow')+ln('M-22 9L-32 18-22 27',R)],
+['cp',[15,18,19],'Like a sealed envelope, handed over after an ID check.',ln('M-22-12V-30a22 22 0 0 1 44 0V-12',L)+di(0,16,42,L,BG)+di(0,16,30,C,'none')+ci(0,10,6,R,0,'beat',R)+ln('M0 14V32',R,3)],
+['dp',[6,18],'Like a border crossing with clear rules.',ln('M-6-56V-14M6-56V-14M-6 14V56M6 14V56',L)+[-46,-32,-18,18,32,46].map(y=>ln(`M-6 ${y}H6`,C,1)).join('')+ln('M-58 0H50',R,3,'flow')+ln('M42-8L52 0 42 8',R)+[-34,34].map(y=>ln(`M-56 ${y}H-18M-24 ${y-6}l10 12M-14 ${y-6}l-10 12`,C,1.5)).join('')],
+['p',[16,17],'Like a private tunnel under a public road.',[56,42,29,17].map((r,i)=>di(0,0,r,i%2?C:L,'none')).join('')+ln('M-56 0H-17M56 0H17M0-56V-17M0 56V17',C,1)+ci(0,0,7,R,0,'beat',R)+ci(0,0,64,R,1,'spin2')],
+['dp',[15,16,20],'Like sending someone else to the archive for you.',ln('M-54 0H-22',C,2,'flow')+ln('M22 0H54',R,2.5,'flow')+ci(-58,0,6,C,2,'',BG)+ci(58,0,6,R,0,'',R)+ci(0,0,22,L)+`<path d="M0-22a22 22 0 0 1 0 44z" fill="${R}"/>`+ln('M0-56V-22M0 22V56',L,1)],
+['d',[15,19],'Like traffic control: cars are sent to the free lanes.',[-44,0,44].map((x,i)=>ln(`M0-30L${x} 26`,C,1.5)+`<g class="seq" style="--i:${i*3}">${ln(`M0-30L${x} 26`,R,2.5)}${ci(x,38,10,L,2,'',BG)}${ci(x,38,4,R,0,'',R)}</g>`).join('')+di(0,-40,13,L,BG)+ln('M0-66V-54',L)]
 ].map(s=>({layers:[...s[0]],links:s[1],like:s[2],art:s[3]}));
 
+// Living background: contour lines of a slowly changing terrain, with dust along the route. It scrolls with the page.
+const sky=(()=>{
+ let g,W,H,k,tiles,sparks,then=0,off=0;
+ const height=(x,y,t)=>Math.sin(x*.0034+Math.sin(y*.0026+t)*1.7)+Math.sin(y*.0044-t*.7+Math.sin(x*.0029)*1.9)+.5*Math.sin((x+y)*.0058+t*.5);
+ function tile(h,seed){
+  const c=document.createElement('canvas'),w=1000,q=c.getContext('2d');c.width=w;c.height=h;
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647,bell=()=>(rnd()+rnd()+rnd()+rnd()-2)/2;
+  for(let i=0;i<9;i++){const x=500+bell()*640,y=rnd()*h,r=90+rnd()*150,red=rnd()<.55;
+   for(const o of[-h,0,h]){const s=q.createRadialGradient(x,y+o,0,x,y+o,r*1.5);s.addColorStop(0,red?'rgba(190,48,42,.13)':'rgba(190,120,80,.10)');s.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=s;q.fillRect(0,0,w,h)}
+   for(let j=0;j<420;j++){q.fillStyle=`rgba(${red?'235,82,66':'214,150,108'},${.12+rnd()*.5})`;const z=rnd()<.06?2.4:1.1;q.fillRect(x+bell()*r*2.6,((y+bell()*r*2.6)%h+h)%h,z,z)}}
+  q.lineWidth=1;for(let i=0;i<14;i++){const x=rnd()*w,y=60+rnd()*(h-220),a=rnd()*6.3,l=30+rnd()*110;q.strokeStyle=`rgba(234,223,206,${.05+rnd()*.12})`;q.beginPath();q.moveTo(x,y);q.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l*.8);q.stroke()}
+  // fade out at both sides, so the picture has no edge
+  const m=q.createLinearGradient(0,0,w,0);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(.28,'#000');m.addColorStop(.72,'#000');m.addColorStop(1,'rgba(0,0,0,0)');q.globalCompositeOperation='destination-in';q.fillStyle=m;q.fillRect(0,0,w,h);
+  return c}
+ function size(){const c=$('sky');W=innerWidth;H=innerHeight;k=Math.min(1.5,devicePixelRatio||1);c.width=W*k;c.height=H*k;g=c.getContext('2d');
+  tiles=tiles||[tile(1100,11),tile(1430,77)];sparks=sparks||Array.from({length:46},(_,i)=>({x:Math.random()-.5,y:Math.random(),v:.012+Math.random()*.03,r:.7+Math.random()*1.3,p:i}))}
+ function paint(now){
+  const t=calm.matches?0:now*.00005,y0=scrollY,cx=W/2,step=W<700?14:17;
+  g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,W,H);
+  tiles.forEach((c,i)=>{const h=c.height,s=Math.max(1,W/1000),o=-((y0*(i?.85:.6))%(h*s));for(let y=o;y<H;y+=h*s)g.drawImage(c,cx-500*s,y,1000*s,h*s)});
+  // contour lines: every fourth one is stronger, as on a topographic map
+  const nx=Math.ceil(W/step)+1,ny=Math.ceil(H/step)+2,sy=y0*.8,top=Math.floor(sy/step)*step,v=new Float32Array(nx*ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)v[j*nx+i]=height(i*step,top+j*step,t)*3.2;
+  const thin=new Path2D,bold=new Path2D;
+  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=v[j*nx+i],b=v[j*nx+i+1],c=v[(j+1)*nx+i+1],d=v[(j+1)*nx+i],lo=Math.min(a,b,c,d),hi=Math.max(a,b,c,d);
+   for(let l=Math.ceil(lo);l<=hi;l++){const x=i*step,y=top-sy+j*step,p=[];
+    if(a<l!=b<l)p.push(x+(l-a)/(b-a)*step,y);if(b<l!=c<l)p.push(x+step,y+(l-b)/(c-b)*step);if(d<l!=c<l)p.push(x+(l-d)/(c-d)*step,y+step);if(a<l!=d<l)p.push(x,y+(l-a)/(d-a)*step);
+    const u=l%4?thin:bold;for(let m=0;m+3<p.length;m+=4){u.moveTo(p[m],p[m+1]);u.lineTo(p[m+2],p[m+3])}}}
+  g.lineWidth=1;g.strokeStyle='rgba(201,139,102,.19)';g.stroke(thin);g.strokeStyle='rgba(226,110,84,.36)';g.stroke(bold);
+  if(!calm.matches)for(const s of sparks){const y=((s.y-now*.00001*s.v*60-y0*.0007)%1+1)%1;g.globalAlpha=(.25+.55*Math.abs(Math.sin(now*.0008+s.p)))*Math.min(1,y*5,(1-y)*5);g.fillStyle=s.p%3?'#e88a62':'#f34345';g.beginPath();g.arc(cx+s.x*Math.min(W,760)+Math.sin(now*.0003+s.p)*14,y*H,s.r,0,7);g.fill()}
+  g.globalAlpha=1}
+ const loop=now=>{off=0;if($('home').hidden||document.hidden)return;if(now-then>32){then=now;paint(now)}if(!calm.matches)off=requestAnimationFrame(loop)};
+ const wake=()=>{if(g&&!off)off=requestAnimationFrame(loop)};
+ return{start(){size();addEventListener('resize',()=>{size();paint(performance.now())});document.addEventListener('visibilitychange',wake);if(calm.matches)addEventListener('scroll',wake,{passive:true})},wake}})();
+
 const atlas=(()=>{
- const on=new Set();let pin=0,peek=0,pts=[],road=[],end=0,wait=0;
- const spot=n=>$('stop-'+n),list=n=>STOPS[n-1].links;
- const pinIcon='<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 20C3 13 1 11 1 7.500a7 7 0 0 1 14 0C15 11 13 13 8 20z" fill="currentColor"/><circle cx="8" cy="7.500" r="2.600" fill="#fff"/></svg>';
+ const on=new Set();let pin=0,peek=0,pts=[],end=0,fin=0,wait=0;
+ const spot=n=>$('stop-'+n),list=n=>STOPS[n-1].links,W=()=>$('town').clientWidth;
 
- // Basemap: blocks, buildings, parks and a river. Always the same map, because the random numbers start from a fixed seed.
- function base(W,H){
-  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,A=-.22,c=Math.cos(A),s=Math.sin(A);
-  const box=(u,v,w,h)=>'M'+[[u,v],[u+w,v],[u+w,v+h],[u,v+h]].map(p=>(p[0]*c-p[1]*s).toFixed(1)+' '+(p[0]*s+p[1]*c).toFixed(1)).join('L')+'z';
-  let land='',house='',park='',cross='';
-  for(let v=-60;v<H*c+W*.3;){const h=90+rnd()*70;for(let u=-H*.24;u<W+60;){const w=100+rnd()*120,x=(u+w/2)*c-(v+h/2)*s,y=(u+w/2)*s+(v+h/2)*c,k=rnd();
-   if(x>-170&&x<W+170&&y>-150&&y<H+150){if(k<.11)park+=box(u,v,w,h);else{land+=box(u,v,w,h);
-    for(let i=0,n=2+(rnd()*3|0),bw=(w-14)/n;i<n;i++){const bh=(h-24)*(.3+rnd()*.25);if(rnd()<.8)house+=box(u+9+i*bw,v+9,bw-6,bh);if(rnd()<.7)house+=box(u+9+i*bw,v+h-9-bh*.8,bw-6,bh*.8)}}}
-   else for(let i=0;i<7;i++)rnd();
-   u+=w+12}v+=h+12}
-  for(let y=100;y<H;y+=200)for(let x=W/2%200;x<W;x+=200)cross+=`M${x-7} ${y}h14M${x} ${y-7}v14`;
-  let river=`M${-60} ${H*.03}`;for(let i=1;i<=6;i++){const x=i%2?W+80:-80,y=H*(.03+i*.16),y0=H*(.03+(i-1)*.16);river+=`C${W*.5} ${y0+H*.01} ${W*.5} ${y-H*.03} ${x} ${y}`}
-  return `<path d="${land}" fill="#e9e6df"/><path d="${house}" fill="#dedad1"/><path d="${park}" fill="#d9e5cf"/><path d="${river}" fill="none" stroke="#cfe0ee" stroke-width="${W<900?30:54}"/><path d="${cross}" stroke="#aaa59b" stroke-width="1.500"/>`}
-
- // Line between two stops: out to one shared line in the free space (middle of the map, or right of the road on small screens), along it, and in
- const link=(a,b)=>{const p=pts[a-1],q=pts[b-1],x=W()<900?spot(1).querySelector('.card').offsetLeft-9:mid(),v=q.y>p.y?1:-1,R=u=>Math.min(18,Math.abs(x-u));
-  return `M${p.x} ${p.y}H${x+Math.sign(p.x-x)*R(p.x)}Q${x} ${p.y} ${x} ${p.y+v*R(p.x)}V${q.y-v*R(q.x)}Q${x} ${q.y} ${x+Math.sign(q.x-x)*R(q.x)} ${q.y}H${q.x}`};
- const W=()=>$('town').clientWidth,mid=()=>W()/2;
+ // Line between two stops: out to one shared line beside the emblems, along it, and in
+ const link=(a,b)=>{const p=pts[a-1],q=pts[b-1],x=p.x+p.r+(W()<900?7:26),v=q.y>p.y?1:-1,e=6;
+  return `M${p.x} ${p.y}H${x-e}L${x} ${p.y+v*e}V${q.y-v*e}L${x-e} ${q.y}H${q.x}`};
 
  function draw(){
-  const w=W(),H=$('town').offsetHeight;if(!w)return;const top=$('town').getBoundingClientRect().top,left=$('town').getBoundingClientRect().left;
-  pts=PATH.map(l=>{const r=spot(l.no).querySelector('.dot').getBoundingClientRect();return{x:r.left-left+r.width/2,y:r.top-top+r.height/2}});
-  const small=w<900,rw=small?34:58,last=pts[19],go=pts.slice(1).map((q,i)=>{const p=pts[i],d=(q.y-p.y)*.5;return`C${p.x} ${p.y+d} ${q.x} ${q.y-d} ${q.x} ${q.y}`}).join('');
-  const d=`M${pts[0].x} -20V${pts[0].y}${go}V${H-42}`,f=H-48;
+  const w=W(),box=$('town').getBoundingClientRect(),H=box.height;if(!w)return;
+  pts=PATH.map(l=>{const r=spot(l.no).querySelector('.dot').getBoundingClientRect();return{x:r.left-box.left+r.width/2,y:r.top-box.top+r.height/2,r:r.width*.39}});
+  const x=pts[0].x,b=PATH.findIndex(l=>!l.id);fin=H-70;end=b<0?fin:(pts[b-1].y+pts[b].y)/2;
+  const tick=[];for(let i=0;i<19;i++){const y=(pts[i].y+pts[i+1].y)/2;if(i!=b-1)tick.push(di(x,y,4,C,BG))}
   $('land').setAttribute('viewBox',`0 0 ${w} ${H}`);
-  $('land').innerHTML=base(w,H)
-   +`<path id="way" d="${d}" fill="none" stroke="${INK}" stroke-width="${rw}" stroke-dasharray="13 11"/><path d="${d}" fill="none" stroke="#f7f6f3" stroke-width="${rw-7}"/><g id="open-road"></g><g id="ties"></g>`
-   +pts.map((p,i)=>{const e=spot(i+1).querySelector('.card').getBoundingClientRect(),x=e.left-left>p.x?e.left-left+4:e.right-left-4;return`<path class="lead-${i+1}" d="M${p.x} ${p.y}H${x}" stroke="${INK}" stroke-width="4"/>`}).join('')
-   +`<g id="barrier"></g><g id="rider"><g transform="scale(${small?.72:1})">${flat(-22,-17,44,34,INK,7)}${flat(-17,-12,34,24,'#fff',3)}${pen('M-15-10L0 3 15-10',INK,5)}</g></g>`
-   +`<g transform="translate(${last.x} ${f})">${pen('M0 8V-62',INK,7)}${[0,1,2].map(r=>[0,1,2,3].map(c=>flat(3+c*13,-62+r*12,13,12,(r+c)%2?'#fff':INK,0)).join('')).join('')}<rect x="3" y="-62" width="52" height="36" fill="none" stroke="${INK}" stroke-width="3"/></g>`;
-  const way=$('way'),L=way.getTotalLength();road=[];for(let i=0;i<=600;i++){const p=way.getPointAtLength(L*i/600);road.push([p.x,p.y,L*i/600])}
-  const b=PATH.findIndex(l=>!l.id);end=b<0?f:pts[b-1].y+(pts[b].y-pts[b-1].y)*.5;
-  const e=at(end);$('open-road').innerHTML=[[INK,rw+2],['var(--sun)',rw-7]].map(k=>`<path d="${d}" fill="none" stroke="${k[0]}" stroke-width="${k[1]}" stroke-dasharray="${e[2]} ${L}"/>`).join('');
-  if(b>=0){const m=(rw+26)/2;$('barrier').innerHTML=`<g transform="translate(${e[0]} ${e[1]})">${pen(`M${-m+10} 0V22M${m-10} 0V22`,INK,6)}${flat(-m,-9,m*2,18,INK,4)}${[0,1,2].map(i=>`<path d="M${-m+7+i*(m*2/3.1)} 5l7-10h8l-7 10z" fill="var(--sun)"/>`).join('')}</g>`}
+  $('land').innerHTML=`<path d="M${x} ${end}V${fin-30}" stroke="${C}" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path d="M${x-4} 0V${end}M${x+4} 0V${end}" stroke="${C}" stroke-width="1" opacity=".7"/><path d="M${x} 0V${end}" stroke="${R}" stroke-width="2"/><path class="pulse" d="M${x} 0V${end}" stroke="#ffd9c4" stroke-width="3" stroke-linecap="round"/>${tick.join('')}<g id="ties"></g>`
+   +pts.map((p,i)=>{const e=spot(i+1).querySelector('.card').getBoundingClientRect(),right=e.left-box.left>p.x,to=right?e.left-box.left-12:e.right-box.left+12;return`<g class="lead-${i+1}">${ln(`M${p.x+(right?p.r:-p.r)} ${p.y}H${to}`,C,1)}${ci(to,p.y,3,R,0,'',R)}</g>`}).join('')
+   +(b>=0?`<g transform="translate(${x} ${end}) scale(${w<641?.72:1})">${ln('M-46 0H46',R)}${di(0,0,13,R,BG)}${di(0,0,5,R,R)}<path d="M-66-5h14l-7 10zM52-5h14l-7 10z" fill="${R}"/></g>`:'')
+   +`<g transform="translate(${x} ${fin})">${ci(0,0,30,R)}${ci(0,0,24,C,1)}${ci(0,0,18,R,1)}${ci(0,0,5,L,0,'',L)}</g><g id="rider"><circle class="glow" r="20" fill="url(#heat)"/><circle r="7" fill="${R}"/><circle r="2.500" fill="#fff"/></g>
+<defs><radialGradient id="heat"><stop stop-color="${R}" stop-opacity=".7"/><stop offset="1" stop-color="${R}" stop-opacity="0"/></radialGradient></defs>`;
   ride();mark()}
- // Point of the road at height y
- const at=y=>{let a=0,b=road.length-1;while(b-a>1){const m=a+b>>1;road[m][1]<y?a=m:b=m}return road[b]};
- // The packet follows the reader down the road and waits where the road is still closed
- const ride=()=>{if(!road.length||$('home').hidden)return;const y=innerHeight*.55-$('town').getBoundingClientRect().top,p=at(Math.max(16,Math.min(y,end-26)));$('rider').setAttribute('transform',`translate(${p[0]} ${p[1]})`)};
+ // The signal follows the reader down the line and waits where the line is not open yet
+ const ride=()=>{if(!pts.length||$('home').hidden)return;const y=innerHeight*.55-$('town').getBoundingClientRect().top;$('rider').setAttribute('transform',`translate(${pts[0].x} ${Math.max(16,Math.min(y,end-30))})`)};
 
  // Layers and connections
  function mark(){
@@ -80,7 +98,7 @@ const atlas=(()=>{
   PATH.forEach(l=>{const s=STOPS[l.no-1],hide=pin?!near.includes(l.no):!peek&&on.size&&!s.layers.some(k=>on.has(k));
    spot(l.no).classList.toggle('dim',!!hide);const lead=document.querySelector('.lead-'+l.no);if(lead)lead.style.opacity=hide||n&&!near.includes(l.no)?0:1;spot(l.no).classList.toggle('tied',near.includes(l.no));
    const b=spot(l.no).querySelector('button');b.setAttribute('aria-pressed',pin==l.no);b.textContent=pin==l.no?'Hide connections':'Show connections'});
-  if($('ties'))$('ties').innerHTML=n?['tie halo2','tie'].map(c=>list(n).map(m=>`<path class="${c}" d="${link(n,m)}" pathLength="1"/>`).join('')).join(''):'';
+  if($('ties'))$('ties').innerHTML=n?list(n).map(m=>`<path class="tie" d="${link(n,m)}" pathLength="1"/><path class="tie run" d="${link(n,m)}"/>`).join(''):'';
   document.querySelectorAll('#layers-on button').forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.k)));
   const go=m=>`<a href="#stop-${m}" data-stop="${m}">${PATH[m-1].name}</a>`;
   $('map-say').innerHTML=pin?`<b>${PATH[pin-1].name}</b> connects to ${list(pin).map(go).join(', ')}.`
@@ -90,9 +108,12 @@ const atlas=(()=>{
  function build(){
   $('layers-on').innerHTML=Object.entries(LAYERS).map(([k,l])=>`<button data-k="${k}" style="--c:${l[1]}"><i></i>${l[0]}</button>`).join('');
   $('stops').innerHTML=PATH.map((l,i)=>{const s=STOPS[i];
-   return `<li id="stop-${l.no}" class="${i%2?'right':'left'} ${l.id?'open':'soon'}" style="--c:${LAYERS[s.layers[0]][1]};--d:${LAYERS[s.layers.at(-1)][1]}"><div class="dot" aria-hidden="true">${l.no}</div>
-<div class="card"><h2>${l.id?`<a href="#${l.id}">${l.name}</a>`:l.name}</h2><p class="tags"></p><p>${l.about}</p><p class="like">${pinIcon}<span>${s.like}</span></p><button data-n="${l.no}" aria-pressed="false">Show connections</button></div>
-<svg class="art" viewBox="0 0 150 130" aria-hidden="true">${s.art}</svg></li>`}).join('');
+   return `<li id="stop-${l.no}" class="${i%2?'right':'left'} ${l.id?'open':'soon'}" style="--c:${LAYERS[s.layers[0]][1]}">
+<svg class="dot" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="78" fill="${BG}"/><circle class="spin" r="90" fill="none" stroke="var(--c)" stroke-width="5" stroke-dasharray="1.500 12.637"/><circle class="ring" r="78"/>${s.art}<g class="ok"><circle cy="78" r="14" fill="${R}"/><path d="M-6 78l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<b class="num" aria-hidden="true">${String(l.no).padStart(2,'0')}</b>
+<div class="card"><h2>${l.id?`<a href="#${l.id}">${l.name}</a>`:l.name}</h2><p class="tags"></p><p>${l.about}</p><p class="like">${s.like}</p><button data-n="${l.no}" aria-pressed="false">Show connections</button></div></li>`}).join('');
+  // emblems only move while they are on screen
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)));document.querySelectorAll('#stops li').forEach(l=>io.observe(l));sky.start();
   $('layers-on').onclick=e=>{const b=e.target.closest('button');if(!b)return;pin=0;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);mark()};
   $('stops').onclick=e=>{const b=e.target.closest('button');if(!b)return;pin=pin==b.dataset.n?0:+b.dataset.n;on.clear();peek=0;mark()};
   // pointing at a card with a mouse draws its lines
@@ -109,5 +130,5 @@ const atlas=(()=>{
   $('go-on').innerHTML=next?`<a class="go" href="#${next.id}">${done.length?'Continue with':'Start with'} lesson ${next.no}: ${next.name}</a><span>${done.length} of ${BUILT.length} open lessons done</span>`:`<span>You have finished all ${BUILT.length} open lessons. More are coming.</span>`;
   PATH.forEach(l=>{const li=spot(l.no),ok=done.includes(l),at=l.id&&l.id==last;li.classList.toggle('done',ok);
    li.querySelector('.tags').innerHTML=[at&&'You are here',ok&&'Done',!l.id&&'Coming soon'].filter(Boolean).map(x=>`<em>${x}</em>`).join(' ')});
-  draw()}
+  draw();sky.wake()}
  return{build,update,see}})();

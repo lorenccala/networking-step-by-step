@@ -2,7 +2,9 @@
 
 An animated course that explains computer networking to beginners, in plain language.
 
-The course opens on a map: one road through all 20 topics, with layers to switch on (Addresses, Devices, Conversation, Protection) and lines between topics that belong together.
+**Open the course:** https://lorenccala.github.io/networking-step-by-step/
+
+The course opens on a map: one line through all 20 topics, with layers to switch on (Addresses, Devices, Conversation, Protection) and lines between topics that belong together.
 
 Each lesson has a short explanation with an everyday comparison, a step-by-step animation, a hands-on exercise and a quick quiz. It works on computers, tablets and phones.
 
@@ -33,7 +35,7 @@ Each lesson has a short explanation with an everyday comparison, a step-by-step 
 
 ## Open it
 
-Download the repository and open `index.html` in a browser. There is nothing to install or build. The fonts load from Google Fonts, so the page looks best online.
+Or download the repository and open `index.html` in a browser. There is nothing to install or build. The fonts load from Google Fonts, so the page looks best online.
 
 ## Files
 
