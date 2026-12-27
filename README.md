@@ -6,7 +6,7 @@ Networking fundamentals are key to cybersecurity: you can only protect a network
 
 The course opens on a map: one line through all 20 topics, with layers to switch on (Addresses, Devices, Conversation, Protection) and lines between topics that belong together.
 
-Each lesson has a short explanation with an everyday comparison, a step-by-step animation, a hands-on exercise and a quick quiz. It works on computers, tablets and phones.
+Each lesson has a short explanation with an everyday comparison, a step-by-step animation, a hands-on exercise, a note on why the topic matters for security, and a quick quiz. It works on computers, tablets and phones.
 
 ## Lessons
 

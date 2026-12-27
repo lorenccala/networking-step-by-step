@@ -4,7 +4,7 @@
 <title>Networking step by step</title>
 <meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS, firewalls, VPN, proxies and load balancers. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=e9265fb4">
+<link rel="stylesheet" href="site.css?v=8ec50833">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -13,7 +13,7 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="band" id="intro"><div class="in"><div>
 <h1>Networking step by step</h1>
-<p class="lead">Networking fundamentals are key to cybersecurity: you can only protect a network you understand. This course refreshes them step by step: how data travels, how devices find each other, and how connections stay reliable and safe. Every lesson has an animation, an exercise and a short quiz.</p>
+<p class="lead">Networking fundamentals are key to cybersecurity: you can only protect a network you understand. This course refreshes them step by step: how data travels, how devices find each other, and how connections stay reliable and safe. Every lesson has an animation, an exercise, a security note and a short quiz.</p>
 <div id="go-on"></div></div>
 <div class="legend"><h2>Legend</h2><ul>
 <li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 11h64M0 19h64" stroke="#c98b66"/><path d="M0 15h64" stroke="#f34345" stroke-width="2"/></svg>Red line: the way through all 20 lessons</li>
@@ -46,6 +46,10 @@
 <p class="lead">Tap the layers in the order a message passes through them on the laptop, from top to bottom.</p>
 <div class="game"><div><div id="pool"></div><p class="hint" id="hint" aria-live="polite"></p><button id="again">Start again</button></div><ol id="pile"></ol></div></div></section>
 
+<section class="band alt secure" id="osi-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Every layer can be attacked</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>An attacker can tap a cable on layer 1, or build a fake login page on layer 7. If you protect only one layer, the others stay open.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Protect several layers at once, so one mistake is not the end. This is called <b>defence in depth</b>. The layers also help you to explain where a problem is.</p></div></div></div></section>
+
 <section class="band" id="check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="quiz"></div>
 <div class="end"><p><b>Remember:</b> going down, layers add information. Going up, the matching layers read it and take it off.</p><a class="go" href="#packets">Next lesson: Packets</a></div>
@@ -77,6 +81,10 @@
 <section class="band cream" id="packets-practice" data-t="Practice"><div class="in"><h2>Your turn: be the laptop</h2>
 <p class="lead">Your address at home is <b>192.168.1.10</b>. The phone and the TV get packets too. Read the headers and tap only the ones meant for you, in any order.</p>
 <div class="game"><div><div class="inbox" id="p-in"></div><p class="hint" id="p-hint" aria-live="polite"></p><div class="ask" id="p-ask"></div><button id="p-again" style="margin-top:12px">Start again</button></div><div class="board" id="p-board"></div></div></div></section>
+
+<section class="band alt secure" id="packets-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Packets can be read on the way</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>Whoever controls a part of the way can copy the packets that pass. This is called <b>sniffing</b>. Without encryption, they can read everything inside.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Encryption hides the payload, but the addresses in the header stay visible. Defenders record packets too, to find out what happened in an attack.</p></div></div></div></section>
 
 <section class="band" id="packets-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="p-quiz"></div>
@@ -117,6 +125,10 @@
 <section class="band cream" id="ip-practice" data-t="Practice"><div class="in"><h2>Your turn: sort the addresses</h2>
 <p class="lead" id="ip-round"></p>
 <div class="game"><div><p class="big" id="ip-card"></p><div class="ctl" id="ip-pick"></div><p class="hint" id="ip-hint" aria-live="polite"></p><button id="ip-again">Start again</button></div><div class="bins" id="ip-bins"></div></div></div></section>
+
+<section class="band alt secure" id="ip-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>An IP address is not an ID card</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>The sender address in a packet can be faked. This is called <b>IP spoofing</b>. Attackers also work through other people’s computers, so an address does not prove who it was.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Never let somebody in only because of their address. Ask for a password or a certificate as well. Networks can also stop packets that leave with a false sender address.</p></div></div></div></section>
 
 <section class="band" id="ip-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="ip-quiz"></div>
@@ -161,6 +173,10 @@
 <p class="lead">A laptop asks you for <b>www.example.org</b>. You are the assistant now. Find the address by asking the right server each time.</p>
 <div class="game"><div><p class="big ask2" id="dns-q"></p><div class="books" id="dns-opt"></div><p class="hint" id="dns-hint" aria-live="polite"></p><button id="dns-again">Start again</button></div><ol class="log" id="dns-log"></ol></div></div></section>
 
+<section class="band alt secure" id="dns-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>A wrong answer sends you to the wrong place</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>If an attacker can change a DNS answer, the right name leads to a fake website. This is called <b>DNS spoofing</b>.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>HTTPS warns you when the server cannot prove its name. With <b>DNSSEC</b>, answers get a digital signature, so a false one is noticed.</p></div></div></div></section>
+
 <section class="band" id="dns-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="dns-quiz"></div>
 <div class="end"><p><b>Remember:</b> DNS turns names into IP addresses. The resolver does the asking: root knows the endings, .com knows its sites’ DNS servers, and the site’s DNS server knows the address.</p><a class="go" href="#ports">Next lesson: Ports</a></div>
@@ -193,6 +209,10 @@
 <section class="band cream" id="ports-practice" data-t="Practice"><div class="in"><h2>Your turn: be the receptionist</h2>
 <p class="lead">Packets are arriving at your building, 203.0.113.10. Remember which program uses which port, and send each packet to the right room. If you get stuck, a wrong tap gives you a clue.</p>
 <div class="game"><div><p class="big ask2" id="ports-q"></p><div class="books" id="ports-opt"></div><p class="hint" id="ports-hint" aria-live="polite"></p><button id="ports-again">Start again</button></div><ol class="log" id="ports-log"></ol></div></div></section>
+
+<section class="band alt secure" id="ports-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Every open port is a door</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>Attackers knock on many ports to see which ones answer. This is called a <b>port scan</b>. Behind an open port, they may find an old program with a known weakness.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Close every port that you do not need, and keep the programs behind the others up to date. Scan only networks where you have permission.</p></div></div></div></section>
 
 <section class="band" id="ports-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="ports-quiz"></div>
@@ -227,6 +247,10 @@
 <p class="lead">Your public address is <b>198.51.100.7</b>. Use your list to decide what to do with each packet.</p>
 <div class="game"><div><p class="big ask2" id="nat-q"></p><div class="books" id="nat-opt"></div><p class="hint" id="nat-hint" aria-live="polite"></p><button id="nat-again">Start again</button></div><div class="nlist" id="nat-list"></div></div></div></section>
 
+<section class="band alt secure" id="nat-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>NAT hides you, but it is not a firewall</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>NAT usually stops packets that nobody asked for, so people feel safe. But if somebody inside opens a harmful link, the connection starts from inside, and NAT lets it through.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Use a firewall and updates as well. Keep the router’s <b>log</b> too: from outside, all devices share one address, and only the time and the port show which one it was.</p></div></div></div></section>
+
 <section class="band" id="nat-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="nat-quiz"></div>
 <div class="end"><p><b>Remember:</b> the router swaps your private address for its public one, and writes down a port number so it knows who gets the reply.</p><a class="go" href="#dhcp">Next lesson: DHCP</a></div>
@@ -258,6 +282,10 @@
 <section class="band cream" id="dhcp-practice" data-t="Practice"><div class="in"><h2>Your turn: work at reception</h2>
 <p class="lead">You are the DHCP server. Your list shows which addresses are in use. You can give out 192.168.1.10 to 192.168.1.50.</p>
 <div class="game"><div><p class="big ask2" id="dhcp-q"></p><div class="books one" id="dhcp-opt"></div><p class="hint" id="dhcp-hint" aria-live="polite"></p><button id="dhcp-again">Start again</button></div><div class="nlist" id="dhcp-list"></div></div></div></section>
+
+<section class="band alt secure" id="dhcp-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Your laptop believes the first answer</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>Somebody can connect a false DHCP server, called a <b>rogue DHCP server</b>. It can name the attacker’s computer as the router, and then your traffic passes through it.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>In companies, switches can block DHCP answers that come from the wrong socket. This is called <b>DHCP snooping</b>. The list of who had which address also helps after an attack.</p></div></div></div></section>
 
 <section class="band" id="dhcp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="dhcp-quiz"></div>
@@ -295,6 +323,10 @@
 <p class="lead">Packets keep arriving at your junction. Read your signpost and send each one down the right road.</p>
 <div class="game"><div><p class="big ask2" id="router-q"></p><div class="books" id="router-opt"></div><p class="hint" id="router-hint" aria-live="polite"></p><button id="router-again">Start again</button></div><div class="nlist" id="router-list"></div></div></div></section>
 
+<section class="band alt secure" id="router-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Who controls the router controls the traffic</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>An attacker inside your router can watch where you go and send you somewhere else. The usual ways in are old software and a password that was never changed.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Change the <b>default password</b>, install updates, and switch off access from the internet if you do not need it.</p></div></div></div></section>
+
 <section class="band" id="router-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="router-quiz"></div>
 <div class="end"><p><b>Remember:</b> a router reads the destination address, checks its list, and sends the packet to the next stop. Many small steps make the whole trip.</p><button class="go openmap">Open the course map</button></div>
@@ -331,6 +363,10 @@
 <section class="band cream" id="subnet-practice" data-t="Practice"><div class="in"><h2>Your turn: plan the office network</h2>
 <p class="lead">Four small jobs for a network administrator. Every subnet here is a /24, unless the question says something else.</p>
 <div class="game"><div><p class="big ask2" id="subnet-q"></p><div class="books one" id="subnet-opt"></div><p class="hint" id="subnet-hint" aria-live="polite"></p><button id="subnet-again">Start again</button></div><ol class="log" id="subnet-log"></ol></div></div></section>
+
+<section class="band alt secure" id="subnet-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Walls slow an attacker down</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>In one big network, an infected computer can reach all the others. Attackers move from one to the next until they find something valuable. This is called <b>lateral movement</b>.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Put visitors, cameras and important servers into their own subnets, and allow only the traffic that is needed between them. This is called <b>segmentation</b>.</p></div></div></div></section>
 
 <section class="band" id="subnet-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="subnet-quiz"></div>
@@ -370,6 +406,10 @@
 <section class="band cream" id="mac-practice" data-t="Practice"><div class="in"><h2>Your turn: write the envelope</h2>
 <p class="lead">You are the laptop at home. Before a packet leaves, you must choose the next stop.</p>
 <div class="game"><div><p class="big ask2" id="mac-q"></p><div class="books one" id="mac-opt"></div><p class="hint" id="mac-hint" aria-live="polite"></p><button id="mac-again">Start again</button></div><div class="nlist" id="mac-list"></div></div></div></section>
+
+<section class="band alt secure" id="mac-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>A MAC address can be changed</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>A few clicks are enough to give a laptop another MAC address. This is called <b>MAC spoofing</b>. A Wi-Fi that only checks MAC addresses is easy to fool.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Protect your Wi-Fi with a strong password and <b>WPA2 or WPA3</b>. In companies, every person or device should log in. A list of MAC addresses alone is not protection.</p></div></div></div></section>
 
 <section class="band" id="mac-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="mac-quiz"></div>
@@ -411,6 +451,10 @@
 <p class="lead">First you are the TV, then you are the laptop. Decide what to do.</p>
 <div class="game"><div><p class="big ask2" id="arp-q"></p><div class="books one" id="arp-opt"></div><p class="hint" id="arp-hint" aria-live="polite"></p><button id="arp-again">Start again</button></div><div class="nlist" id="arp-list"></div></div></div></section>
 
+<section class="band alt secure" id="arp-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>ARP believes everybody</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>ARP does not check who answers. An attacker in the same network can say “I am the router”, and your traffic goes to them first. This is called <b>ARP spoofing</b>.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>HTTPS keeps the content unreadable, even if somebody is in the middle. In companies, switches can compare ARP answers with the DHCP list and block false ones.</p></div></div></div></section>
+
 <section class="band" id="arp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="arp-quiz"></div>
 <div class="end"><p><b>Remember:</b> ARP asks everyone in your network “who has this IP address?” One device answers with its MAC address, and your laptop writes it down.</p><a class="go" href="#home">Open the course map</a></div>
@@ -446,6 +490,10 @@
 <section class="band cream" id="switch-practice" data-t="Practice"><div class="in"><h2>Your turn: be the switch</h2>
 <p class="lead">Envelopes keep coming in. Use your list, and keep it up to date.</p>
 <div class="game"><div><p class="big ask2" id="switch-q"></p><div class="books one" id="switch-opt"></div><p class="hint" id="switch-hint" aria-live="polite"></p><button id="switch-again">Start again</button></div><div class="nlist sock" id="switch-tab"></div></div></div></section>
+
+<section class="band alt secure" id="switch-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>A free socket is an open door</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>Whoever plugs a cable into a free socket in a meeting room may already be inside the network.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Switch off sockets that nobody uses, and lock the room with the switch. With <b>network access control</b>, a device has to log in before it may take part.</p></div></div></div></section>
 
 <section class="band" id="switch-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="switch-quiz"></div>
@@ -484,6 +532,10 @@
 <p class="lead">A laptop wants to send you a message. Decide how you answer each time.</p>
 <div class="game"><div><p class="big ask2" id="tcp-q"></p><div class="books one" id="tcp-opt"></div><p class="hint" id="tcp-hint" aria-live="polite"></p><button id="tcp-again">Start again</button></div><div class="nlist sock" id="tcp-list"></div></div></div></section>
 
+<section class="band alt secure" id="tcp-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Half a greeting can block a server</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>An attacker sends thousands of SYN messages and never finishes the greeting. The server keeps a place free for each one until it is full. This is called a <b>SYN flood</b>.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Modern servers can wait with reserving a place until the greeting is complete. This is called <b>SYN cookies</b>. Firewalls and providers can also filter the flood.</p></div></div></div></section>
+
 <section class="band" id="tcp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="tcp-quiz"></div>
 <div class="end"><p><b>Remember:</b> TCP says hello first, numbers every piece, waits for “got it”, and sends again what is lost.</p><a class="go" href="#home">Open the course map</a></div>
@@ -520,6 +572,10 @@
 <section class="band cream" id="udp-practice" data-t="Practice"><div class="in"><h2>Your turn: TCP or UDP?</h2>
 <p class="lead">Six jobs are waiting. Choose the right way to send each one.</p>
 <div class="game"><div><p class="big ask2" id="udp-q"></p><div class="books" id="udp-opt"></div><p class="hint" id="udp-hint" aria-live="polite"></p><button id="udp-again">Start again</button></div><div class="bins" id="udp-bins"></div></div></div></section>
+
+<section class="band alt secure" id="udp-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>No greeting means no check</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>UDP does not check if the sender address is real. Attackers send small questions in the name of a victim, and the big answers all go to the victim. This is called an <b>amplification attack</b>.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Do not run servers that answer the whole internet without a reason, and limit how much they answer. Networks should stop packets with a false sender address.</p></div></div></div></section>
 
 <section class="band" id="udp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="udp-quiz"></div>
@@ -565,6 +621,10 @@
 <p class="lead">Requests are coming in. Look at your pages and answer with the right status code.</p>
 <div class="game"><div><p class="big ask2" id="http-q"></p><div class="codes" id="http-opt"></div><p class="hint" id="http-hint" aria-live="polite"></p><button id="http-again">Start again</button></div><div class="nlist" id="http-list"></div></div></div></section>
 
+<section class="band alt secure" id="http-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Never trust what comes in</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>A request can contain anything, also a harmful command typed into a form. A badly built website may carry it out. This is called <b>injection</b>.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Websites have to check everything that visitors send, and they need regular updates. Whoever runs a website should test it before attackers do.</p></div></div></div></section>
+
 <section class="band" id="http-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="http-quiz"></div>
 <div class="end"><p><b>Remember:</b> your browser sends a request, and the server answers with a status code and the page. HTTPS is the same, but nobody on the way can read it.</p><a class="go" href="#home">Open the course map</a></div>
@@ -602,6 +662,10 @@
 <p class="lead">Five servers show you their certificates. Accept them, or show a warning?</p>
 <div class="game"><div><p class="big ask2" id="tls-q"></p><div class="books" id="tls-opt"></div><p class="hint" id="tls-hint" aria-live="polite"></p><button id="tls-again">Start again</button></div><div class="nlist" id="tls-list"></div></div></div></section>
 
+<section class="band alt secure" id="tls-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Old locks can be opened</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>Old versions such as TLS 1.0 and 1.1 have known weaknesses. And <b>expired certificates</b> teach people to click warnings away, also when the danger is real.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Allow only TLS 1.2 and 1.3, and renew certificates automatically. Remember that attackers encrypt their traffic too: locked does not mean harmless.</p></div></div></div></section>
+
 <section class="band" id="tls-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="tls-quiz"></div>
 <div class="end"><p><b>Remember:</b> TLS checks the server’s certificate, makes a secret key that only both sides know, and then locks all the data.</p><a class="go" href="#home">Open the course map</a></div>
@@ -637,6 +701,10 @@
 <section class="band cream" id="firewall-practice" data-t="Practice"><div class="in"><h2>Your turn: be the guard</h2>
 <p class="lead">Six packets are waiting at the gate. Use your rules, not your feeling.</p>
 <div class="game"><div><p class="big ask2" id="firewall-q"></p><div class="books" id="firewall-opt"></div><p class="hint" id="firewall-hint" aria-live="polite"></p><button id="firewall-again">Start again</button></div><div class="nlist rules" id="firewall-tab"></div></div></div></section>
+
+<section class="band alt secure" id="firewall-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>Rules get old</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>A port is opened “just for today” and stays open for years. Nobody remembers why, until an attacker finds it.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Write down why each rule exists and who asked for it. Check the list regularly and remove what nobody needs. This is called a <b>rule review</b>.</p></div></div></div></section>
 
 <section class="band" id="firewall-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="firewall-quiz"></div>
@@ -674,6 +742,10 @@
 <p class="lead">Six situations. Advertising promises a lot, so think carefully.</p>
 <div class="game"><div><p class="big ask2" id="vpn-q"></p><div class="books" id="vpn-opt"></div><p class="hint" id="vpn-hint" aria-live="polite"></p><button id="vpn-again">Start again</button></div><div class="bins" id="vpn-bins"></div></div></div></section>
 
+<section class="band alt secure" id="vpn-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>The VPN server is a popular target</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>It has to be reachable from the whole internet. If it has a weakness that nobody has repaired, attackers may get in without any password.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Install its updates first. Give each person access only to what they need for their work, not to the whole network. This is called <b>least privilege</b>.</p></div></div></div></section>
+
 <section class="band" id="vpn-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="vpn-quiz"></div>
 <div class="end"><p><b>Remember:</b> a VPN is an encrypted tunnel from your device to a VPN server. It hides where you go from the network you are in.</p><a class="go" href="#home">Open the course map</a></div>
@@ -710,6 +782,10 @@
 <p class="lead">Six situations. Decide which of the two can help.</p>
 <div class="game"><div><p class="big ask2" id="proxy-q"></p><div class="books" id="proxy-opt"></div><p class="hint" id="proxy-hint" aria-live="polite"></p><button id="proxy-again">Start again</button></div><div class="bins" id="proxy-bins"></div></div></div></section>
 
+<section class="band alt secure" id="proxy-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>The log can show an infected computer</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>A harmful program on a laptop often contacts its attackers to get orders. This is called <b>command and control</b>. If every laptop goes online directly, nobody may notice.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Send all web traffic through the forward proxy. Its <b>log</b> shows which laptop contacted which website, and when. Protect this log, because it also shows what people do.</p></div></div></div></section>
+
 <section class="band" id="proxy-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="proxy-quiz"></div>
 <div class="end"><p><b>Remember:</b> a forward proxy speaks for the people who ask. A reverse proxy speaks for the servers who answer.</p><a class="go" href="#home">Open the course map</a></div>
@@ -742,6 +818,10 @@
 <section class="band cream" id="balance-practice" data-t="Practice"><div class="in"><h2>Your turn: be the load balancer</h2>
 <p class="lead">Six visitors are waiting. The rule changes, so read it first.</p>
 <div class="game"><div><p class="big ask2" id="balance-q"></p><div class="books" id="balance-opt"></div><p class="hint" id="balance-hint" aria-live="polite"></p><button id="balance-again">Start again</button></div><div class="msg three"><h3>Your three rules</h3><div><b>Round robin</b><span>One after the other</span></div><div><b>Least connections</b><span>The one with the fewest</span></div><div><b>IP hash</b><span>The same visitor, the same server</span></div></div></div></div></section>
+
+<section class="band alt secure" id="balance-security" data-t="Security"><div class="in"><p class="why-sec"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2L45 9v16c0 13-8 22-21 27C11 47 3 38 3 25V9z" fill="var(--ink)"/><path d="M15 26l7 8 12-15" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Why it matters for security</p>
+<h2>When too many visitors are an attack</h2>
+<div class="two"><div style="--c:var(--l7)"><h3>What can go wrong</h3><p>Attackers use thousands of infected computers to send requests at the same time. This is called a <b>DDoS attack</b>, short for <b>Distributed Denial of Service</b>.</p></div><div style="--c:var(--l4)"><h3>What helps</h3><p>Plan before it happens. Know your normal traffic, limit requests, and agree with a provider who can filter the flood. Then everybody knows whom to call.</p></div></div></div></section>
 
 <section class="band" id="balance-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="balance-quiz"></div>
