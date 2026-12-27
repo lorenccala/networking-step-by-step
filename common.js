@@ -16,6 +16,9 @@ const router=(cx,cy,k)=>icon(cx,cy,k,`<circle r="21" fill="${INK}" stroke="var(-
 const homeRouter=(cx,cy,k)=>icon(cx,cy,k,`<path d="M-22 6V-22M22 6V-22" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M-9-10q9-9 18 0M-15-18q15-14 30 0" fill="none" stroke="${INK}" stroke-width="4.500" stroke-linecap="round"/>`+flat(-36,2,72,24,INK,9)+`<circle cx="-22" cy="14" r="4" fill="var(--l4)"/><circle cx="-9" cy="14" r="4" fill="#fff"/><path d="M6 14h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`);
 const cloud=(cx,cy,k)=>icon(cx,cy,k,`<path d="M-34 26a19 19 0 0 1-4-37 25 25 0 0 1 46-13 20 20 0 0 1 29 17 17 17 0 0 1-1 33z" fill="${INK}"/>`);
 
+// printer, 120x95
+const printer=(x,y,k)=>icon(x,y,k,flat(28,2,64,34,INK,6)+flat(36,9,48,27,'#fff',2)+flat(4,30,112,44,INK,10)+`<circle cx="98" cy="43" r="5" fill="var(--l4)"/>`+flat(24,58,72,8,'#fff',4)+flat(28,66,64,27,INK,5));
+
 // DNS address book (90x84) and resolver (76x76), both placed by their centre
 const book=(cx,cy,k,c)=>icon(cx,cy,k,flat(-45,-42,90,84,INK,10)+flat(-33,-32,68,64,c,4)+flat(-45,-24,20,8,INK,4)+flat(-45,16,20,8,INK,4)+[-18,0,18].map(y=>`<path d="M-20 ${y}h20M12 ${y}h13" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`).join(''));
 const resolver=(cx,cy,k)=>icon(cx,cy,k,flat(-38,-38,76,76,INK,18)+`<circle cx="-5" cy="-5" r="16" fill="none" stroke="var(--sun)" stroke-width="7"/><path d="M8 8l14 14" stroke="var(--sun)" stroke-width="9" stroke-linecap="round"/>`);
@@ -45,7 +48,7 @@ function makeQuiz(el,Q,st,save){
 // Each lesson: name, short explanation, id of its <main> once it is built.
 const PATH=[['OSI model','Which steps does a message go through?','osi'],['Packets','Why is it cut into small pieces?','packets'],['IP addresses','How do machines find each other?','ip'],['Router','Which way to the website?','router'],['DNS','How does a name become an address?','dns'],
 ['Ports','Which program should get it?','ports'],['NAT','How do many devices share one address?','nat'],['Subnetting','How do I split a big network?','subnet'],['DHCP','Who gives my laptop its address?','dhcp'],['MAC addresses','How do nearby devices know each other?','mac'],
-['ARP','Who has this address?','arp'],['Switch','How does it reach only one device?'],['TCP','What if something gets lost?'],['UDP','What if speed matters more?'],['HTTP and HTTPS','How do I ask for a page?'],
+['ARP','Who has this address?','arp'],['Switch','How does it reach only one device?','switch'],['TCP','What if something gets lost?'],['UDP','What if speed matters more?'],['HTTP and HTTPS','How do I ask for a page?'],
 ['TLS','How does it stay private?'],['Firewalls','Who may come in?'],['VPN','How do I work safely from outside?'],['Proxies','Who can speak on my behalf?'],['Load balancers','How do many servers share the work?']].map((l,i)=>({name:l[0],about:l[1],id:l[2],no:i+1}));
 const BUILT=PATH.filter(l=>l.id);
 function start(){

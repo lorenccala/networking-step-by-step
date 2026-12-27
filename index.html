@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses and ARP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP and switches. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=cfa4c2e2">
+<link rel="stylesheet" href="site.css?v=f305aca5">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -416,9 +416,45 @@
 <div class="quiz" id="arp-quiz"></div>
 <div class="end"><p><b>Remember:</b> ARP asks everyone in your network “who has this IP address?” One device answers with its MAC address, and your laptop writes it down.</p><a class="go" href="#home">Open the course map</a></div>
 </div></section></main>
+<main id="switch" hidden>
+<section class="band alt" id="switch-what" data-t="What"><div class="in">
+<h1>Switch</h1><p class="lead">You can find the name of a nearby device now. But how does the envelope reach only that one device, and not all of them? That is the job of the switch. It is a box with many sockets for cables, and it connects the devices of one network.</p>
+<h2 class="gap">Think of the postal worker in your street</h2>
+<p class="lead">On the first day they know nobody. But they notice who hands them a letter at which door. After a few days they know every name, and each letter goes straight to the right door.</p>
+<div class="who" id="switch-cast"></div>
+<div class="note"><h3>Careful: engineers call these sockets “ports”</h3><p>It is the same word as in the Ports lesson, but a different thing. There, a port is a number for a program, like 443. On a switch, a port is a real hole for a cable. In this lesson we say “socket”, so nobody mixes them up.</p></div>
+</div></section>
+
+<section class="band" id="switch-watch" data-t="Watch"><div class="in">
+<h2>Watch the switch learn</h2><p class="lead">Your laptop wants to print. The switch has just been plugged in, so it has to find out who is where.</p>
+<div class="stage"><div><svg class="scene" id="switch-scene" role="img" aria-label="A switch with four sockets connects a laptop, a TV, a file server and a printer. At first it sends the envelope to every socket. After the printer answers, it sends it only to socket 4"></svg><div class="nlist sign" id="switch-list"></div></div>
+<div><div class="cap" id="switch-cap" aria-live="polite"></div>
+<input type="range" id="switch-scrub" min="0" max="6" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="switch-back">Back</button><button id="switch-play" class="go">Play</button><button id="switch-next">Next</button></div>
+<div class="speed"><label for="switch-speed">Speed</label><select id="switch-speed"><option value="12500">Slow</option><option value="9000" selected>Normal</option><option value="5400">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="switch-quiet" data-t="Why"><div class="in"><h2>Why not simply send everything to everyone?</h2>
+<p class="lead">Older boxes, called hubs, did exactly that. Choose who your laptop writes to, and compare what the others hear.</p>
+<div class="view" id="switch-to"></div><div class="two gets" id="switch-both" aria-live="polite"></div>
+<div class="why"><div><h3>Less noise</h3><p>Nobody has to read envelopes that are meant for others.</p></div><div><h3>More speed</h3><p>Several pairs of devices can talk at the same time, each at full speed.</p></div><div><h3>More privacy</h3><p>Normally, your envelopes do not even reach the other devices.</p></div></div></div></section>
+
+<section class="band" id="switch-layer" data-t="Or router?"><div class="in"><h2>Switch or router?</h2>
+<p class="lead">They look alike, but they work on different layers. A switch connects the devices <b>inside</b> one network. A router connects <b>different</b> networks.</p>
+<ol class="osi7" id="switch-osi"></ol>
+<div class="why" style="margin-top:28px"><div><h3>At home you have both</h3><p>The sockets on the back of your router box are a small switch. The box is a router, a switch and Wi-Fi in one.</p></div><div><h3>Not the ARP cache</h3><p>Your laptop’s notebook joins IP and MAC addresses. The list in the switch joins MAC addresses and sockets.</p></div><div><h3>Old notes disappear</h3><p>If a device is silent for a while, often five minutes, the switch forgets it and learns it again later.</p></div></div></div></section>
+
+<section class="band cream" id="switch-practice" data-t="Practice"><div class="in"><h2>Your turn: be the switch</h2>
+<p class="lead">Envelopes keep coming in. Use your list, and keep it up to date.</p>
+<div class="game"><div><p class="big ask2" id="switch-q"></p><div class="books one" id="switch-opt"></div><p class="hint" id="switch-hint" aria-live="polite"></p><button id="switch-again">Start again</button></div><div class="nlist sock" id="switch-tab"></div></div></div></section>
+
+<section class="band" id="switch-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="switch-quiz"></div>
+<div class="end"><p><b>Remember:</b> a switch learns which device is at which socket. Then it sends each envelope only to the right one.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section></main>
 <footer class="band"><div class="in"><p>Created by Lorenc Çala. Built with Claude.</p></div></footer>
 
-<script src="common.js?v=b5497cba"></script>
+<script src="common.js?v=e3d528d4"></script>
 <script src="map.js?v=0ae1e959"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
@@ -430,6 +466,7 @@
 <script src="router.js?v=d149e721"></script>
 <script src="subnet.js?v=737918aa"></script>
 <script src="mac.js?v=aa7b7eb7"></script>
-<script src="arp.js?v=aa35c556"></script>
+<script src="arp.js?v=efac6d8f"></script>
+<script src="switch.js?v=458ca293"></script>
 <script>start()</script>
 </body></html>

@@ -12,8 +12,6 @@ let st={step:0,n:0,pick:0,ans:[null,null,null]},G,t=0,raf=0,shown=-1;
 const save=()=>{try{localStorage.setItem('net-course-arp',JSON.stringify(st))}catch{}};
 try{const o=JSON.parse(localStorage.getItem('net-course-arp')),r=(v,m)=>Math.min(m,Math.max(0,v|0));if(o&&Array.isArray(o.ans))st={step:r(o.step,6),n:r(o.n,5),pick:r(o.pick,3),ans:[0,1,2].map(i=>[0,1,2].includes(o.ans[i])?o.ans[i]:null)}}catch{}
 const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2,HOME='#d6eee2';
-// printer, 120x95
-const printer=(x,y,k)=>icon(x,y,k,flat(28,2,64,34,INK,6)+flat(36,9,48,27,'#fff',2)+flat(4,30,112,44,INK,10)+`<circle cx="98" cy="43" r="5" fill="var(--l4)"/>`+flat(24,58,72,8,'#fff',4)+flat(28,66,64,27,INK,5));
 
 function draw(){
  const e=$('arp-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
