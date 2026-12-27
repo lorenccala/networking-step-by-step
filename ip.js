@@ -2,8 +2,8 @@
 const CAP=[['The problem','Who is it for?','Your laptop has a packet to send across the internet. Three servers could take it, and so far nothing tells them apart.'],
 ['The answer','Give each one an address','Now the header can say where to go. Your laptop has one too. It is green because it is private: it only works inside your home. The blue ones are public.'],
 ['On the way','Routers read the address','Your home router passes the packet to the internet, where more routers send it on to 203.0.113.10. The other servers never see it.'],
-['Look closer','Four numbers with dots','This style is called IPv4. Each number can be anything from 0 to 255.'],
-['Look closer','Underneath, 32 bits','Each number is really eight tiny on or off switches, called bits. Four times eight makes 32.'],
+['Look closer','Four numbers with dots','This style is called <b>IPv4</b>. Each number can be anything from 0 to 255.'],
+['Look closer','Underneath, 32 bits','Each number is really eight tiny on or off switches, called <b>bits</b>. Four times eight makes 32.'],
 ['The limit','IPv4 is too small','32 bits give about 4.3 billion addresses. That is not even one for each person on Earth.'],
 ['The solution','IPv6 has far more room','128 bits is four times as long, but every extra bit doubles the number of addresses. The total is enormous.']];
 const DUR=[0,900,2400,1300,1500,1500,1900],A4=[203,0,113,10],A6='2001:db8:4a2c:7:91ff:3e0b:52d8:10';

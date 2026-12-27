@@ -89,9 +89,9 @@ const ro2=new ResizeObserver(drawDuo);ro2.observe($('router-pair'));
 
 // ---------- read a signpost ----------
 const LN=[['198.51.100.x','Homes in your area'],[NETW,'North router'],['8.8.8.x','West router'],['Everything else','Other providers']];
-const DS=[[TO,1,'It starts with 203.0.113, so the second line fits. The packet goes to the north router.'],['8.8.8.8',2,'It starts with 8.8.8, so the third line fits. The packet goes to the west router.'],['198.51.100.7',0,'It starts with 198.51.100, so the first line fits. This is your own home’s public address, seen from the provider.'],['192.0.2.80',3,'None of the first three lines fit. So the packet takes the road for everything else. This line is called the default route.']];
+const DS=[[TO,1,'It starts with 203.0.113, so the second line fits. The packet goes to the north router.'],['8.8.8.8',2,'It starts with 8.8.8, so the third line fits. The packet goes to the west router.'],['198.51.100.7',0,'It starts with 198.51.100, so the first line fits. This is your own home’s public address, seen from the provider.'],['192.0.2.80',3,'None of the first three lines fit. So the packet takes the road for everything else. This line is called the <b>default route</b>.']];
 const pick=i=>{$('router-pick').innerHTML=DS.map((d,k)=>`<button data-i="${k}" aria-pressed="${k==i}">To ${d[0]}</button>`).join('');
- $('router-lines').innerHTML='<h3>Signpost at your provider</h3><div class="hd"><span>Packets to</span><span>Next stop</span></div>'+LN.map((l,k)=>`<div class="${k==DS[i][1]?'hit':''}"><b>${l[0]}</b><b>${l[1]}</b></div>`).join('');$('router-exp').textContent=DS[i][2]};
+ $('router-lines').innerHTML='<h3>Signpost at your provider</h3><div class="hd"><span>Packets to</span><span>Next stop</span></div>'+LN.map((l,k)=>`<div class="${k==DS[i][1]?'hit':''}"><b>${l[0]}</b><b>${l[1]}</b></div>`).join('');$('router-exp').innerHTML=DS[i][2]};
 $('router-pick').onclick=e=>{const b=e.target.closest('button');if(b){st.pick=+b.dataset.i;save();pick(st.pick);$('router-pick').children[st.pick].focus({preventScroll:true})}};pick(st.pick);
 
 // ---------- practice: be the router ----------

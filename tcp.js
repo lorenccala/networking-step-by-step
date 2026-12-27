@@ -1,10 +1,10 @@
 { // Lesson 13: TCP. Three greetings open the connection, then a sentence travels in four numbered pieces and one gets lost. Drawn from one number, t = 0..7.
 const WORD=['Please','do','not','wait'];
 const CAP=[['Before we start','Nobody is connected yet','Your laptop wants to send a message: “Please do not wait”. First it has to know that the server is there and listening.'],
-['Hello, part 1: SYN','“Can we talk?”','The laptop asks for a connection. It is the one who starts, so it is called the client.'],
+['Hello, part 1: SYN','“Can we talk?”','The laptop asks for a connection. It is the one who starts, so it is called the <b>client</b>.'],
 ['Hello, part 2: SYN-ACK','“Yes, I hear you. Do you hear me?”','The server answers and asks back. Now the laptop knows that the way there and the way back both work.'],
-['Hello, part 3: ACK','“Yes. Let’s start.”','Now the server knows it too. The connection is open. These three messages are called the three-way handshake.'],
-['Numbered pieces','“I got 1 and 2”','Every piece has a number. The server confirms what has arrived. This confirmation is called an ACK.'],
+['Hello, part 3: ACK','“Yes. Let’s start.”','Now the server knows it too. The connection is open. These three messages are called the <b>three-way handshake</b>.'],
+['Numbered pieces','“I got 1 and 2”','Every piece has a number. The server confirms what has arrived. This confirmation is called an <b>ACK</b>.'],
 ['Something goes wrong','Piece 3 gets lost','Piece 4 arrives, but piece 3 does not. Read it without the word “not”: the message would say the opposite.'],
 ['TCP notices','“Where is 3?”','The numbers show the gap. The server keeps piece 4, waits, and tells the laptop what is missing.'],
 ['Send it again','Complete, and in the right order','The laptop sends piece 3 once more. Only now does the server read the message: “Please do not wait”.']];
@@ -57,8 +57,8 @@ const call=`<path d="M-26-30l12-4 9 19-8 7c4 9 9 14 18 18l7-8 19 9-4 12c-3 8-13 
 $('tcp-cast').innerHTML=[['var(--sun)',see('-38 -38 76 76',call),'Handshake','“Hello, can you hear me?”','Three short messages before anything else. Then both sides are ready.','SYN, SYN-ACK, ACK'],['var(--l4)',see('-36 -30 72 60',num),'Segment','One numbered sentence','A piece of the data with a number on it. It travels inside a packet.','Piece 3 of 4'],['var(--l3)',see('-33 -33 66 66',tick),'ACK','“Got it”','The other side confirms what has arrived. ACK is short for acknowledgement.','“Got 1 and 2”'],['var(--l1)',see('-36 -36 72 72',redo),'Retransmission','“Sorry, say that again”','If a piece gets lost, it is sent once more.','Piece 3 again']].map(c=>`<div style="--c:${c[0]}">${c[1]}<h3>${c[2]}</h3><b>${c[3]}</b><p>${c[4]}</p><p class="by"><b>Example:</b> ${c[5]}</p></div>`).join('');
 
 // ---------- speed ----------
-const PC=[['Just connected',2,'Your laptop starts carefully with a few pieces. If all of them are confirmed, it sends more the next time.'],['All is well',8,'Every piece is confirmed quickly, so your laptop sends many pieces before it waits for an answer.'],['The server is busy',3,'The server says how much it can take right now, and your laptop sends no more than that. This is called flow control.'],['The network is crowded',4,'Pieces get lost on the way. Your laptop sees this as a traffic jam and sends about half as much. This is called congestion control.']];
-const pace=i=>{$('tcp-pick').innerHTML=PC.map((p,k)=>`<button data-i="${k}" aria-pressed="${k==i}">${p[0]}</button>`).join('');$('tcp-flow').innerHTML=[...Array(8)].map((x,k)=>`<i class="${k<PC[i][1]?'on':''}">${k<PC[i][1]?k+1:''}</i>`).join('');$('tcp-many').textContent=`${PC[i][1]} pieces at once, then wait for the answer`;$('tcp-why').textContent=PC[i][2]};
+const PC=[['Just connected',2,'Your laptop starts carefully with a few pieces. If all of them are confirmed, it sends more the next time.'],['All is well',8,'Every piece is confirmed quickly, so your laptop sends many pieces before it waits for an answer.'],['The server is busy',3,'The server says how much it can take right now, and your laptop sends no more than that. This is called <b>flow control</b>.'],['The network is crowded',4,'Pieces get lost on the way. Your laptop sees this as a traffic jam and sends about half as much. This is called <b>congestion control</b>.']];
+const pace=i=>{$('tcp-pick').innerHTML=PC.map((p,k)=>`<button data-i="${k}" aria-pressed="${k==i}">${p[0]}</button>`).join('');$('tcp-flow').innerHTML=[...Array(8)].map((x,k)=>`<i class="${k<PC[i][1]?'on':''}">${k<PC[i][1]?k+1:''}</i>`).join('');$('tcp-many').textContent=`${PC[i][1]} pieces at once, then wait for the answer`;$('tcp-why').innerHTML=PC[i][2]};
 $('tcp-pick').onclick=e=>{const b=e.target.closest('button');if(b){st.pace=+b.dataset.i;save();pace(st.pace);$('tcp-pick').children[st.pace].focus({preventScroll:true})}};pace(st.pace);
 
 // ---------- practice: be the server ----------

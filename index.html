@@ -4,7 +4,7 @@
 <title>Networking step by step</title>
 <meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS and firewalls. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=4dbf3490">
+<link rel="stylesheet" href="site.css?v=2e982073">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -25,7 +25,7 @@
 <main id="osi" hidden>
 <section class="band" id="watch" data-t="Watch"><div class="in">
 <h1>The OSI model</h1>
-<p class="lead">How does a message get from your laptop to a server? It goes through seven layers, one after another, and cannot skip any. Step through and watch.</p>
+<p class="lead">OSI stands for <b>Open Systems Interconnection</b>. How does a message get from your laptop to a server? It goes through seven layers, one after another, and cannot skip any. Step through and watch.</p>
 <div class="stage"><svg class="scene" id="scene" role="img" aria-label="A message moves down seven layers on a laptop, across a cable, and up seven layers on a server"></svg>
 <div><div class="cap" id="cap" aria-live="polite"></div>
 <input type="range" id="scrub" min="0" max="16" value="0" aria-label="Step in the journey">
@@ -86,7 +86,7 @@
 </div></section></main>
 <main id="ip" hidden>
 <section class="band" id="ip-watch" data-t="Watch"><div class="in">
-<h1>IP addresses</h1><p class="lead">A packet is ready to leave. Out of billions of machines, how does the network know which one it is for?</p>
+<h1>IP addresses</h1><p class="lead">A packet is ready to leave. Out of billions of machines, how does the network know which one it is for? By its IP address. IP stands for <b>Internet Protocol</b>.</p>
 <div class="stage"><svg class="scene" id="ip-scene" role="img" aria-label="A packet is delivered by its IP address, then the address opens up into four numbers and 32 bits, and is compared with a 128-bit IPv6 address"></svg>
 <div><div class="cap" id="ip-cap" aria-live="polite"></div>
 <input type="range" id="ip-scrub" min="0" max="6" value="0" aria-label="Step in the lesson">
@@ -95,7 +95,7 @@
 </div></div></div></section>
 
 <section class="band alt" id="ip-switches" data-t="Switches"><div class="in"><h2>Each number is eight switches</h2>
-<p class="lead">Computers store everything as switches that are on or off, called bits. Each switch has a value. Add up the ones that are on. Tap them and watch the address change.</p>
+<p class="lead">Computers store everything as switches that are on or off, called <b>bits</b>. Each switch has a value. Add up the ones that are on. Tap them and watch the address change.</p>
 <div class="sw" id="ip-sw"></div>
 <div class="swout"><p id="ip-sum" aria-live="polite"></p><div class="ctl"><button id="ip-off">All off</button><button id="ip-on">All on</button></div></div>
 <p class="big" id="ip-addr"></p>
@@ -107,7 +107,7 @@
 <div style="--c:var(--l3)"><h3>Public: the building address</h3><p>What everyone outside uses to find the building. It has to be unique in the whole world.</p></div></div>
 <div class="view" id="ip-view"><button data-v="0">Show private</button><button data-v="1">Show public</button><button data-v="2">Same number twice?</button></div>
 <p id="ip-vcap" aria-live="polite"></p><div class="homes" id="ip-homes"></div>
-<p class="lead">Your router stands between the two and swaps the addresses as packets pass. That trick is called NAT, and it has its own lesson.</p></div></section>
+<p class="lead">Your router stands between the two and swaps the addresses as packets pass. That trick is called <b>NAT</b>, and it has its own lesson.</p></div></section>
 
 <section class="band alt" id="ip-versions" data-t="Versions"><div class="in"><h2>Two versions are in use today</h2>
 <p class="lead">Think of a town that runs out of house numbers. IPv4 was planned when few computers existed. IPv6 is the new, much longer numbering.</p>
@@ -126,7 +126,7 @@
 </div></section></main>
 <main id="dns" hidden>
 <section class="band alt" id="dns-who" data-t="Who"><div class="in">
-<h1>DNS</h1><p class="lead">DNS stands for Domain Name System. It is the internet’s contact list: you give it a name such as example.com, and it gives you the IP address.</p>
+<h1>DNS</h1><p class="lead">DNS stands for <b>Domain Name System</b>. It is the internet’s contact list: you give it a name such as example.com, and it gives you the IP address.</p>
 <h2 class="gap">One list would be far too big, so four helpers share the work</h2>
 <p class="lead">Imagine looking for one person in a huge office building. You send an assistant, who asks at the front desk, then on the right floor, then at the right office.</p>
 <div class="who" id="dns-cast"></div>
@@ -153,7 +153,7 @@
 <div class="view" id="dns-pick"></div><ol class="parts" id="dns-parts"></ol></div></section>
 
 <section class="band" id="dns-saved" data-t="Saved"><div class="in"><h2>The second visit skips the questions</h2>
-<p class="lead">Your laptop and the resolver both keep the answer for a while. This saved copy is called a cache.</p>
+<p class="lead">Your laptop and the resolver both keep the answer for a while. This saved copy is called a <b>cache</b>.</p>
 <div class="lane"><h3>First visit</h3><div class="hops"><i>Ask resolver</i><i>Ask root</i><i>Ask .com</i><i>Ask the site’s DNS</i><i class="end2">Open the site</i></div></div>
 <div class="lane"><h3>Second visit</h3><div class="hops"><i class="sv">Saved answer</i><i class="end2">Open the site</i></div></div>
 <div class="why"><div><h3>Saved answers expire</h3><p>The website’s owner decides how long an answer may be kept, often minutes or hours.</p></div><div><h3>Changes take time</h3><p>When a site moves to a new address, some people reach the old one until their saved copy expires.</p></div><div><h3>When DNS fails</h3><p>The website may be working fine, but your browser cannot find it. It looks as if the internet is down.</p></div></div></div></section>
@@ -169,7 +169,7 @@
 </div></section></main>
 <main id="ports" hidden>
 <section class="band alt" id="ports-what" data-t="What"><div class="in">
-<h1>Ports</h1><p class="lead">The IP address brings a packet to the right machine. But that machine runs many programs at once. A port is a number that says which program the packet is for.</p>
+<h1>Ports</h1><p class="lead">The IP address brings a packet to the right machine. But that machine runs many programs at once. A <b>port</b> is a number that says which program the packet is for.</p>
 <h2 class="gap">Think of an office building</h2>
 <div class="who t3" id="ports-cast"></div>
 <div class="note"><h3>A port is only a number</h3><p>It is not the socket where you plug in a cable, even though people call that a port too. Nothing on the machine moves or opens. The number is written in the packet, next to the address.</p></div>
@@ -201,7 +201,7 @@
 </div></section></main>
 <main id="nat" hidden>
 <section class="band alt" id="nat-what" data-t="What"><div class="in">
-<h1>NAT</h1><p class="lead">NAT stands for Network Address Translation. It lets all the devices in your home share one public address. Your router does it for every packet that leaves or comes back.</p>
+<h1>NAT</h1><p class="lead">NAT stands for <b>Network Address Translation</b>. It lets all the devices in your home share one public address. Your router does it for every packet that leaves or comes back.</p>
 <h2 class="gap">Think of a company mailroom</h2>
 <p class="lead">You write a letter at your desk. The mailroom sends it with the company’s address and a reference number, and notes the number in a list. When the reply arrives, the list shows whose desk it belongs to.</p>
 <div class="who" id="nat-cast"></div>
@@ -234,7 +234,7 @@
 </div></section></main>
 <main id="dhcp" hidden>
 <section class="band alt" id="dhcp-what" data-t="What"><div class="in">
-<h1>DHCP</h1><p class="lead">Who gave your laptop the address 192.168.1.10? DHCP did. It gives every new device an address automatically, the moment it joins the network. The letters stand for Dynamic Host Configuration Protocol.</p>
+<h1>DHCP</h1><p class="lead">Who gave your laptop the address 192.168.1.10? DHCP did. It gives every new device an address automatically, the moment it joins the network. The letters stand for <b>Dynamic Host Configuration Protocol</b>.</p>
 <h2 class="gap">Think of checking in at a hotel</h2>
 <p class="lead">You arrive without a room. Reception finds a free one and gives you a key card. You keep the room until check-out, and you can ask to stay longer.</p>
 <div class="who" id="dhcp-cast"></div>
@@ -288,7 +288,7 @@
 </div></div></div></section>
 
 <section class="band" id="router-table" data-t="Signpost"><div class="in"><h2>How to read a signpost</h2>
-<p class="lead">A router’s list is called a routing table. It compares the start of the address with each line. If no line fits, it uses the last one: “everything else”.</p>
+<p class="lead">A router’s list is called a <b>routing table</b>. It compares the start of the address with each line. If no line fits, it uses the last one: “everything else”.</p>
 <div class="view" id="router-pick"></div><div class="nlist sign wide" id="router-lines"></div><p class="exp" id="router-exp" aria-live="polite"></p>
 <div class="why" style="margin-top:20px"><div><h3>Only the next stop</h3><p>No router knows the full route. Each one makes one small decision.</p></div><div><h3>Routers share news</h3><p>Big routers tell each other when a road opens or closes, and update their lists by themselves.</p></div><div><h3>See it yourself</h3><p>Open a command window and type <b>tracert example.com</b> on Windows, or <b>traceroute example.com</b> on a Mac. It lists the routers on the way.</p></div></div></div></section>
 
@@ -302,7 +302,7 @@
 </div></section></main>
 <main id="subnet" hidden>
 <section class="band alt" id="subnet-what" data-t="What"><div class="in">
-<h1>Subnetting</h1><p class="lead">Subnetting means dividing one big network into smaller ones. Each small network is called a subnet. That keeps things tidy, quiet and safer.</p>
+<h1>Subnetting</h1><p class="lead">Subnetting means dividing one big network into smaller ones. Each small network is called a <b>subnet</b>. That keeps things tidy, quiet and safer.</p>
 <h2 class="gap">Think of a big office hall</h2>
 <p class="lead">Three hundred people work in one hall. Everyone hears everyone, and anybody can walk up to the accounting desk. So the company builds walls and makes departments, with one door between them.</p>
 <div class="who" id="subnet-cast"></div>
@@ -319,7 +319,7 @@
 </div></div></div></section>
 
 <section class="band alt" id="subnet-size" data-t="Size"><div class="in"><h2>What does /24 mean?</h2>
-<p class="lead">An address has 32 bits, as you saw in the IP lesson. The number after the slash says how many of them name the subnet. The rest are for the devices. This way of writing is called CIDR. Move the slider and watch the line between the two parts.</p>
+<p class="lead">An address has 32 bits, as you saw in the IP lesson. The number after the slash says how many of them name the subnet. The rest are for the devices. This way of writing is called <b>CIDR</b>. Move the slider and watch the line between the two parts.</p>
 <p class="big" id="subnet-net"></p>
 <div class="b32" id="subnet-bits" aria-hidden="true"></div>
 <label class="sl"><span>Subnet bits</span><input type="range" id="subnet-pre" min="16" max="30" value="24"></label>
@@ -339,18 +339,18 @@
 </div></section></main>
 <main id="mac" hidden>
 <section class="band alt" id="mac-what" data-t="What"><div class="in">
-<h1>MAC addresses</h1><p class="lead">Your laptop already has an IP address. So why does it need a second one? Because the IP address is for the whole trip, and the MAC address is for the next step. It is how devices close to each other know who is who.</p>
+<h1>MAC addresses</h1><p class="lead">Your laptop already has an IP address. So why does it need a second one? Because the IP address is for the whole trip, and the MAC address is for the next step. It is how devices close to each other know who is who. MAC stands for <b>Media Access Control</b>.</p>
 <h2 class="gap">Think of your name and your address</h2>
 <p class="lead">When you move to another city, your address changes, but your name stays the same. A device has both as well.</p>
 <div class="who" id="mac-cast"></div>
-<div class="note"><h3>Is this about Apple Mac computers?</h3><p>No, it only looks the same. MAC stands for Media Access Control. Phones, TVs, printers and Windows laptops all have a MAC address. It is written in six pairs, like 0C:4E:1B:72:30:A7. All addresses on this page are made up.</p></div>
+<div class="note"><h3>Is this about Apple Mac computers?</h3><p>No, it only looks the same. Phones, TVs, printers and Windows laptops all have a MAC address. It is written in six pairs, like 0C:4E:1B:72:30:A7. All addresses on this page are made up.</p></div>
 </div></section>
 
 <section class="band" id="mac-near" data-t="At home"><div class="in"><h2>Start small: inside your home</h2>
 <p class="lead">Every device here has two addresses: IP in green, MAC in violet. Your laptop wants to send a packet. Choose who it is for, and read what is on the envelope.</p>
 <div class="view" id="mac-to"></div><svg id="mac-home" role="img" aria-label="A home network with a laptop, a phone, a TV and a router. Each has an IP address and a MAC address. An envelope travels from the laptop to the chosen device, or to the router if the packet is for a website"></svg>
 <div id="mac-hl"></div><p class="exp" id="mac-why" aria-live="polite"></p>
-<div class="note"><h3>How does the laptop know the phone’s MAC address?</h3><p>It asks. That has its own name, ARP, and it is the next lesson.</p></div></div></section>
+<div class="note"><h3>How does the laptop know the phone’s MAC address?</h3><p>It asks. That has its own name, <b>ARP</b>, and it is the next lesson.</p></div></div></section>
 
 <section class="band alt" id="mac-watch" data-t="Watch"><div class="in">
 <h2>Now the long trip: new envelope at every stop</h2><p class="lead">The packet goes to a website. Watch the two addresses under the picture: one changes, one does not.</p>
@@ -378,7 +378,7 @@
 </div></section></main>
 <main id="arp" hidden>
 <section class="band alt" id="arp-what" data-t="What"><div class="in">
-<h1>ARP</h1><p class="lead">In the last lesson, every envelope needed the MAC address of the next stop. But your laptop often knows only the IP address. ARP finds the missing one. The letters stand for Address Resolution Protocol.</p>
+<h1>ARP</h1><p class="lead">In the last lesson, every envelope needed the MAC address of the next stop. But your laptop often knows only the IP address. ARP finds the missing one. The letters stand for <b>Address Resolution Protocol</b>.</p>
 <h2 class="gap">Think of calling down your street</h2>
 <p class="lead">You have a letter for number 13, but you do not know who lives there. So you call out: “Who lives at number 13?” Everyone hears you. Only one neighbour answers, and tells you their name.</p>
 <div class="who" id="arp-cast"></div>
@@ -435,7 +435,7 @@
 </div></div></div></section>
 
 <section class="band alt" id="switch-quiet" data-t="Why"><div class="in"><h2>Why not simply send everything to everyone?</h2>
-<p class="lead">Older boxes, called hubs, did exactly that. Choose who your laptop writes to, and compare what the others hear.</p>
+<p class="lead">Older boxes, called <b>hubs</b>, did exactly that. Choose who your laptop writes to, and compare what the others hear.</p>
 <div class="view" id="switch-to"></div><div class="two gets" id="switch-both" aria-live="polite"></div>
 <div class="why"><div><h3>Less noise</h3><p>Nobody has to read envelopes that are meant for others.</p></div><div><h3>More speed</h3><p>Several pairs of devices can talk at the same time, each at full speed.</p></div><div><h3>More privacy</h3><p>Normally, your envelopes do not even reach the other devices.</p></div></div></div></section>
 
@@ -454,7 +454,7 @@
 </div></section></main>
 <main id="tcp" hidden>
 <section class="band alt" id="tcp-what" data-t="What"><div class="in">
-<h1>TCP</h1><p class="lead">Packets can get lost or arrive in the wrong order. So why does a downloaded file still work? Because TCP checks every piece and repairs what is missing. The letters stand for Transmission Control Protocol.</p>
+<h1>TCP</h1><p class="lead">Packets can get lost or arrive in the wrong order. So why does a downloaded file still work? Because TCP checks every piece and repairs what is missing. The letters stand for <b>Transmission Control Protocol</b>.</p>
 <h2 class="gap">Think of reading a text to a friend on the phone</h2>
 <p class="lead">First you say hello and check that you hear each other. Then you read sentence by sentence, and your friend says “got it”. If the line crackles, you say that sentence again.</p>
 <div class="who" id="tcp-cast"></div>
@@ -492,7 +492,7 @@
 </div></section></main>
 <main id="udp" hidden>
 <section class="band alt" id="udp-what" data-t="What"><div class="in">
-<h1>UDP</h1><p class="lead">TCP checks everything and repeats what is lost. But sometimes there is no time for that. UDP sends the data and does not look back. The letters stand for User Datagram Protocol.</p>
+<h1>UDP</h1><p class="lead">TCP checks everything and repeats what is lost. But sometimes there is no time for that. UDP sends the data and does not look back. The letters stand for <b>User Datagram Protocol</b>.</p>
 <h2 class="gap">Think of a football match on the radio</h2>
 <p class="lead">The reporter talks and talks. They never ask “did you hear that?” and never repeat a sentence. If you miss a word, the match goes on. A report that is complete but ten minutes late would be useless.</p>
 <div class="who" id="udp-cast"></div>
@@ -528,7 +528,7 @@
 </div></section></main>
 <main id="http" hidden>
 <section class="band alt" id="http-what" data-t="What"><div class="in">
-<h1>HTTP and HTTPS</h1><p class="lead">The connection to the website is open. But how do you ask for a page? With HTTP, the language that browsers and web servers speak. The letters stand for Hypertext Transfer Protocol, and the S in HTTPS stands for Secure.</p>
+<h1>HTTP and HTTPS</h1><p class="lead">The connection to the website is open. But how do you ask for a page? With HTTP, the language that browsers and web servers speak. The letters stand for <b>Hypertext Transfer Protocol</b>, and the S in HTTPS stands for <b>Secure</b>.</p>
 <h2 class="gap">Think of ordering in a restaurant</h2>
 <p class="lead">You tell the waiter what you want. The waiter goes to the kitchen and comes back, either with your dish or with a short answer such as “we do not have that”.</p>
 <div class="who" id="http-cast"></div>
@@ -572,7 +572,7 @@
 </div></section></main>
 <main id="tls" hidden>
 <section class="band alt" id="tls-what" data-t="What"><div class="in">
-<h1>TLS</h1><p class="lead">In the last lesson, the S in HTTPS made everything unreadable for strangers. TLS is what does this work. It locks the data, and it checks that you are talking to the right server. The letters stand for Transport Layer Security.</p>
+<h1>TLS</h1><p class="lead">In the last lesson, the S in HTTPS made everything unreadable for strangers. TLS is what does this work. It locks the data, and it checks that you are talking to the right server. The letters stand for <b>Transport Layer Security</b>.</p>
 <h2 class="gap">Think of your first meeting with a bank adviser</h2>
 <p class="lead">You greet each other. The adviser shows an ID card, and you check it. Then you agree on a secret code, and only then do you talk about money.</p>
 <div class="who" id="tls-cast"></div>
@@ -645,24 +645,24 @@
 </div></section></main>
 <footer class="band"><div class="in"><p>© 2026 Lorenc Çala</p></div></footer>
 
-<script src="common.js?v=64229ca4"></script>
-<script src="map.js?v=0ae1e959"></script>
+<script src="common.js?v=daba358b"></script>
+<script src="map.js?v=f5539240"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
-<script src="ip.js?v=643c384a"></script>
-<script src="dns.js?v=d0f6aea7"></script>
+<script src="ip.js?v=aba35e08"></script>
+<script src="dns.js?v=770a6723"></script>
 <script src="ports.js?v=00bef08e"></script>
 <script src="nat.js?v=1729ab4e"></script>
-<script src="dhcp.js?v=922039ab"></script>
-<script src="router.js?v=d149e721"></script>
+<script src="dhcp.js?v=a44b2637"></script>
+<script src="router.js?v=6ef414f4"></script>
 <script src="subnet.js?v=737918aa"></script>
 <script src="mac.js?v=aa7b7eb7"></script>
-<script src="arp.js?v=efac6d8f"></script>
-<script src="switch.js?v=458ca293"></script>
-<script src="tcp.js?v=fbc73d1d"></script>
+<script src="arp.js?v=96f0959c"></script>
+<script src="switch.js?v=51eb235d"></script>
+<script src="tcp.js?v=20260827"></script>
 <script src="udp.js?v=0ba83cc1"></script>
 <script src="http.js?v=aa3bb72f"></script>
-<script src="tls.js?v=cfb16436"></script>
+<script src="tls.js?v=df7c4204"></script>
 <script src="firewall.js?v=1af5c161"></script>
 <script>start()</script>
 </body></html>

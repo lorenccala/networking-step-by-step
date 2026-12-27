@@ -3,7 +3,7 @@
 const MAC=['0C:4E:1B:72:30:A7','94:1F:60:3A:B5:D8','3C:A9:62:17:D4:0E','74:2E:5D:A1:08:6B'],NAME=['Laptop','TV','File server','Printer'];
 const CAP=[['Just switched on','The list is still empty','Four devices are plugged in, one in each socket. But the switch does not know yet who they are.'],
 ['Look at the sender','“Aha, the laptop is at socket 1”','Your laptop sends an envelope to the printer. The switch reads who sent it and writes that down first.'],
-['Unknown receiver','Where is the printer?','It is not in the list yet. So the switch sends a copy to every other socket. This is called flooding.'],
+['Unknown receiver','Where is the printer?','It is not in the list yet. So the switch sends a copy to every other socket. This is called <b>flooding</b>.'],
 ['Only one keeps it','The others ignore it','Every device reads the MAC address on the envelope. The TV and the server throw their copy away. The printer keeps it.'],
 ['The printer answers','Now the switch knows socket 4 too','The answer comes in at socket 4, so the printer goes on the list. The laptop is already there: straight to socket 1.'],
 ['From now on','Straight to the printer','The next envelope goes only to socket 4. The TV and the server do not notice anything.'],

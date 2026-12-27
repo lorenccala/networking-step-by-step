@@ -2,9 +2,9 @@
 const M={laptop:'0C:4E:1B:72:30:A7',phone:'58:6B:D4:09:5E:C2',tv:'94:1F:60:3A:B5:D8',print:'74:2E:5D:A1:08:6B',home:'E0:7A:2C:81:46:F1'},IP='192.168.1.13';
 const CAP=[['You press Print','One address is missing','Your laptop knows the printer’s IP address, 192.168.1.13. But the envelope needs a MAC address, and it does not know that one yet.'],
 ['First: look in the notebook','Nothing about 192.168.1.13','Your laptop keeps a small list of addresses it already knows. The router is on it, the printer is not.'],
-['Ask everyone','“Who has 192.168.1.13?”','So it asks the whole network. This is the ARP request. The router box passes the question on to every device.'],
+['Ask everyone','“Who has 192.168.1.13?”','So it asks the whole network. This is the <b>ARP request</b>. The router box passes the question on to every device.'],
 ['Everyone checks','Two stay quiet, one knows','Each device compares the question with its own IP address. The phone and the TV ignore it. The printer sees its own address.'],
-['One answer','“That’s me. Here is my MAC address”','The printer answers. This is the ARP reply. It goes only to your laptop, because the others do not need it.'],
+['One answer','“That’s me. Here is my MAC address”','The printer answers. This is the <b>ARP reply</b>. It goes only to your laptop, because the others do not need it.'],
 ['Write it down','Now it is in the notebook','Your laptop saves the pair: this IP address belongs to this MAC address. Next time it does not have to ask.'],
 ['Send','The page is on its way','Now the envelope has the right MAC address on it, and it goes straight to the printer. All of this took less than a blink.']];
 const DUR=[0,900,3000,1400,2200,900,2600];

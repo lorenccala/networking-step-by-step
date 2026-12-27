@@ -1,6 +1,6 @@
 { // Lesson 16: TLS. Hello, certificate, check, key, and then encrypted data. Drawn from one number, t = 0..5.
 const CAP=[['Before TLS','The line is open, but not protected','TCP has connected your laptop and the server. Everything sent now could be read on the way. So TLS starts first.'],
-['Step 1: hello','“Hello. These are the methods I know”','Your browser says which kinds of encryption it can use. This message is called the client hello.'],
+['Step 1: hello','“Hello. These are the methods I know”','Your browser says which kinds of encryption it can use. This message is called the <b>client hello</b>.'],
 ['Step 2: certificate','“Hello. Here is my ID card”','The server picks a method and shows its certificate. It says which name it belongs to and who has confirmed that.'],
 ['Step 3: check','Is this really example.com?','Your browser checks three things: the name, who issued the certificate, and the date. If one is wrong, it shows a warning.'],
 ['Step 4: secret key','Both sides make the same key','They exchange two open parts, and each side works out the same secret key. The key itself never travels over the line.'],

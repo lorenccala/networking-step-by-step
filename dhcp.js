@@ -3,7 +3,7 @@ const CAP=[['A new guest','Your laptop has no address','It has joined the Wi-Fi,
 ['Step 1: ask','“Is there a DHCP server here?”','The laptop does not know who is in charge, so it asks everyone. The phone and the TV ignore the question. The router answers.'],
 ['Step 2: offer','“How about 192.168.1.10?”','The DHCP server looks at its list, finds a free address, and offers it to your laptop.'],
 ['Step 3: accept','“Yes please, I’ll take it”','Your laptop accepts the offer. Until now the address was only kept aside.'],
-['Step 4: confirm','“Yours for 24 hours”','The server writes it down, and your laptop is connected. The time it may keep the address is called a lease.'],
+['Step 4: confirm','“Yours for 24 hours”','The server writes it down, and your laptop is connected. The time it may keep the address is called a <b>lease</b>.'],
 ['Staying longer','Your laptop renews in time','Well before the time runs out, it asks to stay longer. The clock starts again, and you notice nothing.'],
 ['Check-out','Gone, and the address is free','Your laptop left and did not renew. When the lease ends, 192.168.1.10 is free again for someone else.']];
 const DUR=[0,2000,1700,1500,1700,3600,2600];
