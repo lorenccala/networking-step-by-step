@@ -62,14 +62,15 @@ function start(){
  // in every lesson: where it sits on the road, and what comes next
  BUILT.forEach((l,i)=>{const m=$(l.id),n=BUILT[i+1],b=m.querySelector('.end').lastElementChild;
   m.querySelector('h1').insertAdjacentHTML('beforebegin',`<p class="crumb"><b>Lesson ${l.no} of ${PATH.length}</b></p>`);
-  b.outerHTML=n?`<a class="go" href="#${n.id}">Next: lesson ${n.no}, ${n.name}</a>`:'<a class="go" href="#home">Open the course map</a>'});
+  b.outerHTML=n?`<a class="go" href="#${n.id}">Next: lesson ${n.no}, ${n.name}</a>`:'<a class="go" href="#final">Take the final challenge</a>'});
  atlas.build();
  // The page opens on the map. Coming back from a lesson, the map opens at that lesson's stop.
  const show=()=>{const t=$(location.hash.slice(1)),m=t?.closest('main')||$('home'),home=m.id=='home';halt();
   mains.forEach(x=>x.hidden=x!==m);document.body.classList.toggle('on-map',home);
   nav.innerHTML=[...m.querySelectorAll('section')].map(s=>`<a href="#${s.id}">${s.dataset.t}</a>`).join('');
   if(home)atlas.update(here);else here=m.id;
-  if(home&&here)atlas.see(PATH.find(l=>l.id==here).no,'instant');
+  if(home&&(here=='final'||t?.id=='finish'))$('finish').scrollIntoView({block:'center',behavior:'instant'});
+  else if(home&&here)atlas.see(PATH.find(l=>l.id==here).no,'instant');
   else t&&t!==m?t.scrollIntoView():scrollTo({top:0,behavior:'instant'})};
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nav.querySelectorAll('a').forEach(a=>{const on=a.hash=='#'+x.target.id;a.classList.toggle('on',on);if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-10,behavior:calm.matches?'instant':'smooth'})})}),{rootMargin:'-40% 0px -55% 0px'});
  document.querySelectorAll('main section').forEach(s=>io.observe(s));

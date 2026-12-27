@@ -4,7 +4,7 @@
 <title>Networking step by step</title>
 <meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS, firewalls, VPN, proxies and load balancers. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=8ec50833">
+<link rel="stylesheet" href="site.css?v=95a726fe">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -20,6 +20,7 @@
 <li><svg viewBox="0 0 64 30" aria-hidden="true"><circle cx="32" cy="15" r="12" fill="#f34345"/><path d="M26 15l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Red check: lesson done</li></ul></div></div></div>
 <div id="tools"><div class="in"><div id="layers-on" role="group" aria-label="Map layers"></div><p id="map-say" aria-live="polite"></p></div></div>
 <div id="town"><svg id="land" aria-hidden="true"></svg><ol id="stops"></ol></div>
+<div class="band" id="finish"><div class="in"><h2><a href="#final">Final challenge</a></h2><p id="finish-tags"></p><p class="lead">All 20 topics together: put the journey in order, find what is broken, and recognise an attack.</p><a class="go" href="#final">Take the final challenge</a></div></div>
 </main>
 <main id="osi" hidden>
 <section class="band" id="watch" data-t="Watch"><div class="in">
@@ -830,11 +831,29 @@
 
 <section class="band alt" id="balance-way" data-t="The whole way"><div class="in"><h2>Now you know the whole way</h2>
 <p class="lead">You type a web address and press Enter. This is what happens, and you have seen every part of it.</p>
-<ol class="way"><li><p>Your laptop joins the network and gets an address.</p><span><a href="#dhcp">DHCP</a><a href="#ip">IP addresses</a></span></li><li><p>It asks which address belongs to example.com.</p><span><a href="#dns">DNS</a></span></li><li><p>It finds the router close to it and hands over the first packet.</p><span><a href="#arp">ARP</a><a href="#mac">MAC addresses</a><a href="#switch">Switch</a></span></li><li><p>Your router swaps the address, and many others pass the packet on.</p><span><a href="#nat">NAT</a><a href="#router">Router</a></span></li><li><p>At the other end, a firewall checks if the packet may come in.</p><span><a href="#firewall">Firewalls</a><a href="#ports">Ports</a></span></li><li><p>Both sides open a connection and lock it.</p><span><a href="#tcp">TCP</a><a href="#tls">TLS</a></span></li><li><p>A load balancer chooses a server that is free.</p><span><a href="#proxy">Proxies</a><a href="#balance-what">Load balancers</a></span></li><li><p>Your browser asks for the page, and it comes back in small pieces.</p><span><a href="#http">HTTP and HTTPS</a><a href="#packets">Packets</a></span></li></ol></div></section></main>
+<ol class="way"><li><p>Your laptop joins the network and gets an address.</p><span><a href="#dhcp">DHCP</a><a href="#ip">IP addresses</a></span></li><li><p>It asks which address belongs to example.com.</p><span><a href="#dns">DNS</a></span></li><li><p>It hands the packet for the website to the router close to it.</p><span><a href="#arp">ARP</a><a href="#mac">MAC addresses</a><a href="#switch">Switch</a></span></li><li><p>Your router swaps the address, and many others pass the packet on.</p><span><a href="#nat">NAT</a><a href="#router">Router</a></span></li><li><p>At the other end, a firewall checks if the packet may come in.</p><span><a href="#firewall">Firewalls</a><a href="#ports">Ports</a></span></li><li><p>Both sides open a connection and lock it.</p><span><a href="#tcp">TCP</a><a href="#tls">TLS</a></span></li><li><p>Your browser asks for the page.</p><span><a href="#http">HTTP and HTTPS</a></span></li><li><p>A load balancer passes the question to a free server, and the page comes back in small pieces.</p><span><a href="#proxy">Proxies</a><a href="#balance-what">Load balancers</a><a href="#packets">Packets</a></span></li></ol></div></section></main>
+<main id="final" hidden>
+<section class="band alt" id="final-order" data-t="The journey"><div class="in">
+<p class="crumb"><b>All 20 topics</b></p><h1>Final challenge</h1><p class="lead">You know the parts. Now use them together, in three rounds: put the journey in order, find out what is broken, and recognise an attack.</p>
+<h2 class="gap">1. Put the journey in order</h2><p class="lead">You type example.com and press Enter. What happens first, and what comes next?</p>
+<svg class="scene" id="final-scene" role="img" aria-label="A line with eight numbered stops between your laptop and a server. The envelope moves on with every correct step"></svg>
+<div class="game"><div><div class="books one" id="final-opt"></div><p class="hint" id="final-hint" aria-live="polite"></p><button id="final-again">Start again</button></div><ol class="way one" id="final-placed"></ol></div></div></section>
+
+<section class="band cream" id="final-broken" data-t="What is broken?"><div class="in"><h2>2. What is broken?</h2>
+<p class="lead">Five people call you. Read the clues and find the part that causes the problem.</p>
+<div class="game"><div><p class="caseno" id="final-broken-no"></p><p class="big ask2" id="final-broken-q"></p><div class="msg clue" id="final-broken-clue"></div></div><div><div class="books caseopt" id="final-broken-opt"></div><p class="hint" id="final-broken-hint" aria-live="polite"></p><div class="casebtn"><button class="go" id="final-broken-next" hidden>Next case</button><button id="final-broken-again">Start again</button></div></div></div></div></section>
+
+<section class="band alt" id="final-attack" data-t="What is happening?"><div class="in"><h2>3. What is happening?</h2>
+<p class="lead">Five strange things in the network. Which attack is it?</p>
+<div class="game"><div><p class="caseno" id="final-attack-no"></p><p class="big ask2" id="final-attack-q"></p><div class="msg clue" id="final-attack-clue"></div></div><div><div class="books caseopt" id="final-attack-opt"></div><p class="hint" id="final-attack-hint" aria-live="polite"></p><div class="casebtn"><button class="go" id="final-attack-next" hidden>Next case</button><button id="final-attack-again">Start again</button></div></div></div></div></section>
+
+<section class="band" id="final-result" data-t="Result"><div class="in"><h2 id="final-title"></h2><p class="lead" id="final-text"></p><div class="look" id="final-look"></div>
+<div class="rounds" id="final-parts"></div>
+<div class="end"><p><b>Remember:</b> when something is wrong, follow the packet, one step after another.</p><a class="go" href="#finish">Open the course map</a></div></div></section></main>
 <footer class="band"><div class="in"><p>© 2026 Lorenc Çala</p></div></footer>
 
-<script src="common.js?v=c590c9ad"></script>
-<script src="map.js?v=d01f0f0f"></script>
+<script src="common.js?v=d7be83f1"></script>
+<script src="map.js?v=4c0f61d8"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
 <script src="ip.js?v=aba35e08"></script>
@@ -855,5 +874,6 @@
 <script src="vpn.js?v=f09e1c2d"></script>
 <script src="proxy.js?v=ea336019"></script>
 <script src="balance.js?v=fc6538e2"></script>
+<script src="final.js?v=b5bb5c28"></script>
 <script>start()</script>
 </body></html>

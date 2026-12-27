@@ -33,6 +33,8 @@ Each lesson has a short explanation with an everyday comparison, a step-by-step 
 | 19 | Proxies | Ready |
 | 20 | Load balancers | Ready |
 
+After lesson 20, a final challenge brings all topics together: put the journey in order, find what is broken, and recognise an attack.
+
 ## Open it
 
 Or download the repository and open `index.html` in a browser. There is nothing to install or build. The fonts load from Google Fonts, so the page looks best online.
@@ -44,6 +46,7 @@ Or download the repository and open `index.html` in a browser. There is nothing 
 - `common.js`: icons, step player, quiz and lesson order
 - `map.js`: the home page map
 - One script per lesson: `osi.js`, `packets.js`, `ip.js`, `router.js`, `dns.js`, `ports.js`, `nat.js`, `subnet.js`, `dhcp.js`, `mac.js`, `arp.js`, `switch.js`, `tcp.js`, `udp.js`, `http.js`, `tls.js`, `firewall.js`, `vpn.js`, `proxy.js`, `balance.js`
+- `final.js`: the final challenge at the end of the map
 
 To add a lesson, write its section in `index.html` and its script, then give it an id in the `PATH` list in `common.js`.
 

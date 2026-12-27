@@ -128,7 +128,8 @@ const atlas=(()=>{
  // Refresh what the learner has done. "last" is the lesson they came from.
  function update(last){
   const done=BUILT.filter(l=>lessons[l.id].done()),next=BUILT.find(l=>!done.includes(l));
-  $('go-on').innerHTML=next?`<a class="go" href="#${next.id}">${done.length?'Continue with':'Start with'} lesson ${next.no}: ${next.name}</a><span>${done.length} of ${BUILT.length} lessons done</span>`:`<span>You have finished all ${BUILT.length} lessons. Well done!</span>`;
+  $('go-on').innerHTML=next?`<a class="go" href="#${next.id}">${done.length?'Continue with':'Start with'} lesson ${next.no}: ${next.name}</a><span>${done.length} of ${BUILT.length} lessons done</span>`:`<span>You have finished all ${BUILT.length} lessons. Well done!</span>`+(lessons.final.done()?'':'<a class="go" href="#final">Take the final challenge</a>');
+  $('finish-tags').innerHTML=[last=='final'&&'You are here',lessons.final.done()&&'Done'].filter(Boolean).map(x=>`<em>${x}</em>`).join(' ');
   PATH.forEach(l=>{const li=spot(l.no),ok=done.includes(l),at=l.id&&l.id==last;li.classList.toggle('done',ok);
    li.querySelector('.tags').innerHTML=[at&&'You are here',ok&&'Done',!l.id&&'Coming soon'].filter(Boolean).map(x=>`<em>${x}</em>`).join(' ')});
   draw();sky.wake()}
