@@ -51,7 +51,7 @@ function makeQuiz(el,Q,st,save){
 const PATH=[['OSI model','Which steps does a message go through?','osi'],['Packets','Why is it cut into small pieces?','packets'],['IP addresses','How do machines find each other?','ip'],['Router','Which way to the website?','router'],['DNS','How does a name become an address?','dns'],
 ['Ports','Which program should get it?','ports'],['NAT','How do many devices share one address?','nat'],['Subnetting','How do I split a big network?','subnet'],['DHCP','Who gives my laptop its address?','dhcp'],['MAC addresses','How do nearby devices know each other?','mac'],
 ['ARP','Who has this address?','arp'],['Switch','How does it reach only one device?','switch'],['TCP','What if something gets lost?','tcp'],['UDP','What if speed matters more?','udp'],['HTTP and HTTPS','How do I ask for a page?','http'],
-['TLS','How does it stay private?','tls'],['Firewalls','Who may come in?'],['VPN','How do I work safely from outside?'],['Proxies','Who can speak on my behalf?'],['Load balancers','How do many servers share the work?']].map((l,i)=>({name:l[0],about:l[1],id:l[2],no:i+1}));
+['TLS','How does it stay private?','tls'],['Firewalls','Who may come in?','firewall'],['VPN','How do I work safely from outside?'],['Proxies','Who can speak on my behalf?'],['Load balancers','How do many servers share the work?']].map((l,i)=>({name:l[0],about:l[1],id:l[2],no:i+1}));
 const BUILT=PATH.filter(l=>l.id);
 function start(){
  const mains=[...document.querySelectorAll('main')],nav=document.querySelector('header nav');

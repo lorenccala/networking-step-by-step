@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS and TLS. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS and firewalls. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=106cb880">
+<link rel="stylesheet" href="site.css?v=4dbf3490">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -608,9 +608,44 @@
 <div class="end"><p><b>Remember:</b> TLS checks the server’s certificate, makes a secret key that only both sides know, and then locks all the data.</p><a class="go" href="#home">Open the course map</a></div>
 <p class="lead" style="font-size:15px;margin-top:28px">Simplified: the newest version, TLS 1.3, packs these steps into fewer messages. The key parts already travel with the two hellos, and the certificate is sent encrypted.</p>
 </div></section></main>
+<main id="firewall" hidden>
+<section class="band alt" id="firewall-what" data-t="What"><div class="in">
+<h1>Firewalls</h1><p class="lead">TLS protects data on its way. But who may knock on your door at all? A firewall decides which traffic may enter or leave a computer or a network.</p>
+<h2 class="gap">Think of a guard at the gate of an office building</h2>
+<p class="lead">In the Ports lesson, the server was a building with numbered rooms. Now a guard stands at the gate, with a list. Before anybody reaches a room, the guard checks: where do you come from, and which room do you want?</p>
+<div class="who" id="firewall-cast"></div>
+<div class="note"><h3>Why block anything at all?</h3><p>Every open port is a door that somebody can try. Programs all over the internet knock on doors day and night, looking for a weak lock. A closed door gives them nothing to try. So open only what you really need.</p></div>
+</div></section>
+
+<section class="band" id="firewall-watch" data-t="Watch"><div class="in">
+<h2>Watch the guard at work</h2><p class="lead">A company has a web server. Five packets arrive, one after another. Follow the list under the picture.</p>
+<div class="stage"><div><svg class="scene" id="firewall-scene" role="img" aria-label="A brick wall with a gate stands between the internet and a company server. Some packets may pass the gate and others are blocked"></svg><div class="nlist sign rules" id="firewall-list"></div></div>
+<div><div class="cap" id="firewall-cap" aria-live="polite"></div>
+<input type="range" id="firewall-scrub" min="0" max="5" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="firewall-back">Back</button><button id="firewall-play" class="go">Play</button><button id="firewall-next">Next</button></div>
+<div class="speed"><label for="firewall-speed">Speed</label><select id="firewall-speed"><option value="13500">Slow</option><option value="10000" selected>Normal</option><option value="6500">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="firewall-rules" data-t="Order"><div class="in"><h2>The order of the rules matters</h2>
+<p class="lead">The first line that fits decides, and the rest is not read any more. See what happens when the same two rules change places.</p>
+<div class="view" id="firewall-order"></div><div class="nlist sign wide rules" id="firewall-two"></div><p class="exp" id="firewall-exp" aria-live="polite"></p></div></section>
+
+<section class="band" id="firewall-places" data-t="Where"><div class="in"><h2>Where do firewalls stand?</h2>
+<p class="lead">Usually in more than one place. If one guard makes a mistake, the next one can still stop the visitor.</p>
+<div class="who t3 walls" id="firewall-where"></div>
+<div class="why"><div><h3>It also looks at the way out</h3><p>If a computer inside is infected, a firewall can stop it from calling its attacker. Outgoing rules are often forgotten.</p></div><div><h3>It is not a virus scanner</h3><p>What comes through an allowed door can still be dangerous: a phishing email, an infected file or a stolen password.</p></div><div><h3>See it yourself</h3><p>Search for “firewall” in the settings of your computer. It should be on. Which programs are allowed there?</p></div></div></div></section>
+
+<section class="band cream" id="firewall-practice" data-t="Practice"><div class="in"><h2>Your turn: be the guard</h2>
+<p class="lead">Six packets are waiting at the gate. Use your rules, not your feeling.</p>
+<div class="game"><div><p class="big ask2" id="firewall-q"></p><div class="books" id="firewall-opt"></div><p class="hint" id="firewall-hint" aria-live="polite"></p><button id="firewall-again">Start again</button></div><div class="nlist rules" id="firewall-tab"></div></div></div></section>
+
+<section class="band" id="firewall-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="firewall-quiz"></div>
+<div class="end"><p><b>Remember:</b> a firewall reads its rules from top to bottom. The first line that fits decides, and what is not allowed by name is blocked.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section></main>
 <footer class="band"><div class="in"><p>© 2026 Lorenc Çala</p></div></footer>
 
-<script src="common.js?v=9e79956f"></script>
+<script src="common.js?v=64229ca4"></script>
 <script src="map.js?v=0ae1e959"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
@@ -628,5 +663,6 @@
 <script src="udp.js?v=0ba83cc1"></script>
 <script src="http.js?v=aa3bb72f"></script>
 <script src="tls.js?v=cfb16436"></script>
+<script src="firewall.js?v=1af5c161"></script>
 <script>start()</script>
 </body></html>
