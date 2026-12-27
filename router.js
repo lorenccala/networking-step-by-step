@@ -22,14 +22,14 @@ try{const o=JSON.parse(localStorage.getItem('net-course-router')),r=(v,m)=>Math.
 const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2;
 
 function draw(){
- const e=$('router-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('router-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,mid=W<760,H=sm?232:mid?270:300,k=sm?.44:mid?.62:.76,rk=sm?.8:mid?1:1.15,my=H/2+(sm?4:6),dy=sm?66:mid?74:84,f=sm?13:16;
  const X=u=>u*W,N={l:[X(sm?.115:.1),my],a:[X(.3),my],b:[X(.49),my],n:[X(.655),my-dy],s:[X(.655),my+dy],c:[X(sm?.8:.8),my],w:[X(sm?.925:.93),my]};
  const T=(p,dx,dy,s,a='middle',z=f)=>`<text x="${p[0]+dx}" y="${p[1]+dy}" font-size="${z}" text-anchor="${a}">${s}</text>`;
  // road points, used both for drawing and for moving the packet
  const north=[N.b,[X(.55),my],[X(.61),my-dy],N.n],nc=[N.n,[X(.7),my-dy],[X(.755),my],N.c],south=[N.b,[X(.55),my],[X(.61),my+dy],N.s],sc=[N.s,[X(.7),my+dy],[X(.755),my],N.c];
  const pl=p=>'M'+p.map(q=>q.join(' ')).join('L'),r=21*rk+(sm?13:17);
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  e.innerHTML=`${flat(0,0,X(.3),H,'#d6eee2',12)}${flat(X(.8),0,W-X(.8),H,'#d9e7fd',12)}${T([sm?6:12,0],0,sm?18:26,'Your home','start',sm?13:17)}${sm?T([W-5,0],0,18,'Website','end',13):T([W-10,0],0,26,'Website’s network','end',mid?13:15)}
  <g fill="none" stroke="${INK}" stroke-width="${sm?4:6}" stroke-linejoin="round"><path d="${pl([N.l,N.a,N.b])}M${N.c}L${N.w}"/><g id="router-n"><path d="${pl(north)}${pl(nc)}"/></g><path d="${pl(south)}${pl(sc)}"/></g>
  ${flat(N.l[0]-70*k,my-48*k,140*k,94*k,'#d6eee2',0)}${laptop(N.l[0]-78*k,my-50*k,k)}${flat(N.w[0]-50*k,my-48*k,100*k,94*k,'#d9e7fd',0)}${server(N.w[0]-55*k,my-50*k,k)}
@@ -67,11 +67,11 @@ $('router-cast').innerHTML=[['var(--l4)',see('-38 -30 76 60',town),'Network','A 
 const DUO=[['Laptop to phone','Both addresses start with 192.168.1, so they are in the same network. The packet goes straight to the phone. The router is not needed.'],['Laptop to the TV upstairs','192.168.2.12 starts differently, so it is in another network. The laptop hands the packet to the router, and the router passes it on to the second floor.']];
 let two=0,D,raf2=0;
 function drawDuo(){
- const e=$('router-pair'),W=Math.round(e.clientWidth);if(!W||D&&D.W===W)return;
+ const e=$('router-pair'),W=drawWidth(e);if(!W||D&&D.W===W)return;
  const sm=W<560,H=sm?276:330,k=sm?.5:.78,z=W*(sm?.4:.385),bx=z-(sm?14:44),my=H/2+(sm?8:10),y1=sm?74:96,y2=sm?196:238,dx=sm?52:z*.36,f=sm?13:16,tw=sm?98:122,th=sm?21:25;
  const T=(x,y,s,a='middle',q=f)=>`<text x="${x}" y="${y}" font-size="${q}" text-anchor="${a}">${s}</text>`,R=x=>W-x;
  const dev=(fn,w,x,y,ip,bg,c)=>`${flat(x-w*k*.45,y-48*k,w*k*.9,94*k,bg,0)}${fn(x-w*k/2,y-50*k,k)}${flat(x-tw/2,y+50*k+(sm?5:7),tw,th,c,13)}${T(x,y+50*k+(sm?20:25),ip,'middle',sm?13:15)}`;
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  e.innerHTML=`${flat(0,0,z,H,'#d6eee2',14)}${flat(R(z),0,z,H,'#fbe6b4',14)}${T(sm?8:16,sm?19:28,'First floor','start',sm?14:18)}${T(R(z)+(sm?8:16),sm?19:28,'Second floor','start',sm?14:18)}${sm?'':T(z-14,28,'192.168.1.x','end')+T(W-14,28,'192.168.2.x','end')}
  <path d="M${dx} ${y1}H${bx}V${y2}H${dx}M${bx} ${my}H${R(bx)}M${R(dx)} ${y1}H${R(bx)}V${y2}H${R(dx)}" fill="none" stroke="${INK}" stroke-width="${sm?4:6}" stroke-linejoin="round"/>
  ${dev(laptop,156,dx,y1,'192.168.1.10','#d6eee2','var(--l4)')}${dev(phone,56,dx,y2,'192.168.1.11','#d6eee2','var(--l4)')}${dev(laptop,156,R(dx),y1,'192.168.2.10','#fbe6b4','var(--l6)')}${dev(tv,130,R(dx),y2,'192.168.2.12','#fbe6b4','var(--l6)')}

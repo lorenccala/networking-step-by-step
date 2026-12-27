@@ -16,12 +16,12 @@ const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2;
 const HOME='#d6eee2',NET='#d9e7fd';
 
 function draw(){
- const e=$('nat-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('nat-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,mid=W<760,cx=sm?W/2:W*(mid?.36:.39),sy=sm?44:58,by=sm?166:mid?206:216,dy=sm?296:mid?368:386,bus=sm?238:mid?306:320,k=sm?.5:mid?.68:.82,H=sm?512:dy+50*k+62;
  const dx=sm?[.17,.5,.83].map(u=>u*W):[.14,mid?.36:.39,mid?.6:.64].map(u=>u*W),lw=sm?4:6,f=sm?13:16;
  const T=(x,y,s,z=f,a='middle',w='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" ${w}>${s}</text>`,pill=(x,y,s,c,w=sm?98:120,h=sm?21:25)=>flat(x-w/2,y,w,h,c,13)+T(x,y+h/2+5,s,sm?13:15);
  const zone=W,tb=sm?{x:2,y:376,w:W-4}:{x:W*(mid?.645:.665),y:by-(mid?98:104),w:W*(mid?.355:.335)-3},rh=sm?25:mid?40:42,th=sm?50:56,two=!sm;
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const dev=[laptop,phone,tv],dw=[156,56,130],bh=sm?dy+50*k+42:H;
  e.innerHTML=`${flat(0,0,zone,by,NET,0)}${flat(0,by,zone,bh-by,HOME,0)}<path d="M0 ${by}H${zone}" stroke="${INK}" stroke-width="3"/>
  ${T(sm?8:16,sm?20:28,'The internet',sm?14:18,'start')}${T(sm?8:16,by+(sm?20:28),'Your home',sm?14:18,'start')}

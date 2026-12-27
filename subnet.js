@@ -13,13 +13,13 @@ try{const o=JSON.parse(localStorage.getItem('net-course-subnet')),r=(v,a,m)=>Mat
 const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2;
 
 function draw(){
- const e=$('subnet-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('subnet-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,mid=W<760,g=sm?6:14,rw=(W-4-2*g)/3,k=sm?.44:mid?.4:.48,ry=2,rh=sm?282:mid?176:196,hall=ry+rh,cy=hall+(sm?34:44),H=cy+(sm?52:64),lw=sm?4:5,f=sm?14:17;
  const T=(x,y,s,z=f,a='middle',w='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" ${w}>${s}</text>`,rx=i=>2+i*(rw+g);
  const dv=[laptop,phone,tv],dw=[156,56,130],yb=sm?hall-12:ry+rh-20,ex=i=>sm?rx(i)+rw-11:rx(i)+rw/2,cx=ex(1),lb=50*k+(sm?0:21); // the router stands under the middle room, so every room has its own way to it
  // where each device stands, and where its line meets the room's line
  const P=[];for(let i=0;i<3;i++)for(let d=0;d<3;d++)P.push(sm?{x:rx(i)+rw/2-9,y:ry+96+d*66,jx:ex(i),jy:ry+96+d*66}:{x:rx(i)+rw*[.2,.51,.8][d],y:ry+(mid?88:100),jx:rx(i)+rw*[.2,.51,.8][d],jy:yb});
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  e.innerHTML=`${RM.map((r,i)=>`<g class="rm">${flat(rx(i),ry,rw,rh,r[1],12,`stroke="${INK}" stroke-width="3"`)}</g>`).join('')}<g id="subnet-hall">${flat(2,ry,W-4,rh,'#fff',12,`stroke="${INK}" stroke-width="3"`)}</g>
  <g fill="none" stroke="${INK}" stroke-width="${lw}" stroke-linejoin="round">${P.map(p=>`<path d="M${p.x} ${p.y+(sm?0:lb)}${sm?`H${p.jx}`:`V${p.jy}`}"/>`).join('')}
  ${[0,1,2].map(i=>sm?`<path d="M${ex(i)} ${P[i*3].y}V${yb+2}"/>`:`<path d="M${P[i*3].x} ${yb}H${P[i*3+2].x}"/>`).join('')}

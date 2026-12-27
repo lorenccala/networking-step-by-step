@@ -1,6 +1,8 @@
 // Shared by every lesson: drawing helpers, step player, quiz, course map and lesson switching.
 const $=i=>document.getElementById(i),col=n=>`var(--l${n})`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// Width a picture is drawn for. Phones narrower than this get the same picture, slightly smaller, instead of a squeezed one.
+const drawWidth=e=>{const w=Math.round(e.clientWidth);return w&&Math.max(343,w)};
 const lessons={}; // each lesson file adds {done(),stop()}
 const INK='#1b1a1d',OFF='#cfcbc3';
 const flat=(x,y,w,h,f,r=6,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${a}/>`;
@@ -62,7 +64,15 @@ function start(){
   if(home)atlas.update(here);else here=m.id;
   if(home&&here)atlas.see(PATH.find(l=>l.id==here).no,'instant');
   else t&&t!==m?t.scrollIntoView():scrollTo({top:0,behavior:'instant'})};
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash=='#'+x.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nav.querySelectorAll('a').forEach(a=>{const on=a.hash=='#'+x.target.id;a.classList.toggle('on',on);if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-10,behavior:calm.matches?'instant':'smooth'})})}),{rootMargin:'-40% 0px -55% 0px'});
  document.querySelectorAll('main section').forEach(s=>io.observe(s));
  document.querySelectorAll('.home-link').forEach(a=>a.onclick=()=>{if(!$('home').hidden)scrollTo({top:0,behavior:calm.matches?'instant':'smooth'})});
+ // Turning a phone changes the height of everything. Remember what is in the middle of the screen and go back to it.
+ if(matchMedia('(pointer:coarse)').matches){
+  let w=innerWidth,wait=0,spot=null,part=0;
+  const note=()=>{if(innerWidth!=w)return;const y=innerHeight/2;let best=1e9;spot=null;
+   document.querySelectorAll('main:not([hidden]) .in>*,main:not([hidden]) #stops>li').forEach(e=>{const r=e.getBoundingClientRect(),d=Math.max(r.top-y,y-r.bottom,0);if(r.height&&d<best){best=d;spot=e;part=Math.max(0,Math.min(1,(y-r.top)/r.height))}})};
+  const back=()=>{if(spot?.isConnected){const r=spot.getBoundingClientRect();scrollBy({top:r.top+r.height*part-innerHeight/2,behavior:'instant'})}};
+  addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(note,120)},{passive:true});
+  addEventListener('resize',()=>{if(innerWidth==w)return;clearTimeout(wait);requestAnimationFrame(()=>requestAnimationFrame(()=>{back();setTimeout(()=>{back();w=innerWidth},150)}))})}
  addEventListener('hashchange',show);show()}

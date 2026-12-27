@@ -36,6 +36,7 @@ const STOPS=[
 // Living background: contour lines of a slowly changing terrain, with dust along the route. It scrolls with the page.
 const sky=(()=>{
  let g,W,H,k,tiles,sparks,then=0,off=0;
+ const touch=matchMedia('(pointer:coarse)').matches; // while a finger scrolls, a background that follows the page would lag behind it
  const height=(x,y,t)=>Math.sin(x*.0034+Math.sin(y*.0026+t)*1.7)+Math.sin(y*.0044-t*.7+Math.sin(x*.0029)*1.9)+.5*Math.sin((x+y)*.0058+t*.5);
  function tile(h,seed){
   const c=document.createElement('canvas'),w=1000,q=c.getContext('2d');c.width=w;c.height=h;
@@ -50,7 +51,7 @@ const sky=(()=>{
  function size(){const c=$('sky');W=innerWidth;H=innerHeight;k=Math.min(1.5,devicePixelRatio||1);c.width=W*k;c.height=H*k;g=c.getContext('2d');
   tiles=tiles||[tile(1100,11),tile(1430,77)];sparks=sparks||Array.from({length:46},(_,i)=>({x:Math.random()-.5,y:Math.random(),v:.012+Math.random()*.03,r:.7+Math.random()*1.3,p:i}))}
  function paint(now){
-  const t=calm.matches?0:now*.00005,y0=scrollY,cx=W/2,step=W<700?14:17;
+  const t=calm.matches?0:now*.00005,y0=scrollY*(touch?.12:1),cx=W/2,step=W<700?14:17;
   g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,W,H);
   tiles.forEach((c,i)=>{const h=c.height,s=Math.max(1,W/1000),o=-((y0*(i?.85:.6))%(h*s));for(let y=o;y<H;y+=h*s)g.drawImage(c,cx-500*s,y,1000*s,h*s)});
   // contour lines: every fourth one is stronger, as on a topographic map

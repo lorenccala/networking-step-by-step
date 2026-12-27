@@ -14,9 +14,9 @@ try{const o=JSON.parse(localStorage.getItem('net-course-ip')),r=(v,m)=>Math.min(
 const lerp=(a,b,u)=>a+(b-a)*u,cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2,ph=s=>ez(cl(t-s+1)); // ph(s): 0 to 1 while step s arrives
 
 function draw(){
- const e=$('ip-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('ip-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,H=sm?394:W<760?400:460,k=sm?.55:W<760?.66:.82,T=(x,y,s,c=INK,f=sm?13:16)=>`<text x="${x}" y="${y}" font-size="${f}" text-anchor="middle" fill="${c}">${s}</text>`;
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const y=H/2,L=sm?[W*.25,76]:[W*.115,y],R=sm?[W*.74,76]:[W*.335,y],C=sm?[W/2,228]:[W*.555,y],S=[0,1,2].map(i=>sm?[W*(.17+.33*i),322]:[W*.86,H*(.17+.31*i)]);
  const line=(p,q)=>`<path d="M${p}L${q}" stroke="${INK}" stroke-width="${sm?4:6}"/>`,names=['203.0.113.25','203.0.113.11','203.0.113.10'];
  const bend=q=>sm?`M${C}L${q[0]} ${lerp(C[1],q[1],.6)}V${q[1]}`:`M${C}L${lerp(C[0],q[0],.55)} ${q[1]}H${q[0]}`;

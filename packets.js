@@ -23,7 +23,7 @@ const lerp=(a,b,u)=>a+(b-a)*u,cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1
 // Six photo packets and five video packets, in the order they join the shared line
 const PK=[1,2,3,4,5,6].map(k=>({k,i:2*k-2,low:k%2==0})).concat([1,2,3,4,5].map(k=>({k:0,i:2*k-1,low:k%2==1})));
 function draw(force){
- const e=$('p-scene'),W=Math.round(e.clientWidth);if(!W||(!force&&G&&G.W===W))return;
+ const e=$('p-scene'),W=drawWidth(e);if(!W||(!force&&G&&G.W===W))return;
  const sm=W<560,H=sm?400:W<760?410:470,k=sm?.55:W<760?.68:.88;
  const P=(u,v)=>sm?[v*W,u*H]:[u*W,v*H]; // on phones the network runs top to bottom
  const n=sm?{a:[.13,.24],b:[.13,.76],r1:[.3,.5],r2:[.52,.5],lo:[.67,.86],hi:[.67,.14],r3:[.8,.5],c:[.875,.24],d:[.875,.76]}
@@ -31,7 +31,7 @@ function draw(force){
  const seg=(p,q)=>`L${P(lerp(p[0],q[0],.28),p[1])}L${P(lerp(p[0],q[0],.72),q[1])}L${P(...q)}`; // metro-style bends
  const path=(...a)=>'M'+P(...a[0])+a.slice(1).map((q,i)=>seg(a[i],q)).join('');
  const at=q=>P(...n[q]),dev=(f,q,w,name)=>{const [x,y]=at(q);return flat(x-w*k/2+4,y-50*k-3,w*k-8,98*k,'var(--bg)',0)+f(x-w*k/2,y-50*k,k)+`<text class="halo" x="${x}" y="${sm&&(q=='c'||q=='d')?y+50*k+13:y-50*k-(f==server?8:9)}" text-anchor="middle" font-size="${sm?13:15}">${name}</text>`};
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const full=(s,m,d)=>path(n[s],n.r1,n.r2,n[m],n.r3,n[d]),lw=sm?4:6;
  e.innerHTML=`<g id="p-net"><g fill="none" stroke="${INK}" stroke-width="${lw}" stroke-linejoin="round">${['ahic','aloc','bhid','blod'].map(q=>`<path id="p-${q}" d="${full(q[0],q.slice(1,3)=='hi'?'hi':'lo',q[3])}"/>`).join('')}</g><g id="p-pk"></g>
  ${['r1','r2','hi','lo','r3'].map(q=>router(...at(q),sm?.7:W<760?.8:1)).join('')}
@@ -41,7 +41,7 @@ function draw(force){
  const S3=len.getTotalLength();
  PK.forEach(p=>{p.path=$(`p-${p.k?'a':'b'}${p.low?'lo':'hi'}${p.k?'c':'d'}`);p.T=p.path.getTotalLength();
   const g=document.createElementNS('http://www.w3.org/2000/svg','g'),c=p.k?3:1;
-  g.innerHTML=`<g class="h">${flat(-40,-58,80,116,col(c),8,`stroke="${INK}" stroke-width="6"`)}${p.k?`<text x="0" y="-28" font-size="34" text-anchor="middle">${p.k}</text>`:''}</g>${p.k?tile(p.k,'x="-40" y="-22" width="80.7" height="80.7"',80.7):vid('x="-40" y="-22" width="80" height="80"')}`;
+  g.innerHTML=`<g class="h">${flat(-40,-58,80,116,col(c),8,`stroke="${INK}" stroke-width="6"`)}${p.k?`<text x="0" y="${W<760?-25:-28}" font-size="${W<760?44:34}" text-anchor="middle">${p.k}</text>`:''}</g>${p.k?tile(p.k,'x="-40" y="-22" width="80.7" height="80.7"',80.7):vid('x="-40" y="-22" width="80" height="80"')}`;
   p.g=g;p.h=g.firstChild});
  const T=PK[0].T;
  G={W,H,sm,S3,sc:sm?.23:W<760?.27:.34,sp:sm?25:W<760?32:40,T,A:at('a'),C:at('c')};

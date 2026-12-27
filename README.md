@@ -47,4 +47,6 @@ Or download the repository and open `index.html` in a browser. There is nothing 
 
 To add a lesson, write its section in `index.html` and its script, then give it an id in the `PATH` list in `common.js`.
 
+After changing a script or the styles, run `python3 stamp.py`. It puts a new version number behind the file names in `index.html`, so browsers do not keep using old copies.
+
 Created by Lorenc Çala. Built with Claude.

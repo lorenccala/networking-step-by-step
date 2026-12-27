@@ -20,12 +20,12 @@ const save=()=>{try{localStorage.setItem('net-course-ports',JSON.stringify(st))}
 try{const o=JSON.parse(localStorage.getItem('net-course-ports')),r=(v,m)=>Math.min(m,Math.max(0,v|0));if(o&&Array.isArray(o.ans))st={step:r(o.step,6),n:r(o.n,5),ans:[0,1,2].map(i=>[0,1,2].includes(o.ans[i])?o.ans[i]:null)}}catch{}
 const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2;
 function draw(){
- const e=$('ports-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('ports-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,mid=W<760,fl=sm?50:mid?64:70,top=sm?42:50,bx=sm?4:W*.4,bw=W-bx-4,sx=bx+(sm?46:mid?40:48),rx=sx+(sm?22:mid?30:38),rw=bx+bw-rx-10,rh=fl-(sm?10:12),k=sm?.52:mid?.68:.84;
  const fy=i=>top+8+i*fl+rh/2,ly=fy(4),ground=top+5*fl+8,f=sm?14:mid?16:18,cs=sm?26:34; // cs: half a chip plus margin, kept free at the start of each room
  const L=sm?[50,ground+74]:[W*.15,ly],H=sm?L[1]+74:Math.max(ground+14,ly+50*k+58);
  const T=(x,y,s,z=f,a='start',w='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" ${w}>${s}</text>`,pill=(id,x,y,w,s,c,h=sm?22:26)=>`<g id="${id}">${flat(x-w/2,y,w,h,c,13)}${T(x,y+h/2+5,s,sm?13:15,'middle')}</g>`;
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const ix=rx+2*cs+(sm?16:24),room=(i,c,icon,name,x=rx)=>`${flat(x,fy(i)-rh/2,rx+rw-x,rh,c,9,`id="ports-r${i}" stroke="${INK}" stroke-width="0"`)}<g transform="translate(${ix} ${fy(i)}) scale(${sm?.72:mid?.85:1})">${icon}</g>${name}`;
  e.innerHTML=`${flat(bx,top,bw,5*fl+8,'#fff',12,`stroke="${INK}" stroke-width="4"`)}
  <path d="M${L[0]} ${L[1]}${sm?`L${sx} ${ground}V${ly}`:`H${sx}`}V${fy(0)}" fill="none" stroke="${INK}" stroke-width="${sm?4:6}" stroke-linejoin="round"/>${RM.map((r,i)=>`<path d="M${sx} ${fy(i)}H${rx+9}" stroke="${INK}" stroke-width="${sm?4:6}"/>`).join('')}

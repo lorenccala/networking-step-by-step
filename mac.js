@@ -23,9 +23,9 @@ const letter=(e,ip,who,all)=>`<div class="fr ${e?'':'open'}"><p>${e?`Envelope, n
 
 // ---------- the trip ----------
 function draw(){
- const e=$('mac-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('mac-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,mid=W<760,k=sm?.44:mid?.66:.86,rk=sm?.85:mid?1.15:1.4,H=sm?212:mid?250:286,y=sm?98:mid?112:128,f=sm?13:16,x=(sm?[.125,.375,.625,.875]:[.12,.38,.635,.88]).map(u=>u*W),z1=x[1],z2=(x[2]+x[3])/2+(sm?0:14),b=y+(sm?34:mid?42:54);
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  e.innerHTML=`${flat(0,0,z1,H,'#d6eee2',14)}${flat(z2,0,W-z2,H,'#d9e7fd',14)}${T(sm?8:16,sm?20:28,'Your home',sm?14:18,'start')}${T(W-(sm?8:16),sm?20:28,sm?'Website':'Website’s network',sm?14:mid?14:16,'end')}
  <path d="M${x[0]} ${y}H${x[3]}" stroke="${INK}" stroke-width="${sm?4:6}"/>
  ${flat(x[0]-70*k,y-48*k,140*k,94*k,'#d6eee2',0)}${laptop(x[0]-78*k,y-50*k,k)}${flat(x[3]-50*k,y-48*k,100*k,94*k,'#d9e7fd',0)}${server(x[3]-55*k,y-50*k,k)}
@@ -67,10 +67,10 @@ const TO=[['To the phone',['the phone',M.phone],'192.168.1.11','the phone','The 
 ['To a website',['your home router',M.home],WEB,'the website','Look closely: the two addresses belong to different machines. The packet is for the website, but the envelope is for your router, because every trip to the internet starts there.']];
 let D,raf2=0;
 function drawHome(){
- const e=$('mac-home'),W=Math.round(e.clientWidth);if(!W||D&&D.W===W)return;
+ const e=$('mac-home'),W=drawWidth(e);if(!W||D&&D.W===W)return;
  const sm=W<560,mid=W<900,k=sm?.5:mid?.72:.88,edge=sm?92:116,bus=edge+(sm?64:84),dy=bus+(sm?52:78),H=dy+50*k+(sm?96:112),f=sm?13:16,cx=W/2,x=(sm?[.165,.5,.835]:[.17,.5,.83]).map(u=>u*W),HOME='#d6eee2',pw=sm?100:124,ty=dy+50*k+(sm?6:8),rk=sm?1.05:1.35;
  const dev=[laptop,phone,tv],dw=[156,56,130],nm=[M.laptop,M.phone,M.tv],sx=sm?W*.8:W*.72;
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  e.innerHTML=`${flat(0,0,W,edge,'#d9e7fd',0)}${flat(0,edge,W,H-edge,HOME,0)}${T(sm?8:16,sm?20:28,'The internet',sm?14:18,'start')}${T(sm?8:16,edge+(sm?20:28),'Your home',sm?14:18,'start')}
  <path d="M${sx} ${edge*.5}H${cx}V${bus}M${x[0]} ${dy}V${bus}H${x[2]}V${dy}M${cx} ${bus}V${dy}" fill="none" stroke="${INK}" stroke-width="${sm?4:6}" stroke-linejoin="round"/>
  ${flat(sx-46*k,edge*.5-44*k,92*k,86*k,'#d9e7fd',0)}${server(sx-49*k,edge*.5-44*k,k*.88)}${sm?T(sx,edge-7,WEB,13):flat(sx+54*k,edge*.5-13,118,25,'var(--l3)',12)+T(sx+54*k+59,edge*.5+5,WEB,15)+T(sx+54*k+59,edge*.5-21,'Website',f)}

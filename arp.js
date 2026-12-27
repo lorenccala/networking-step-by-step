@@ -16,11 +16,11 @@ const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2,HOME='#d6eee
 const printer=(x,y,k)=>icon(x,y,k,flat(28,2,64,34,INK,6)+flat(36,9,48,27,'#fff',2)+flat(4,30,112,44,INK,10)+`<circle cx="98" cy="43" r="5" fill="var(--l4)"/>`+flat(24,58,72,8,'#fff',4)+flat(28,66,64,27,INK,5));
 
 function draw(){
- const e=$('arp-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('arp-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,mid=W<760,k=sm?.44:mid?.62:.76,row=sm?100:mid?112:128,H=row*3+(sm?26:30),f=sm?13:16,pw=sm?100:122,ph=sm?21:25,rk=sm?.85:mid?1.15:1.4;
  const Y=[0,1,2].map(i=>(sm?52:62)+i*row),lx=W*(sm?.165:.14),hx=W*(sm?.43:.41),tx=W*(sm?.555:.51),dx=W-(sm?52:mid?84:104),ym=Y[1],dev=[[phone,56],[tv,130],[printer,120]];
  const T=(x,y,s,a='middle',z=f)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}">${s}</text>`,pill=(x,y,s)=>flat(x-pw/2,y,pw,ph,'var(--l4)',12)+T(x,y+ph/2+5,s,'middle',sm?13:15);
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  e.innerHTML=`${flat(0,0,W,H,HOME,14)}${T(sm?10:18,sm?22:30,'Your home','start',sm?14:18)}
  <path d="M${lx} ${ym}H${tx}M${dx-26*k} ${Y[0]}H${tx}V${Y[2]}H${dx-54*k}M${tx} ${ym}H${dx-62*k}" fill="none" stroke="${INK}" stroke-width="${sm?4:6}" stroke-linejoin="round"/>
  ${flat(lx-70*k,ym-48*k,140*k,94*k,HOME,0)}${laptop(lx-78*k,ym-50*k,k)}${pill(lx,ym+50*k+6,'192.168.1.10')}

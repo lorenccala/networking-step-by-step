@@ -13,12 +13,12 @@ try{const o=JSON.parse(localStorage.getItem('net-course-dhcp')),r=(v,m)=>Math.mi
 const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2,HOME='#d6eee2';
 
 function draw(){
- const e=$('dhcp-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('dhcp-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,mid=W<760,k=sm?.5:mid?.7:.84,cy=sm?32:40,ch=sm?124:136,bot=cy+ch,cx=W/2,bus=bot+(sm?56:72),dy=bus+(sm?64:92),H=dy+50*k+(sm?56:66),lw=sm?4:6,f=sm?13:16;
  const dx=[sm?.19:.17,.5,sm?.81:.83].map(u=>u*W),m=sm?2:14,cw=W-2*m;
  const T=(x,y,s,z=f,a='middle',w='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" ${w}>${s}</text>`,pw=sm?104:124,ph=sm?21:25;
  const x0=m+(sm?82:mid?130:170),gap=sm?6:10,tw=(m+cw-x0-(sm?8:14)-2*gap)/3,tt=cy+(sm?30:34),th=sm?41:43;
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const dev=[laptop,phone,tv],dw=[156,56,130],ty=dy+50*k+(sm?7:9);
  e.innerHTML=`${flat(0,0,W,H,HOME,0)}${T(sm?8:16,sm?21:27,'Your home',sm?14:18,'start')}
  <g fill="none" stroke="${INK}" stroke-width="${lw}" stroke-linejoin="round"><path d="M${cx} ${bot-10}V${dy}M${cx} ${bus}H${dx[2]}V${dy}"/><path id="dhcp-l" d="M${cx} ${bus}H${dx[0]}V${dy}"/></g>

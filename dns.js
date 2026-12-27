@@ -15,14 +15,14 @@ try{const o=JSON.parse(localStorage.getItem('net-course-dns')),r=(v,m)=>Math.min
 const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2;
 
 function draw(){
- const e=$('dns-scene'),W=Math.round(e.clientWidth);if(!W||G&&G.W===W)return;
+ const e=$('dns-scene'),W=drawWidth(e);if(!W||G&&G.W===W)return;
  const sm=W<560,mid=W<760,H=sm?410:mid?474:516,k=sm?.5:mid?.72:.86,by=sm?74:mid?88:98,ry=sm?190:mid?212:240,m=ry+(sm?66:83),gy=sm?343:mid?386:420,f=sm?13:16;
  const bx=[sm?.165:.17,.5,sm?.835:.83].map(u=>u*W),cx=W/2,lx=W*(sm?.17:.13),wx=W*(sm?.84:.87),lt=gy-50*k,sw=sm?4:6,c=sm?22:34;
  const T=(x,y,s,a='middle',z=f,w='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" ${w}>${s}</text>`,tw=sm?98:122,th=sm?21:25;
  const sv=sm?126:154,tag=(id,x,y,w=tw)=>`<g id="${id}">${flat(x-w/2,y,w,th,'var(--l3)',13)}${T(x,y+(sm?15:18),'','middle',sm?13:15)}</g>`;
  // lookup lines leave the resolver, turn once, and end behind each server
  const up=[`H${bx[0]+c}L${bx[0]} ${ry-c}V${by}`,`V${by}`,`H${bx[2]-c}L${bx[2]} ${ry-c}V${by}`],ask=`M${lx} ${lt-(sm?16:20)}V${m}H${cx}`;
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const names=sm?[['Root server','Knows .com'],['.com server','Knows its DNS'],['Site’s DNS','Has the address']]:[['Root server','Knows who runs .com'],['.com server','Knows the site’s DNS server'],['Site’s DNS server','Knows the address']],bk=sm?.62:mid?.82:.95;
  e.innerHTML=`<path id="dns-g" d="M${lx} ${gy}H${wx}" fill="none" stroke-width="${sw}"/>
  <g id="dns-top"><g id="dns-l" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round">${up.map(d=>`<path d="M${cx} ${ry}${d}"/>`).join('')}<path d="M${lx} ${gy}V${m}H${cx}V${ry}"/></g>${bx.map((x,i)=>book(x,by,bk,['var(--l7)','var(--l6)','var(--l3)'][i])+T(x,by-42*bk-(sm?22:27),names[i][0],'middle',sm?14:18)+T(x,by-42*bk-(sm?8:9),names[i][1],'middle',sm?12:14,'style="font-weight:600;opacity:.75"')).join('')}

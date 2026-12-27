@@ -22,12 +22,12 @@ const ro=new ResizeObserver(()=>draw());
 
 // ---------- scene: a metro line runs through the layers, down one stack and up the other; the message in the middle is wrapped in envelopes ----------
 function draw(force){
- const e=$('scene'),W=Math.round(e.clientWidth);if(!W||(!force&&G&&G.W===W))return;
+ const e=$('scene'),W=drawWidth(e);if(!W||(!force&&G&&G.W===W))return;
  const sm=W<560,mid=W<760,p=sm?40:mid?49:56,gap=sm?14:mid?18:20,rh=p-gap,y0=sm?96:mid?126:142,sw=sm?Math.min(150,W*.373):Math.min(250,W*.3),bot=y0+7*p,yc=bot+(sm?8:10),H=yc+(sm?22:32),k=sm?.56:mid?.78:.95;
  // The line sits behind the layers, near their inner end, so the message can only move by going through each one.
  const inset=sm?14:mid?26:34,x1=1+sw-inset,x2=W-1-sw+inset,cw=W-2*sw-2*(sm?8:34),ch=sm?176:Math.min(300,7*p-24),dev=y0-50*k-(sm?14:20);
  G={W,sm,p,rh,y0,x1,x2,dev,yc,cw,ch,cx:W/2,cy:y0+3.5*p-4};
- e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+ e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  let o=`<path d="M${x1} ${dev}V${yc-12}q0 12 12 12H${x2-12}q12 0 12-12V${dev}" fill="none" stroke="${INK}" stroke-width="${sm?5:7}"/>`,front='';
  [0,1].forEach(i=>{const x=i?W-sw-1:1,lx=i?x2:x1,tx=x+(i?(sm?27:mid?48:62):sm?7:20);
   N.forEach(n=>{const y=y0+(7-n)*p,c=y+rh/2;
