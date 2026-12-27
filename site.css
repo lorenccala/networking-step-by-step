@@ -291,6 +291,9 @@ footer{font-size:15px;color:var(--soft);border-top:1px solid var(--line)}footer 
 .rules>div{grid-template-columns:30px minmax(0,1fr) 62px;gap:10px;align-items:center}.rules>div b:last-child{text-align:right}.rules .pass{background:var(--l4)}.rules .stopit{background:var(--l7)}.rules .past{opacity:.45}.rules h3{padding-bottom:8px}#firewall-tab h3{padding-bottom:12px}
 .walls svg{width:150px;height:78px}#firewall-places .why{margin-top:28px}#firewall-opt button{justify-content:center;font-size:20px;min-height:56px}#firewall-q{overflow-wrap:anywhere}
 @media(max-width:640px){#firewall-opt{grid-template-columns:1fr 1fr}.rules>div{grid-template-columns:20px minmax(0,1fr) 50px;gap:8px}}
-@media(min-width:641px) and (max-width:820px){#firewall-opt,#tls-opt{grid-template-columns:1fr 1fr}}
+@media(min-width:641px) and (max-width:820px){#firewall-opt,#tls-opt,#vpn-opt{grid-template-columns:1fr 1fr}}
 /* full name of a topic, light, under its title on the map */
 .card .full{font-size:17px;color:#a59c90;margin-top:1px;letter-spacing:.01em;text-wrap:balance}@media(max-width:640px){.card .full{font-size:15px}}
+/* VPN lesson */
+#vpn-watch .msg{min-height:162px}#vpn-watch .msg:not(.dark) div:not(.one){grid-template-columns:78px minmax(0,1fr)}#vpn-kinds .why{margin-top:28px}#vpn-opt button{justify-content:center;min-height:56px;font-size:18px}
+@media(max-width:640px){#vpn-opt{grid-template-columns:1fr 1fr}}

@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS and firewalls. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS, firewalls and VPN. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=2e982073">
+<link rel="stylesheet" href="site.css?v=1dc75594">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -643,9 +643,45 @@
 <div class="quiz" id="firewall-quiz"></div>
 <div class="end"><p><b>Remember:</b> a firewall reads its rules from top to bottom. The first line that fits decides, and what is not allowed by name is blocked.</p><a class="go" href="#home">Open the course map</a></div>
 </div></section></main>
+<main id="vpn" hidden>
+<section class="band alt" id="vpn-what" data-t="What"><div class="in">
+<h1>VPN</h1><p class="lead">HTTPS hides what you say to a website. But the network you are in still sees which website it is. A VPN hides that as well, and it can bring you safely into the network of your company. VPN stands for <b>Virtual Private Network</b>.</p>
+<h2 class="gap">Think of a private tunnel under a public road</h2>
+<p class="lead">On the road, everybody sees where you drive. In the tunnel, people only see that somebody went in. At the other end you come out somewhere else, and nobody there knows where you started.</p>
+<div class="who" id="vpn-cast"></div>
+<div class="note"><h3>Why “virtual”?</h3><p>Nobody digs a real tunnel or lays a new cable. Your packets use the same public internet as all the others. Only the encryption makes this way private.</p></div>
+</div></section>
+
+<section class="band" id="vpn-watch" data-t="Watch"><div class="in">
+<h2>Watch a packet, first without and then with a VPN</h2><p class="lead">You sit in a café and open a website. Under the picture you can read what the others see.</p>
+<div class="stage"><div><svg class="scene" id="vpn-scene" role="img" aria-label="A laptop in a café opens a website directly, and then through an encrypted tunnel to a VPN server that passes the packet on"></svg>
+<div class="msgs"><div class="msg" id="vpn-a"></div><div class="msg" id="vpn-b"></div></div></div>
+<div><div class="cap" id="vpn-cap" aria-live="polite"></div>
+<input type="range" id="vpn-scrub" min="0" max="5" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="vpn-back">Back</button><button id="vpn-play" class="go">Play</button><button id="vpn-next">Next</button></div>
+<div class="speed"><label for="vpn-speed">Speed</label><select id="vpn-speed"><option value="13000">Slow</option><option value="9500" selected>Normal</option><option value="6000">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="vpn-sees" data-t="Who sees what"><div class="in"><h2>Who sees what?</h2>
+<p class="lead">A VPN does not make information disappear. It changes who can see it. Choose somebody and compare.</p>
+<div class="view" id="vpn-pick"></div><div class="two" id="vpn-both" style="margin-top:18px" aria-live="polite"></div></div></section>
+
+<section class="band" id="vpn-kinds" data-t="Two kinds"><div class="in"><h2>Two kinds of VPN</h2>
+<p class="lead">The tunnel is the same. The difference is where it ends.</p>
+<div class="two"><div style="--c:var(--l4)"><h3>Company VPN</h3><p>The tunnel ends inside the company. People who work from home or travel can use internal files and programs, as if they were sitting in the office.</p></div><div style="--c:var(--l2)"><h3>VPN service</h3><p>The tunnel ends at a provider somewhere in the world. It hides your visits from the network you are in, and your address from the websites.</p></div></div>
+<div class="why"><div><h3>HTTPS or VPN?</h3><p>HTTPS protects one connection all the way to the website. A VPN protects everything your device sends, but only up to the VPN server. You can use both.</p></div><div><h3>A door for attackers too</h3><p>Whoever steals a VPN password may get into the company. That is why a second step, such as a code on your phone, is so important.</p></div><div><h3>See it yourself</h3><p>Search for “what is my IP” with and without a VPN. The website shows two different addresses.</p></div></div></div></section>
+
+<section class="band cream" id="vpn-practice" data-t="Practice"><div class="in"><h2>Your turn: does a VPN help?</h2>
+<p class="lead">Six situations. Advertising promises a lot, so think carefully.</p>
+<div class="game"><div><p class="big ask2" id="vpn-q"></p><div class="books" id="vpn-opt"></div><p class="hint" id="vpn-hint" aria-live="polite"></p><button id="vpn-again">Start again</button></div><div class="bins" id="vpn-bins"></div></div></div></section>
+
+<section class="band" id="vpn-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="vpn-quiz"></div>
+<div class="end"><p><b>Remember:</b> a VPN is an encrypted tunnel from your device to a VPN server. It hides where you go from the network you are in.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section></main>
 <footer class="band"><div class="in"><p>© 2026 Lorenc Çala</p></div></footer>
 
-<script src="common.js?v=daba358b"></script>
+<script src="common.js?v=ad379172"></script>
 <script src="map.js?v=f5539240"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
@@ -664,5 +700,6 @@
 <script src="http.js?v=aa3bb72f"></script>
 <script src="tls.js?v=df7c4204"></script>
 <script src="firewall.js?v=1af5c161"></script>
+<script src="vpn.js?v=f09e1c2d"></script>
 <script>start()</script>
 </body></html>

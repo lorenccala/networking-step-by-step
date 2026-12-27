@@ -29,7 +29,7 @@ Each lesson has a short explanation with an everyday comparison, a step-by-step 
 | 15 | HTTP and HTTPS | Ready |
 | 16 | TLS | Ready |
 | 17 | Firewalls | Ready |
-| 18 | VPN | Coming soon |
+| 18 | VPN | Ready |
 | 19 | Proxies | Coming soon |
 | 20 | Load balancers | Coming soon |
 
@@ -43,7 +43,7 @@ Or download the repository and open `index.html` in a browser. There is nothing 
 - `site.css`: the design
 - `common.js`: icons, step player, quiz and lesson order
 - `map.js`: the home page map
-- One script per lesson: `osi.js`, `packets.js`, `ip.js`, `router.js`, `dns.js`, `ports.js`, `nat.js`, `subnet.js`, `dhcp.js`, `mac.js`, `arp.js`, `switch.js`, `tcp.js`, `udp.js`, `http.js`, `tls.js`, `firewall.js`
+- One script per lesson: `osi.js`, `packets.js`, `ip.js`, `router.js`, `dns.js`, `ports.js`, `nat.js`, `subnet.js`, `dhcp.js`, `mac.js`, `arp.js`, `switch.js`, `tcp.js`, `udp.js`, `http.js`, `tls.js`, `firewall.js`, `vpn.js`
 
 To add a lesson, write its section in `index.html` and its script, then give it an id in the `PATH` list in `common.js`.
 
