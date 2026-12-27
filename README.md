@@ -33,7 +33,7 @@ Each lesson has a short explanation with an everyday comparison, a step-by-step 
 | 19 | Proxies | Ready |
 | 20 | Load balancers | Ready |
 
-After lesson 20, a final challenge brings all topics together: put the journey in order, find what is broken, and recognise an attack.
+After lesson 20, a final challenge brings all topics together: put the journey in order, find the problem, and recognise an attack.
 
 ## Open it
 
