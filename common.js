@@ -1,4 +1,5 @@
 // Shared by every lesson: drawing helpers, step player, quiz, course map and lesson switching.
+translatePage();
 const $=i=>document.getElementById(i),col=n=>`var(--l${n})`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 // Width a picture is drawn for. Phones narrower than this get the same picture, slightly smaller, instead of a squeezed one.
@@ -32,10 +33,10 @@ const along=(p,u)=>{const l=p.slice(1).map((q,i)=>Math.hypot(q[0]-p[i][0],q[1]-p
 function player(p,max,get,cap,go){
  let timer=0;const e=n=>$(p+n);
  const say=()=>{const s=get(),c=cap(s);e('cap').innerHTML=`<small>${c[0]}</small><h3>${c[1]}</h3><p>${c[2]}</p>`;e('scrub').value=s;e('scrub').setAttribute('aria-valuetext',c[1]);e('back').disabled=s==0;e('next').disabled=s==max};
- const stop=()=>{clearTimeout(timer);timer=0;e('play').textContent=get()==max?'Replay':'Play'};
+ const stop=()=>{clearTimeout(timer);timer=0;e('play').textContent=tr(get()==max?'Replay':'Play')};
  const to=s=>{go(s);say()},user=s=>{to(s);stop()};
  const tick=()=>{timer=setTimeout(()=>{to(get()+1);get()<max?tick():stop()},+e('speed').value)};
- e('play').onclick=()=>{if(timer)return stop();if(get()==max)to(0);e('play').textContent='Pause';to(get()+1);get()<max?tick():stop()};
+ e('play').onclick=()=>{if(timer)return stop();if(get()==max)to(0);e('play').textContent=tr('Pause');to(get()+1);get()<max?tick():stop()};
  e('next').onclick=()=>user(get()+1);e('back').onclick=()=>user(get()-1);e('scrub').oninput=x=>user(+x.target.value);
  e('speed').onchange=()=>{if(timer){clearTimeout(timer);tick()}};
  return{say,stop,user}}
@@ -51,7 +52,7 @@ function makeQuiz(el,Q,st,save){
 const PATH=[['OSI model','Which steps does a message go through?','osi'],['Packets','Why is it cut into small pieces?','packets'],['IP addresses','How do machines find each other?','ip'],['Router','Which way to the website?','router'],['DNS','How does a name become an address?','dns'],
 ['Ports','Which program should get it?','ports'],['NAT','How do many devices share one address?','nat'],['Subnetting','How do I split a big network?','subnet'],['DHCP','Who gives my laptop its address?','dhcp'],['MAC addresses','How do nearby devices know each other?','mac'],
 ['ARP','Who has this address?','arp'],['Switch','How does it reach only one device?','switch'],['TCP','What if something gets lost?','tcp'],['UDP','What if speed matters more?','udp'],['HTTP and HTTPS','How do I ask for a page?','http'],
-['TLS','How does it stay private?','tls'],['Firewalls','Who may come in?','firewall'],['VPN','How do I work safely from outside?','vpn'],['Proxies','Who can speak on my behalf?','proxy'],['Load balancers','How do many servers share the work?','balance']].map((l,i)=>({name:l[0],about:l[1],id:l[2],no:i+1}));
+['TLS','How does it stay private?','tls'],['Firewalls','Who may come in?','firewall'],['VPN','How do I work safely from outside?','vpn'],['Proxies','Who can speak on my behalf?','proxy'],['Load balancers','How do many servers share the work?','balance']].map((l,i)=>({key:l[0],name:tr(l[0]),about:tr(l[1]),id:l[2],no:i+1}));
 // What the letters stand for, shown under the topic on the map.
 const FULL={'OSI model':'Open Systems Interconnection','IP addresses':'Internet Protocol','DNS':'Domain Name System','NAT':'Network Address Translation','DHCP':'Dynamic Host Configuration Protocol','MAC addresses':'Media Access Control','ARP':'Address Resolution Protocol','TCP':'Transmission Control Protocol','UDP':'User Datagram Protocol','HTTP and HTTPS':'Hypertext Transfer Protocol, and Secure','TLS':'Transport Layer Security','VPN':'Virtual Private Network'};
 const BUILT=PATH.filter(l=>l.id);
@@ -61,9 +62,9 @@ function start(){
  const halt=()=>Object.values(lessons).forEach(l=>l.stop());
  // in every lesson: where it sits on the road, and what comes next
  BUILT.forEach((l,i)=>{const m=$(l.id),n=BUILT[i+1],b=m.querySelector('.end').lastElementChild;
-  m.querySelector('h1').insertAdjacentHTML('beforebegin',`<p class="crumb"><b>Lesson ${l.no} of ${PATH.length}</b></p>`);
-  b.outerHTML=n?`<a class="go" href="#${n.id}">Next: lesson ${n.no}, ${n.name}</a>`:'<a class="go" href="#final">Take the final challenge</a>'});
- atlas.build();
+  m.querySelector('h1').insertAdjacentHTML('beforebegin',`<p class="crumb"><b>${tr('Lesson {0} of {1}',l.no,PATH.length)}</b></p>`+(LANG=='sq'&&!SQ_READY.includes(l.id)?'<p class="note-sq">Ky mësim është ende vetëm në anglisht.</p>':''));
+  b.outerHTML=n?`<a class="go" href="#${n.id}">${tr('Next: lesson {0}, {1}',n.no,n.name)}</a>`:`<a class="go" href="#final">${tr('Take the final challenge')}</a>`});
+ atlas.build();startLang();
  // The page opens on the map. Coming back from a lesson, the map opens at that lesson's stop.
  const show=()=>{const t=$(location.hash.slice(1)),m=t?.closest('main')||$('home'),home=m.id=='home';halt();
   mains.forEach(x=>x.hidden=x!==m);document.body.classList.toggle('on-map',home);

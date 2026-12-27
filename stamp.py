@@ -14,5 +14,5 @@ def stamp(match):
 
 
 html = page.read_text(encoding="utf-8")
-html = re.sub(r'(src=|href=)"([\w-]+\.(?:js|css))(?:\?v=\w+)?"', stamp, html)
+html = re.sub(r'(src=|href=|data-sq=)"([\w-]+\.(?:js|css))(?:\?v=\w+)?"', stamp, html)
 page.write_text(html, encoding="utf-8")
