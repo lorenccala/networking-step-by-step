@@ -212,7 +212,8 @@ footer{font-size:15px;color:var(--soft);border-top:1px solid var(--line)}footer 
 .card button{position:relative;border:0;background:none;padding:0;font-size:15px;min-height:40px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#6d665d}.card button:hover,.card [aria-pressed=true]{color:var(--ink);text-decoration-color:#f34345}
 .num{font:600 150px/1 "Familjen Grotesk",sans-serif;letter-spacing:-.04em;transform:translateY(-52%);color:transparent;-webkit-text-stroke:1px #8f6249;transition:opacity .4s}.left .num{left:calc(50% + 160px)}.right .num{right:calc(50% + 160px)}
 .tied .ring{stroke:#f34345;stroke-width:4;stroke-dasharray:none}.tied .num{-webkit-text-stroke-color:#f34345}
-.card{transition:opacity .4s}#stops .dim>.card,#stops .dim>.num{opacity:.22}.dim>.dot>*:not(:first-child){opacity:.25}
+.card{transition:opacity .4s}#stops .dim>.card,#stops .dim>.num{opacity:.22}.dim>.dot>svg>*:not(:first-child){opacity:.25}
+.dot{border-radius:50%}.dot svg{display:block;width:100%;height:100%;transition:transform .25s}a.dot:hover svg{transform:scale(1.06)}a.dot:hover .ring{stroke:#f34345;stroke-width:4}a.dot:active svg{transform:scale(1)}.open:has(a.dot:hover) h2{color:#ff7d6e}
 .tie{fill:none;stroke:#f34345;stroke-width:2}.run{stroke:#ffd9c4;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 38}
 .pulse{fill:none;stroke-dasharray:26 234}.glow{transform-origin:0 0}
 .ping,.beat,.hand,.spin,.spin2,.drop{transform-origin:0 0}.beat,.ping{transform-box:fill-box;transform-origin:center}.spin2{stroke-dasharray:4 10}

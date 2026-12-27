@@ -109,7 +109,7 @@ const atlas=(()=>{
   $('layers-on').innerHTML=Object.entries(LAYERS).map(([k,l])=>`<button data-k="${k}" style="--c:${l[1]}"><i></i>${l[0]}</button>`).join('');
   $('stops').innerHTML=PATH.map((l,i)=>{const s=STOPS[i];
    return `<li id="stop-${l.no}" class="${i%2?'right':'left'} ${l.id?'open':'soon'}" style="--c:${LAYERS[s.layers[0]][1]}">
-<svg class="dot" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="78" fill="${BG}"/><circle class="spin" r="90" fill="none" stroke="var(--c)" stroke-width="5" stroke-dasharray="1.500 12.637"/><circle class="ring" r="78"/>${s.art}<g class="ok"><circle cy="78" r="14" fill="${R}"/><path d="M-6 78l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<${l.id?`a href="#${l.id}" tabindex="-1"`:'span'} class="dot" aria-hidden="true"><svg viewBox="-100 -100 200 200"><circle r="78" fill="${BG}"/><circle class="spin" r="90" fill="none" stroke="var(--c)" stroke-width="5" stroke-dasharray="1.500 12.637"/><circle class="ring" r="78"/>${s.art}<g class="ok"><circle cy="78" r="14" fill="${R}"/><path d="M-6 78l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></${l.id?'a':'span'}>
 <b class="num" aria-hidden="true">${String(l.no).padStart(2,'0')}</b>
 <div class="card"><h2>${l.id?`<a href="#${l.id}">${l.name}</a>`:l.name}</h2><p class="tags"></p><p>${l.about}</p><p class="like">${s.like}</p><button data-n="${l.no}" aria-pressed="false">Show connections</button></div></li>`}).join('');
   // emblems only move while they are on screen
