@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS, firewalls and VPN. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS, firewalls, VPN and proxies. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=1dc75594">
+<link rel="stylesheet" href="site.css?v=91a8e768">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -679,9 +679,45 @@
 <div class="quiz" id="vpn-quiz"></div>
 <div class="end"><p><b>Remember:</b> a VPN is an encrypted tunnel from your device to a VPN server. It hides where you go from the network you are in.</p><a class="go" href="#home">Open the course map</a></div>
 </div></section></main>
+<main id="proxy" hidden>
+<section class="band alt" id="proxy-what" data-t="What"><div class="in">
+<h1>Proxies</h1><p class="lead">A <b>proxy</b> is somebody who speaks on behalf of somebody else. In a network, it is a computer in the middle: it takes a request, passes it on and brings back the answer. There are two kinds, and they work for different sides.</p>
+<h2 class="gap">Think of buying a house through agents</h2>
+<p class="lead">The buyer has an agent who asks the questions. The seller has an agent who answers them. The two agents talk to each other, and the buyer and the seller never meet.</p>
+<div class="who" id="proxy-cast"></div>
+<div class="note"><h3>Why “forward” and “reverse”?</h3><p>Both pass requests on. The difference is who they work for. A forward proxy works for the people who ask. A reverse proxy works for the servers who answer.</p></div>
+</div></section>
+
+<section class="band" id="proxy-watch" data-t="Watch"><div class="in">
+<h2>Watch both proxies at work</h2><p class="lead">You are at work and open a website. Under the picture you can read what each proxy knows and decides.</p>
+<div class="stage"><div><svg class="scene" id="proxy-scene" role="img" aria-label="A laptop and a phone in a company reach a website through a forward proxy, the internet and a reverse proxy that stands in front of two servers"></svg>
+<div class="msgs"><div class="msg" id="proxy-a"></div><div class="msg" id="proxy-b"></div></div></div>
+<div><div class="cap" id="proxy-cap" aria-live="polite"></div>
+<input type="range" id="proxy-scrub" min="0" max="5" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="proxy-back">Back</button><button id="proxy-play" class="go">Play</button><button id="proxy-next">Next</button></div>
+<div class="speed"><label for="proxy-speed">Speed</label><select id="proxy-speed"><option value="13000">Slow</option><option value="9500" selected>Normal</option><option value="6000">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="proxy-jobs" data-t="Jobs"><div class="in"><h2>What does a reverse proxy do all day?</h2>
+<p class="lead">Almost every big website has one. Choose a job and compare.</p>
+<div class="view" id="proxy-pick"></div><div class="two" id="proxy-both" style="margin-top:18px" aria-live="polite"></div></div></section>
+
+<section class="band" id="proxy-sides" data-t="Two sides"><div class="in"><h2>Two proxies, two sides</h2>
+<p class="lead">If you mix them up, ask one question: who does it speak for?</p>
+<div class="two"><div style="--c:var(--sun)"><h3>Forward proxy</h3><p>Speaks for the people who ask. It decides where they may go, and the website does not see who is behind it.</p></div><div style="--c:var(--l2)"><h3>Reverse proxy</h3><p>Speaks for the servers. It decides who may come in, and the visitor does not see what is behind it.</p></div></div>
+<div class="why"><div><h3>Proxy or VPN?</h3><p>A VPN packs everything your device sends into an encrypted tunnel. A proxy usually handles only web requests, and it does not encrypt them by itself.</p></div><div><h3>Can it read everything?</h3><p>With HTTPS, a forward proxy normally sees only which website you open. Some companies open the lock to check for viruses. They should tell their employees.</p></div><div><h3>Be careful with free ones</h3><p>A proxy stands in the middle of your traffic. Somebody who offers one for free on the internet may want to watch it.</p></div></div></div></section>
+
+<section class="band cream" id="proxy-practice" data-t="Practice"><div class="in"><h2>Your turn: which proxy is it?</h2>
+<p class="lead">Six situations. Decide which of the two can help.</p>
+<div class="game"><div><p class="big ask2" id="proxy-q"></p><div class="books" id="proxy-opt"></div><p class="hint" id="proxy-hint" aria-live="polite"></p><button id="proxy-again">Start again</button></div><div class="bins" id="proxy-bins"></div></div></div></section>
+
+<section class="band" id="proxy-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="proxy-quiz"></div>
+<div class="end"><p><b>Remember:</b> a forward proxy speaks for the people who ask. A reverse proxy speaks for the servers who answer.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section></main>
 <footer class="band"><div class="in"><p>© 2026 Lorenc Çala</p></div></footer>
 
-<script src="common.js?v=ad379172"></script>
+<script src="common.js?v=f505d798"></script>
 <script src="map.js?v=f5539240"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
@@ -701,5 +737,6 @@
 <script src="tls.js?v=df7c4204"></script>
 <script src="firewall.js?v=1af5c161"></script>
 <script src="vpn.js?v=f09e1c2d"></script>
+<script src="proxy.js?v=ea336019"></script>
 <script>start()</script>
 </body></html>
