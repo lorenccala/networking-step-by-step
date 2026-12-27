@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches and TCP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP and UDP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=6eab1e84">
+<link rel="stylesheet" href="site.css?v=1b974f6b">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -490,9 +490,45 @@
 <div class="end"><p><b>Remember:</b> TCP says hello first, numbers every piece, waits for “got it”, and sends again what is lost.</p><a class="go" href="#home">Open the course map</a></div>
 <p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: TCP really counts bytes, not pieces, and an ACK names the next byte it is waiting for.</p>
 </div></section></main>
+<main id="udp" hidden>
+<section class="band alt" id="udp-what" data-t="What"><div class="in">
+<h1>UDP</h1><p class="lead">TCP checks everything and repeats what is lost. But sometimes there is no time for that. UDP sends the data and does not look back. The letters stand for User Datagram Protocol.</p>
+<h2 class="gap">Think of a football match on the radio</h2>
+<p class="lead">The reporter talks and talks. They never ask “did you hear that?” and never repeat a sentence. If you miss a word, the match goes on. A report that is complete but ten minutes late would be useless.</p>
+<div class="who" id="udp-cast"></div>
+<div class="note"><h3>So is UDP just a worse TCP?</h3><p>No. It leaves things out on purpose. TCP makes sure that everything arrives complete. UDP makes sure that nothing has to wait. Which one is right depends on what you send.</p></div>
+</div></section>
+
+<section class="band" id="udp-watch" data-t="Watch"><div class="in">
+<h2>Watch both send the same live pictures</h2><p class="lead">A ball is rolling, and a phone films it live. On both lines, picture 3 will get lost.</p>
+<div class="stage"><div><svg class="scene" id="udp-scene" role="img" aria-label="Two lines from a phone to a laptop. TCP greets first, loses picture 3 and sends it again. UDP starts at once, loses picture 3 and goes on"></svg>
+<p class="lab">Arrived with TCP</p><ol class="hs tray film" id="udp-t"></ol><p class="lab">Arrived with UDP</p><ol class="hs tray film" id="udp-u"></ol></div>
+<div><div class="cap" id="udp-cap" aria-live="polite"></div>
+<input type="range" id="udp-scrub" min="0" max="5" value="0" aria-label="Step in the race">
+<div class="ctl"><button id="udp-back">Back</button><button id="udp-play" class="go">Play</button><button id="udp-next">Next</button></div>
+<div class="speed"><label for="udp-speed">Speed</label><select id="udp-speed"><option value="13000">Slow</option><option value="9500" selected>Normal</option><option value="6000">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="udp-compare" data-t="Compare"><div class="in"><h2>TCP and UDP side by side</h2>
+<p class="lead">Both do the same kind of job. They live on layer 4, Transport, and bring data from one program to another.</p>
+<div class="vs" id="udp-table"></div>
+<div class="why"><div><h3>Ports work here too</h3><p>A UDP packet also carries a port number, so it reaches the right program. DNS uses port 53.</p></div><div><h3>Apps can help themselves</h3><p>UDP has no piece numbers of its own. Video apps add numbers, so they can sort the pictures and skip the late ones.</p></div><div><h3>See it yourself</h3><p>Open a command window and type <b>netstat -an</b>. The lines marked UDP are programs that listen without a connection.</p></div></div></div></section>
+
+<section class="band" id="udp-use" data-t="When"><div class="in"><h2>When is UDP the right choice?</h2>
+<p class="lead">Whenever old data is useless. Choose an example and see what a lost piece really means.</p>
+<div class="view" id="udp-pick"></div><div class="two" id="udp-lost" style="margin-top:18px" aria-live="polite"></div></div></section>
+
+<section class="band cream" id="udp-practice" data-t="Practice"><div class="in"><h2>Your turn: TCP or UDP?</h2>
+<p class="lead">Six jobs are waiting. Choose the right way to send each one.</p>
+<div class="game"><div><p class="big ask2" id="udp-q"></p><div class="books" id="udp-opt"></div><p class="hint" id="udp-hint" aria-live="polite"></p><button id="udp-again">Start again</button></div><div class="bins" id="udp-bins"></div></div></div></section>
+
+<section class="band" id="udp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="udp-quiz"></div>
+<div class="end"><p><b>Remember:</b> TCP is for things that must be complete. UDP is for things that must be on time.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section></main>
 <footer class="band"><div class="in"><p>Created by Lorenc Çala. Built with Claude.</p></div></footer>
 
-<script src="common.js?v=9962d4ba"></script>
+<script src="common.js?v=f7a29685"></script>
 <script src="map.js?v=0ae1e959"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
@@ -507,5 +543,6 @@
 <script src="arp.js?v=efac6d8f"></script>
 <script src="switch.js?v=458ca293"></script>
 <script src="tcp.js?v=fbc73d1d"></script>
+<script src="udp.js?v=0ba83cc1"></script>
 <script>start()</script>
 </body></html>
