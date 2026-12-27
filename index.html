@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting and DHCP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP and MAC addresses. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="site.css">
 </head><body>
@@ -337,6 +337,45 @@
 <div class="quiz" id="subnet-quiz"></div>
 <div class="end"><p><b>Remember:</b> a subnet is a department of a bigger network. The number after the slash says how much of the address is the department’s name.</p><button class="go openmap">Open the course map</button></div>
 </div></section></main>
+<main id="mac" hidden>
+<section class="band alt" id="mac-what" data-t="What"><div class="in">
+<h1>MAC addresses</h1><p class="lead">Your laptop already has an IP address. So why does it need a second one? Because the IP address is for the whole trip, and the MAC address is for the next step. It is how devices close to each other know who is who.</p>
+<h2 class="gap">Think of your name and your address</h2>
+<p class="lead">When you move to another city, your address changes, but your name stays the same. A device has both as well.</p>
+<div class="who" id="mac-cast"></div>
+<div class="note"><h3>Is this about Apple Mac computers?</h3><p>No, it only looks the same. MAC stands for Media Access Control. Phones, TVs, printers and Windows laptops all have a MAC address. It is written in six pairs, like 0C:4E:1B:72:30:A7. All addresses on this page are made up.</p></div>
+</div></section>
+
+<section class="band" id="mac-near" data-t="At home"><div class="in"><h2>Start small: inside your home</h2>
+<p class="lead">Every device here has two addresses: IP in green, MAC in violet. Your laptop wants to send a packet. Choose who it is for, and read what is on the envelope.</p>
+<div class="view" id="mac-to"></div><svg id="mac-home" role="img" aria-label="A home network with a laptop, a phone, a TV and a router. Each has an IP address and a MAC address. An envelope travels from the laptop to the chosen device, or to the router if the packet is for a website"></svg>
+<div id="mac-hl"></div><p class="exp" id="mac-why" aria-live="polite"></p>
+<div class="note"><h3>How does the laptop know the phone’s MAC address?</h3><p>It asks. That has its own name, ARP, and it is the next lesson.</p></div></div></section>
+
+<section class="band alt" id="mac-watch" data-t="Watch"><div class="in">
+<h2>Now the long trip: new envelope at every stop</h2><p class="lead">The packet goes to a website. Watch the two addresses under the picture: one changes, one does not.</p>
+<div class="stage"><div><svg class="scene" id="mac-scene" role="img" aria-label="A packet travels from a laptop through two routers to a website. At every router it is taken out of its envelope and put in a new one"></svg><div id="mac-letter"></div></div>
+<div><div class="cap" id="mac-cap" aria-live="polite"></div>
+<input type="range" id="mac-scrub" min="0" max="5" value="0" aria-label="Step in the trip">
+<div class="ctl"><button id="mac-back">Back</button><button id="mac-play" class="go">Play</button><button id="mac-next">Next</button></div>
+<div class="speed"><label for="mac-speed">Speed</label><select id="mac-speed"><option value="12000">Slow</option><option value="8500" selected>Normal</option><option value="5200">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band" id="mac-read" data-t="Address"><div class="in"><h2>What do the six pairs mean?</h2>
+<p class="lead">A MAC address has 48 bits. To keep it short, it is written with the digits 0 to 9 and the letters A to F. Press a pair to see its bits.</p>
+<div id="mac-bits"></div><p class="exp" id="mac-pair" aria-live="polite"></p>
+<div class="two" style="margin-top:14px"><div style="--c:var(--l2)"><h3>First half: the maker</h3><p>Every maker of network cards gets its own numbers to start with.</p></div><div style="--c:var(--sun)"><h3>Second half: this one device</h3><p>The maker counts on from there, so no two cards should be the same.</p></div></div>
+<h3 class="gap2">Take your laptop somewhere else</h3><div class="view" id="mac-place" style="margin-top:14px"></div><div class="two" id="mac-both" style="margin-top:16px" aria-live="polite"></div>
+<div class="why"><div><h3>It works on layer 2</h3><p>You know it from the OSI model: Data link, the layer that reaches the next device. IP addresses belong to layer 3.</p></div><div><h3>Phones often hide theirs</h3><p>Many phones use a made-up MAC address for each Wi-Fi network, so that nobody can follow them from place to place.</p></div><div><h3>See it yourself</h3><p>Open the Wi-Fi details on your phone and look for “MAC address” or “Wi-Fi address”.</p></div></div></div></section>
+
+<section class="band cream" id="mac-practice" data-t="Practice"><div class="in"><h2>Your turn: write the envelope</h2>
+<p class="lead">You are the laptop at home. Before a packet leaves, you must choose the next stop.</p>
+<div class="game"><div><p class="big ask2" id="mac-q"></p><div class="books one" id="mac-opt"></div><p class="hint" id="mac-hint" aria-live="polite"></p><button id="mac-again">Start again</button></div><div class="nlist" id="mac-list"></div></div></div></section>
+
+<section class="band" id="mac-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="mac-quiz"></div>
+<div class="end"><p><b>Remember:</b> the IP address is the final destination and stays the same. The MAC address is the next stop and is new after every router.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section></main>
 <footer class="band"><div class="in"><p>Created by Lorenc Çala. Built with Claude.</p></div></footer>
 
 <script src="common.js"></script>
@@ -350,5 +389,6 @@
 <script src="dhcp.js"></script>
 <script src="router.js"></script>
 <script src="subnet.js"></script>
+<script src="mac.js"></script>
 <script>start()</script>
 </body></html>
