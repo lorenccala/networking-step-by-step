@@ -22,7 +22,7 @@ Each lesson has a short explanation with an everyday comparison, a step-by-step 
 | 8 | Subnetting | Ready |
 | 9 | DHCP | Ready |
 | 10 | MAC addresses | Ready |
-| 11 | ARP | Coming soon |
+| 11 | ARP | Ready |
 | 12 | Switch | Coming soon |
 | 13 | TCP | Coming soon |
 | 14 | UDP | Coming soon |
@@ -43,7 +43,7 @@ Or download the repository and open `index.html` in a browser. There is nothing 
 - `site.css`: the design
 - `common.js`: icons, step player, quiz and lesson order
 - `map.js`: the home page map
-- One script per lesson: `osi.js`, `packets.js`, `ip.js`, `router.js`, `dns.js`, `ports.js`, `nat.js`, `subnet.js`, `dhcp.js`, `mac.js`
+- One script per lesson: `osi.js`, `packets.js`, `ip.js`, `router.js`, `dns.js`, `ports.js`, `nat.js`, `subnet.js`, `dhcp.js`, `mac.js`, `arp.js`
 
 To add a lesson, write its section in `index.html` and its script, then give it an id in the `PATH` list in `common.js`.
 

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP and MAC addresses. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="claude:search" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses and ARP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
 <link rel="stylesheet" href="site.css">
 </head><body>
@@ -376,6 +376,46 @@
 <div class="quiz" id="mac-quiz"></div>
 <div class="end"><p><b>Remember:</b> the IP address is the final destination and stays the same. The MAC address is the next stop and is new after every router.</p><a class="go" href="#home">Open the course map</a></div>
 </div></section></main>
+<main id="arp" hidden>
+<section class="band alt" id="arp-what" data-t="What"><div class="in">
+<h1>ARP</h1><p class="lead">In the last lesson, every envelope needed the MAC address of the next stop. But your laptop often knows only the IP address. ARP finds the missing one. The letters stand for Address Resolution Protocol.</p>
+<h2 class="gap">Think of calling down your street</h2>
+<p class="lead">You have a letter for number 13, but you do not know who lives there. So you call out: “Who lives at number 13?” Everyone hears you. Only one neighbour answers, and tells you their name.</p>
+<div class="who" id="arp-cast"></div>
+<div class="note"><h3>Is this the same as DNS?</h3><p>They are alike, because both find a missing address. But they answer different questions. DNS asks “what is the IP address of this name?” ARP asks “what is the MAC address of this IP address?”, and only at home, never on the internet.</p></div>
+</div></section>
+
+<section class="band" id="arp-watch" data-t="Watch"><div class="in">
+<h2>Watch your laptop find the printer</h2><p class="lead">You want to print a page. The printer is in your home and has the address 192.168.1.13.</p>
+<div class="stage"><div><svg class="scene" id="arp-scene" role="img" aria-label="A laptop asks every device at home who has the address 192.168.1.13. The phone and the TV stay quiet. The printer answers with its MAC address"></svg><div class="nlist sign" id="arp-note"></div></div>
+<div><div class="cap" id="arp-cap" aria-live="polite"></div>
+<input type="range" id="arp-scrub" min="0" max="6" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="arp-back">Back</button><button id="arp-play" class="go">Play</button><button id="arp-next">Next</button></div>
+<div class="speed"><label for="arp-speed">Speed</label><select id="arp-speed"><option value="12000">Slow</option><option value="8500" selected>Normal</option><option value="5200">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="arp-memory" data-t="Notebook"><div class="in"><h2>The notebook saves a lot of questions</h2>
+<p class="lead">The page is printed. What happens next time? Choose what you do, and see what your laptop finds in its notebook.</p>
+<div class="view" id="arp-pick"></div><div class="nlist sign wide" id="arp-book"></div><p class="exp" id="arp-exp" aria-live="polite"></p>
+<div class="why" style="margin-top:20px"><div><h3>Only close by</h3><p>ARP works in your own network. For everything on the internet, your laptop only needs the MAC address of your router.</p></div><div><h3>Notes do not last</h3><p>Devices come and go, so old notes are deleted after a short time. This keeps the list correct.</p></div><div><h3>See it yourself</h3><p>Open a command window and type <b>arp -a</b>, on Windows or on a Mac. You will see your own computer’s notebook.</p></div></div></div></section>
+
+<section class="band" id="arp-layers" data-t="Layers"><div class="in"><h2>ARP is the bridge between two layers</h2>
+<p class="lead">You know these two layers from the OSI model. Layer 3 works with IP addresses. Layer 2 works with MAC addresses. ARP connects them.</p>
+<div class="brg"><div style="--c:var(--l3)"><p><i>3</i>Network</p><b>192.168.1.13</b></div><p class="mid2"><span>ARP</span></p><div style="--c:var(--l2)"><p><i>2</i>Data link</p><b>74:2E:5D:A1:08:6B</b></div></div>
+<h3 class="gap2">From a name to a device, one question at a time</h3>
+<div class="swap"><div class="hdr"><span></span><span>You know</span><span></span><span>You get</span><span></span></div>
+<div><span>DNS</span><b><mark style="--c:var(--sun)">example.com</mark></b><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 12h28M21 3l10 9-10 9" fill="none" stroke="#1b1a1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b><mark style="--c:var(--l3)">203.0.113.10</mark></b><em>Asked on the internet</em></div>
+<div><span>ARP</span><b><mark style="--c:var(--l4)">192.168.1.1</mark></b><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 12h28M21 3l10 9-10 9" fill="none" stroke="#1b1a1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b><mark style="--c:var(--l2)">E0:7A:2C:81:46:F1</mark></b><em>Asked at home</em></div></div>
+</div></section>
+
+<section class="band cream" id="arp-practice" data-t="Practice"><div class="in"><h2>Your turn: answer or stay quiet?</h2>
+<p class="lead">First you are the TV, then you are the laptop. Decide what to do.</p>
+<div class="game"><div><p class="big ask2" id="arp-q"></p><div class="books one" id="arp-opt"></div><p class="hint" id="arp-hint" aria-live="polite"></p><button id="arp-again">Start again</button></div><div class="nlist" id="arp-list"></div></div></div></section>
+
+<section class="band" id="arp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="arp-quiz"></div>
+<div class="end"><p><b>Remember:</b> ARP asks everyone in your network “who has this IP address?” One device answers with its MAC address, and your laptop writes it down.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section></main>
 <footer class="band"><div class="in"><p>Created by Lorenc Çala. Built with Claude.</p></div></footer>
 
 <script src="common.js"></script>
@@ -390,5 +430,6 @@
 <script src="router.js"></script>
 <script src="subnet.js"></script>
 <script src="mac.js"></script>
+<script src="arp.js"></script>
 <script>start()</script>
 </body></html>
