@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS, firewalls, VPN and proxies. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS, TLS, firewalls, VPN, proxies and load balancers. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=91a8e768">
+<link rel="stylesheet" href="site.css?v=e9265fb4">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -16,8 +16,7 @@
 <p class="lead">Networking fundamentals are key to cybersecurity: you can only protect a network you understand. This course refreshes them step by step: how data travels, how devices find each other, and how connections stay reliable and safe. Every lesson has an animation, an exercise and a short quiz.</p>
 <div id="go-on"></div></div>
 <div class="legend"><h2>Legend</h2><ul>
-<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 11h64M0 19h64" stroke="#c98b66"/><path d="M0 15h64" stroke="#f34345" stroke-width="2"/></svg>Open line: lessons you can take now</li>
-<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M2 15h62" stroke="#c98b66" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/></svg>Dotted line: coming soon</li>
+<li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 11h64M0 19h64" stroke="#c98b66"/><path d="M0 15h64" stroke="#f34345" stroke-width="2"/></svg>Red line: the way through all 20 lessons</li>
 <li><svg viewBox="0 0 64 30" aria-hidden="true"><circle cx="32" cy="15" r="12" fill="#f34345"/><path d="M26 15l4 5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Red check: lesson done</li></ul></div></div></div>
 <div id="tools"><div class="in"><div id="layers-on" role="group" aria-label="Map layers"></div><p id="map-say" aria-live="polite"></p></div></div>
 <div id="town"><svg id="land" aria-hidden="true"></svg><ol id="stops"></ol></div>
@@ -715,10 +714,47 @@
 <div class="quiz" id="proxy-quiz"></div>
 <div class="end"><p><b>Remember:</b> a forward proxy speaks for the people who ask. A reverse proxy speaks for the servers who answer.</p><a class="go" href="#home">Open the course map</a></div>
 </div></section></main>
+<main id="balance" hidden>
+<section class="band alt" id="balance-what" data-t="What"><div class="in">
+<h1>Load balancers</h1><p class="lead">One server can only help so many people at the same time. Big websites use several servers. But who decides which one you get? A <b>load balancer</b> does. “Load” means the work, and to balance it means to share it fairly.</p>
+<h2 class="gap">Think of a supermarket on a Saturday</h2>
+<p class="lead">With only one checkout open, the queue is endless. So the shop opens three, and somebody at the front says: “Number two is free, please.” If a checkout breaks down, nobody is sent there any more.</p>
+<div class="who" id="balance-cast"></div>
+<div class="note"><h3>Is this a reverse proxy?</h3><p>Very often, yes. In the last lesson, the reverse proxy stood in front of the servers and passed on every question. A load balancer does the same and also chooses between several servers.</p></div>
+</div></section>
+
+<section class="band" id="balance-watch" data-t="Watch"><div class="in">
+<h2>Watch three servers share the work</h2><p class="lead">The bar next to each server shows how busy it is. Under the picture you can read what the visitors see and what the load balancer knows.</p>
+<div class="stage"><div><svg class="scene" id="balance-scene" role="img" aria-label="Visitors reach a website. A load balancer stands in front of three servers and sends each visitor to one that works"></svg>
+<div class="msgs"><div class="msg" id="balance-u"></div><div class="msg" id="balance-v"></div></div></div>
+<div><div class="cap" id="balance-cap" aria-live="polite"></div>
+<input type="range" id="balance-scrub" min="0" max="5" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="balance-back">Back</button><button id="balance-play" class="go">Play</button><button id="balance-next">Next</button></div>
+<div class="speed"><label for="balance-speed">Speed</label><select id="balance-speed"><option value="13000">Slow</option><option value="9500" selected>Normal</option><option value="6000">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="balance-rules" data-t="Rules"><div class="in"><h2>Who gets the next visitor?</h2>
+<p class="lead">The load balancer follows a rule, called an <b>algorithm</b>. Choose one and send some visitors.</p>
+<div class="view" id="balance-pick"></div><p class="lead" id="balance-rule"></p>
+<div class="pool" id="balance-pool"></div><div class="sendrow"><button class="go" id="balance-send"></button><p id="balance-say" aria-live="polite"></p></div>
+<div class="why"><div><h3>What if the load balancer fails?</h3><p>Then nobody gets in. That is why important websites have two. If one stops, the other takes over.</p></div><div><h3>Repairs without closing</h3><p>You can take one server off the list, update it and put it back. The others keep working, so security updates do not have to wait.</p></div><div><h3>Does it stop an attack?</h3><p>Not alone. More servers can carry more traffic, but a big attack can fill them all. You still need firewalls and rate limiting.</p></div></div></div></section>
+
+<section class="band cream" id="balance-practice" data-t="Practice"><div class="in"><h2>Your turn: be the load balancer</h2>
+<p class="lead">Six visitors are waiting. The rule changes, so read it first.</p>
+<div class="game"><div><p class="big ask2" id="balance-q"></p><div class="books" id="balance-opt"></div><p class="hint" id="balance-hint" aria-live="polite"></p><button id="balance-again">Start again</button></div><div class="msg three"><h3>Your three rules</h3><div><b>Round robin</b><span>One after the other</span></div><div><b>Least connections</b><span>The one with the fewest</span></div><div><b>IP hash</b><span>The same visitor, the same server</span></div></div></div></div></section>
+
+<section class="band" id="balance-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="balance-quiz"></div>
+<div class="end"><p><b>Remember:</b> a load balancer shares the visitors between several servers and leaves out the ones that do not answer.</p><a class="go" href="#home">Open the course map</a></div>
+</div></section>
+
+<section class="band alt" id="balance-way" data-t="The whole way"><div class="in"><h2>Now you know the whole way</h2>
+<p class="lead">You type a web address and press Enter. This is what happens, and you have seen every part of it.</p>
+<ol class="way"><li><p>Your laptop joins the network and gets an address.</p><span><a href="#dhcp">DHCP</a><a href="#ip">IP addresses</a></span></li><li><p>It asks which address belongs to example.com.</p><span><a href="#dns">DNS</a></span></li><li><p>It finds the router close to it and hands over the first packet.</p><span><a href="#arp">ARP</a><a href="#mac">MAC addresses</a><a href="#switch">Switch</a></span></li><li><p>Your router swaps the address, and many others pass the packet on.</p><span><a href="#nat">NAT</a><a href="#router">Router</a></span></li><li><p>At the other end, a firewall checks if the packet may come in.</p><span><a href="#firewall">Firewalls</a><a href="#ports">Ports</a></span></li><li><p>Both sides open a connection and lock it.</p><span><a href="#tcp">TCP</a><a href="#tls">TLS</a></span></li><li><p>A load balancer chooses a server that is free.</p><span><a href="#proxy">Proxies</a><a href="#balance-what">Load balancers</a></span></li><li><p>Your browser asks for the page, and it comes back in small pieces.</p><span><a href="#http">HTTP and HTTPS</a><a href="#packets">Packets</a></span></li></ol></div></section></main>
 <footer class="band"><div class="in"><p>© 2026 Lorenc Çala</p></div></footer>
 
-<script src="common.js?v=f505d798"></script>
-<script src="map.js?v=f5539240"></script>
+<script src="common.js?v=c590c9ad"></script>
+<script src="map.js?v=d01f0f0f"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
 <script src="ip.js?v=aba35e08"></script>
@@ -738,5 +774,6 @@
 <script src="firewall.js?v=1af5c161"></script>
 <script src="vpn.js?v=f09e1c2d"></script>
 <script src="proxy.js?v=ea336019"></script>
+<script src="balance.js?v=fc6538e2"></script>
 <script>start()</script>
 </body></html>

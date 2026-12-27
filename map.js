@@ -83,7 +83,7 @@ const atlas=(()=>{
   const x=pts[0].x,b=PATH.findIndex(l=>!l.id);fin=H-70;end=b<0?fin:(pts[b-1].y+pts[b].y)/2;
   const tick=[];for(let i=0;i<19;i++){const y=(pts[i].y+pts[i+1].y)/2;if(i!=b-1)tick.push(di(x,y,4,C,BG))}
   $('land').setAttribute('viewBox',`0 0 ${w} ${H}`);
-  $('land').innerHTML=`<path d="M${x} ${end}V${fin-30}" stroke="${C}" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  $('land').innerHTML=`${b<0?'':`<path d="M${x} ${end}V${fin-30}" stroke="${C}" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>`}
 <path d="M${x-4} 0V${end}M${x+4} 0V${end}" stroke="${C}" stroke-width="1" opacity=".7"/><path d="M${x} 0V${end}" stroke="${R}" stroke-width="2"/><path class="pulse" d="M${x} 0V${end}" stroke="#ffd9c4" stroke-width="3" stroke-linecap="round"/>${tick.join('')}<g id="ties"></g>`
    +pts.map((p,i)=>{const e=spot(i+1).querySelector('.card').getBoundingClientRect(),right=e.left-box.left>p.x,to=right?e.left-box.left-12:e.right-box.left+12;return`<g class="lead-${i+1}">${ln(`M${p.x+(right?p.r:-p.r)} ${p.y}H${to}`,C,1)}${ci(to,p.y,3,R,0,'',R)}</g>`}).join('')
    +(b>=0?`<g transform="translate(${x} ${end}) scale(${w<641?.72:1})">${ln('M-46 0H46',R)}${di(0,0,13,R,BG)}${di(0,0,5,R,R)}<path d="M-66-5h14l-7 10zM52-5h14l-7 10z" fill="${R}"/></g>`:'')
@@ -128,7 +128,7 @@ const atlas=(()=>{
  // Refresh what the learner has done. "last" is the lesson they came from.
  function update(last){
   const done=BUILT.filter(l=>lessons[l.id].done()),next=BUILT.find(l=>!done.includes(l));
-  $('go-on').innerHTML=next?`<a class="go" href="#${next.id}">${done.length?'Continue with':'Start with'} lesson ${next.no}: ${next.name}</a><span>${done.length} of ${BUILT.length} open lessons done</span>`:`<span>You have finished all ${BUILT.length} open lessons. More are coming.</span>`;
+  $('go-on').innerHTML=next?`<a class="go" href="#${next.id}">${done.length?'Continue with':'Start with'} lesson ${next.no}: ${next.name}</a><span>${done.length} of ${BUILT.length} lessons done</span>`:`<span>You have finished all ${BUILT.length} lessons. Well done!</span>`;
   PATH.forEach(l=>{const li=spot(l.no),ok=done.includes(l),at=l.id&&l.id==last;li.classList.toggle('done',ok);
    li.querySelector('.tags').innerHTML=[at&&'You are here',ok&&'Done',!l.id&&'Coming soon'].filter(Boolean).map(x=>`<em>${x}</em>`).join(' ')});
   draw();sky.wake()}
