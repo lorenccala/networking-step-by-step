@@ -18,7 +18,6 @@ let st={step:0,n:0,verb:0,code:0,ans:[null,null,null]},G,t=0,raf=0,shown=-1;
 const save=()=>{try{localStorage.setItem('net-course-http',JSON.stringify(st))}catch{}};
 try{const o=JSON.parse(localStorage.getItem('net-course-http')),r=(v,m)=>Math.min(m,Math.max(0,v|0));if(o&&Array.isArray(o.ans))st={step:r(o.step,5),n:r(o.n,5),verb:r(o.verb,3),code:r(o.code,4),ans:[0,1,2].map(i=>[0,1,2].includes(o.ans[i])?o.ans[i]:null)}}catch{}
 const cl=u=>Math.max(0,Math.min(1,u)),ez=u=>u<.5?2*u*u:1-2*(1-u)**2,part=(u,a,b)=>ez(cl((u-a)/(b-a)));
-const lock=(x,y,k,c)=>icon(x,y,k,`<path d="M-7-2V-8a7 7 0 0 1 14 0V-2" fill="none" stroke="${c}" stroke-width="4"/>`+flat(-11,-3,22,17,c,4));
 const person=c=>`<circle cx="0" cy="-15" r="12" fill="${c}"/><path d="M-23 20a23 21 0 0 1 46 0z" fill="${c}"/>`;
 
 function draw(){

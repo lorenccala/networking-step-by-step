@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP and HTTPS. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="description" content="An animated course that refreshes the networking fundamentals that are key to cybersecurity. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP, UDP, HTTP, HTTPS and TLS. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=f51f4c3d">
+<link rel="stylesheet" href="site.css?v=106cb880">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -570,9 +570,47 @@
 <div class="quiz" id="http-quiz"></div>
 <div class="end"><p><b>Remember:</b> your browser sends a request, and the server answers with a status code and the page. HTTPS is the same, but nobody on the way can read it.</p><a class="go" href="#home">Open the course map</a></div>
 </div></section></main>
+<main id="tls" hidden>
+<section class="band alt" id="tls-what" data-t="What"><div class="in">
+<h1>TLS</h1><p class="lead">In the last lesson, the S in HTTPS made everything unreadable for strangers. TLS is what does this work. It locks the data, and it checks that you are talking to the right server. The letters stand for Transport Layer Security.</p>
+<h2 class="gap">Think of your first meeting with a bank adviser</h2>
+<p class="lead">You greet each other. The adviser shows an ID card, and you check it. Then you agree on a secret code, and only then do you talk about money.</p>
+<div class="who" id="tls-cast"></div>
+<div class="note"><h3>TLS or SSL?</h3><p>SSL is the old name, and the old versions are no longer safe. Today everybody uses TLS. Many people still say “SSL certificate”, but they mean the same thing.</p></div>
+</div></section>
+
+<section class="band" id="tls-watch" data-t="Watch"><div class="in">
+<h2>Watch the TLS handshake</h2><p class="lead">You open https://example.com. Before your browser asks for the page, this happens. It takes less than a second.</p>
+<div class="stage"><div><svg class="scene" id="tls-scene" role="img" aria-label="A laptop and a server say hello, the server shows a certificate, the laptop checks it, both make the same key, and then encrypted data travels"></svg>
+<ol class="hs four4" id="tls-hs"></ol><div class="msgs"><div class="msg" id="tls-id"></div><div class="msg" id="tls-key"></div></div></div>
+<div><div class="cap" id="tls-cap" aria-live="polite"></div>
+<input type="range" id="tls-scrub" min="0" max="5" value="0" aria-label="Step in the handshake">
+<div class="ctl"><button id="tls-back">Back</button><button id="tls-play" class="go">Play</button><button id="tls-next">Next</button></div>
+<div class="speed"><label for="tls-speed">Speed</label><select id="tls-speed"><option value="13000">Slow</option><option value="9500" selected>Normal</option><option value="6000">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="tls-mix" data-t="The key"><div class="in"><h2>How can you agree on a secret while others listen?</h2>
+<p class="lead">It sounds impossible, but paint shows how it works. Mixing is easy. Taking a mix apart again is almost impossible. Choose your secret colour.</p>
+<div class="view pick2" id="tls-mine"></div><ol class="paint" id="tls-paint"></ol>
+<p class="lead" style="margin-top:18px">TLS does the same with very large numbers instead of paint.</p></div></section>
+
+<section class="band" id="tls-three" data-t="Protection"><div class="in"><h2>TLS protects you in three ways</h2>
+<p class="lead">Choose what an attacker tries, and compare.</p>
+<div class="view" id="tls-risks"></div><div class="two" id="tls-both" style="margin-top:18px" aria-live="polite"></div>
+<div class="why"><div><h3>What TLS does not do</h3><p>It protects the data on the way. It does not protect your laptop or the server, and it does not make a website honest.</p></div><div><h3>Not only for websites</h3><p>Email programs, messengers and many apps use TLS in the same way.</p></div><div><h3>See it yourself</h3><p>Click the icon to the left of the address in your browser and open the certificate. You will find the name, the authority and the date.</p></div></div></div></section>
+
+<section class="band cream" id="tls-practice" data-t="Practice"><div class="in"><h2>Your turn: be the browser</h2>
+<p class="lead">Five servers show you their certificates. Accept them, or show a warning?</p>
+<div class="game"><div><p class="big ask2" id="tls-q"></p><div class="books" id="tls-opt"></div><p class="hint" id="tls-hint" aria-live="polite"></p><button id="tls-again">Start again</button></div><div class="nlist" id="tls-list"></div></div></div></section>
+
+<section class="band" id="tls-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="tls-quiz"></div>
+<div class="end"><p><b>Remember:</b> TLS checks the server’s certificate, makes a secret key that only both sides know, and then locks all the data.</p><a class="go" href="#home">Open the course map</a></div>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified: the newest version, TLS 1.3, packs these steps into fewer messages. The key parts already travel with the two hellos, and the certificate is sent encrypted.</p>
+</div></section></main>
 <footer class="band"><div class="in"><p>© 2026 Lorenc Çala</p></div></footer>
 
-<script src="common.js?v=46969bcf"></script>
+<script src="common.js?v=9e79956f"></script>
 <script src="map.js?v=0ae1e959"></script>
 <script src="osi.js?v=c29030f3"></script>
 <script src="packets.js?v=c756af86"></script>
@@ -588,6 +626,7 @@
 <script src="switch.js?v=458ca293"></script>
 <script src="tcp.js?v=fbc73d1d"></script>
 <script src="udp.js?v=0ba83cc1"></script>
-<script src="http.js?v=f6fab059"></script>
+<script src="http.js?v=aa3bb72f"></script>
+<script src="tls.js?v=cfb16436"></script>
 <script>start()</script>
 </body></html>
