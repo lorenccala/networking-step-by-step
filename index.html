@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking step by step</title>
+<meta name="claude:search" content="An animated beginner course on computer networking, with lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting and DHCP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. Light page with flat black icons, metro-style routes and a transit-map course menu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header><b>Networking step by step</b>
+<nav aria-label="This lesson"></nav>
+<button class="go openmap" id="open">Course map</button></header>
+<main id="osi">
+<section class="band" id="watch" data-t="Watch"><div class="in">
+<h1>The OSI model</h1>
+<p class="lead">How does a message get from your laptop to a server? It goes through seven layers, one after another, and cannot skip any. Step through and watch.</p>
+<div class="stage"><svg class="scene" id="scene" role="img" aria-label="A message moves down seven layers on a laptop, across a cable, and up seven layers on a server"></svg>
+<div><div class="cap" id="cap" aria-live="polite"></div>
+<input type="range" id="scrub" min="0" max="16" value="0" aria-label="Step in the journey">
+<div class="ctl"><button id="back">Back</button><button id="play" class="go">Play</button><button id="next">Next</button></div>
+<div class="speed"><label for="speed">Speed</label><select id="speed"><option value="9500">Slow</option><option value="6500" selected>Normal</option><option value="3200">Fast</option></select></div>
+</div></div>
+<div class="wrap"><p>What the message is carrying right now</p><div id="cells"></div></div>
+</div></section>
+
+<section class="band alt" id="layers" data-t="Layers"><div class="in"><h2>Each layer has one job</h2>
+<p class="lead">Think of sending a letter. You write it, but other people number, address and carry it. Nobody needs to know everyone else's job.</p>
+<ol class="rows" id="rows"></ol></div></section>
+
+<section class="band" id="tcpip" data-t="TCP/IP"><div class="in"><h2>The real internet uses a shorter version</h2>
+<p class="lead">OSI is a map for thinking and for finding faults. Day to day, engineers usually describe the internet with TCP/IP, which merges some layers. The work is the same.</p>
+<div class="heads"><h3>OSI, 7 layers</h3><h3>TCP/IP, 4 layers</h3></div><div class="map" id="map"></div></div></section>
+
+<section class="band cream" id="practice" data-t="Practice"><div class="in"><h2>Your turn: send a message</h2>
+<p class="lead">Tap the layers in the order a message passes through them on the laptop, from top to bottom.</p>
+<div class="game"><div><div id="pool"></div><p class="hint" id="hint" aria-live="polite"></p><button id="again">Start again</button></div><ol id="pile"></ol></div></div></section>
+
+<section class="band" id="check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="quiz"></div>
+<div class="end"><p><b>Remember:</b> going down, layers add information. Going up, the matching layers read it and take it off.</p><a class="go" href="#packets">Next lesson: Packets</a></div>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: on real networks, layers 5 to 7 are often handled together by one app, and layer 2 also adds a small error check at the end.</p>
+</div></section></main>
+<main id="packets" hidden>
+<section class="band" id="packets-watch" data-t="Watch"><div class="in">
+<h1>Packets</h1><p class="lead">How does a big photo travel on a line that everyone shares? In small pieces. Step through and watch.</p>
+<div class="stage"><svg class="scene" id="p-scene" role="img" aria-label="A photo is cut into six packets, which travel with other traffic along two routes and are rebuilt on a laptop"></svg>
+<div><div class="cap" id="p-cap" aria-live="polite"></div>
+<input type="range" id="p-scrub" min="0" max="6" value="0" aria-label="Step in the journey">
+<div class="ctl"><button id="p-back">Back</button><button id="p-play" class="go">Play</button><button id="p-next">Next</button></div>
+<div class="speed"><label for="p-speed">Speed</label><select id="p-speed"><option value="12000">Slow</option><option value="8500" selected>Normal</option><option value="5000">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="packets-inside" data-t="Inside"><div class="in"><h2>Every packet has two parts</h2>
+<p class="lead">Think of posting a long story one page at a time. Each page goes in its own envelope, with the address and page number on the outside.</p>
+<div class="anat"><div class="pack"><div class="hd"><h3>Header</h3><div class="f3"><p>From<b>203.0.113.10</b></p><p>To<b>192.168.1.10</b></p><p>Piece<b>3</b></p></div></div><div class="pl"><div><h3>Payload</h3><p>One of the six pieces of your photo</p></div><div id="p-tile"></div></div></div>
+<dl><dt>Header: the outside of the envelope</dt><dd>It says where the packet came from and where it must go. These are IP addresses, which you will meet in lesson 3.</dd>
+<dt>Piece number: the page number</dt><dd>It lets your laptop put the pieces back in the right order.</dd>
+<dt>Payload: the page inside</dt><dd style="margin-bottom:0">The actual data, here one piece of the photo. Routers do not need it to deliver the packet.</dd></dl></div></div></section>
+
+<section class="band" id="packets-why" data-t="Why"><div class="in"><h2>Small pieces keep the line moving</h2>
+<p class="lead">You download a photo while a neighbour sends a short message. Both use the same line, and it can carry only one block at a time. Each box below is one turn, numbered 1 to 8.</p>
+<div class="lane"><h3>Without packets</h3><div class="slots" id="p-l1"></div><p>The neighbour waits for your whole photo. The message is done at <b>turn 8</b>.</p></div>
+<div class="lane"><h3>With packets</h3><div class="slots" id="p-l2"></div><p>They take turns. The message is done at <b>turn 4</b>, and your photo still finishes at turn 8.</p></div>
+<div class="why"><div><h3>Everyone gets a share</h3><p>One big download does not block everybody else.</p></div><div><h3>Mistakes are cheap to fix</h3><p>If one piece is lost, only that piece needs sending again.</p></div><div><h3>There is more than one way</h3><p>If a route has trouble, packets can be sent along another.</p></div></div></div></section>
+
+<section class="band cream" id="packets-practice" data-t="Practice"><div class="in"><h2>Your turn: be the laptop</h2>
+<p class="lead">Your address at home is <b>192.168.1.10</b>. The phone and the TV get packets too. Read the headers and tap only the ones meant for you, in any order.</p>
+<div class="game"><div><div class="inbox" id="p-in"></div><p class="hint" id="p-hint" aria-live="polite"></p><div class="ask" id="p-ask"></div><button id="p-again" style="margin-top:12px">Start again</button></div><div class="board" id="p-board"></div></div></div></section>
+
+<section class="band" id="packets-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="p-quiz"></div>
+<div class="end"><p><b>Remember:</b> big data is cut into packets. The header says where each one goes, and the payload is the data itself.</p><a class="go" href="#ip">Next lesson: IP addresses</a></div>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: the piece number is really added by TCP, which has its own lesson later. Its header sits inside the packet, next to the one with the addresses.</p>
+</div></section></main>
+<main id="ip" hidden>
+<section class="band" id="ip-watch" data-t="Watch"><div class="in">
+<h1>IP addresses</h1><p class="lead">A packet is ready to leave. Out of billions of machines, how does the network know which one it is for?</p>
+<div class="stage"><svg class="scene" id="ip-scene" role="img" aria-label="A packet is delivered by its IP address, then the address opens up into four numbers and 32 bits, and is compared with a 128-bit IPv6 address"></svg>
+<div><div class="cap" id="ip-cap" aria-live="polite"></div>
+<input type="range" id="ip-scrub" min="0" max="6" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="ip-back">Back</button><button id="ip-play" class="go">Play</button><button id="ip-next">Next</button></div>
+<div class="speed"><label for="ip-speed">Speed</label><select id="ip-speed"><option value="11000">Slow</option><option value="7500" selected>Normal</option><option value="4200">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="ip-switches" data-t="Switches"><div class="in"><h2>Each number is eight switches</h2>
+<p class="lead">Computers store everything as switches that are on or off, called bits. Each switch has a value. Add up the ones that are on. Tap them and watch the address change.</p>
+<div class="sw" id="ip-sw"></div>
+<div class="swout"><p id="ip-sum" aria-live="polite"></p><div class="ctl"><button id="ip-off">All off</button><button id="ip-on">All on</button></div></div>
+<p class="big" id="ip-addr"></p>
+<p class="lead">With all eight on, you get 255. That is why no number in an IPv4 address is ever higher than 255.</p></div></section>
+
+<section class="band" id="ip-private" data-t="Private"><div class="in"><h2>Private at home, public on the internet</h2>
+<p class="lead">Most devices have a private address. Your home as a whole has a public one. A hotel works the same way.</p>
+<div class="two"><div style="--c:var(--l4)"><h3>Private: the room number</h3><p>Useful inside the building, and every hotel can have a room 10. These ranges are kept for private use: <b>192.168.x.x</b>, <b>10.x.x.x</b>, and <b>172.16.x.x</b> to <b>172.31.x.x</b>.</p></div>
+<div style="--c:var(--l3)"><h3>Public: the building address</h3><p>What everyone outside uses to find the building. It has to be unique in the whole world.</p></div></div>
+<div class="view" id="ip-view"><button data-v="0">Show private</button><button data-v="1">Show public</button><button data-v="2">Same number twice?</button></div>
+<p id="ip-vcap" aria-live="polite"></p><div class="homes" id="ip-homes"></div>
+<p class="lead">Your router stands between the two and swaps the addresses as packets pass. That trick is called NAT, and it has its own lesson.</p></div></section>
+
+<section class="band alt" id="ip-versions" data-t="Versions"><div class="in"><h2>Two versions are in use today</h2>
+<p class="lead">Think of a town that runs out of house numbers. IPv4 was planned when few computers existed. IPv6 is the new, much longer numbering.</p>
+<div class="vers"><div style="--c:var(--l6)"><h3>IPv4</h3><p class="ad">203.0.113.10</p><p>32 bits, written as four numbers from 0 to 255 with dots between them.</p><p class="cnt">4,294,967,296</p><p>About 4.3 billion possible addresses. There are more people than that, and many own several devices.</p></div>
+<div style="--c:var(--l3)"><h3>IPv6</h3><p class="ad">2001:db8::10</p><p>128 bits, written in groups of digits and the letters a to f, with colons between them. A double colon (::) stands for a row of zeros.</p><p class="cnt">340,282,366,920,938,463,<wbr>463,374,607,431,768,211,456</p><p>Enough that nobody expects to run out.</p></div></div>
+<div class="why"><div><h3>It can change</h3><p>Take your laptop from home to the office and it usually gets a different address.</p></div><div><h3>You can have both</h3><p>Many devices use IPv4 and IPv6 at the same time.</p></div><div><h3>Sharing buys time</h3><p>A whole home can share one public IPv4 address. That has helped IPv4 last much longer.</p></div></div></div></section>
+
+<section class="band cream" id="ip-practice" data-t="Practice"><div class="in"><h2>Your turn: sort the addresses</h2>
+<p class="lead" id="ip-round"></p>
+<div class="game"><div><p class="big" id="ip-card"></p><div class="ctl" id="ip-pick"></div><p class="hint" id="ip-hint" aria-live="polite"></p><button id="ip-again">Start again</button></div><div class="bins" id="ip-bins"></div></div></div></section>
+
+<section class="band" id="ip-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="ip-quiz"></div>
+<div class="end"><p><b>Remember:</b> an IP address tells the network where to deliver a packet. Private ones work inside your home, and public ones work across the internet.</p><a class="go" href="#dns">Next lesson: DNS</a></div>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: some IPv4 addresses are reserved, so slightly fewer can be used. An address also belongs to a network connection rather than a whole device, so a laptop can have one for Wi-Fi and another for its cable.</p>
+</div></section></main>
+<main id="dns" hidden>
+<section class="band alt" id="dns-who" data-t="Who"><div class="in">
+<h1>DNS</h1><p class="lead">DNS stands for Domain Name System. It is the internet’s contact list: you give it a name such as example.com, and it gives you the IP address.</p>
+<h2 class="gap">One list would be far too big, so four helpers share the work</h2>
+<p class="lead">Imagine looking for one person in a huge office building. You send an assistant, who asks at the front desk, then on the right floor, then at the right office.</p>
+<div class="who" id="dns-cast"></div>
+<div class="note"><h3>So who is “root”, and where is it?</h3>
+<p>Root is not one company like Google, and it is not one computer in one place. Twelve organisations share the job. They run more than 1,500 machines around the world, and all of them hold the same short list of endings. Your resolver’s question normally goes to one that is close by on the network.</p>
+<p><b>Some of the twelve:</b></p>
+<ul class="ops"><li><b>Verisign</b>a company, which also runs .com</li><li><b>NASA</b>the US space agency</li><li><b>University of Maryland</b>a university</li><li><b>RIPE NCC</b>a non-profit in the Netherlands</li><li><b>Netnod</b>an internet organisation in Sweden</li><li><b>WIDE Project</b>a research group in Japan</li></ul>
+<p><b>Why so many?</b> If one machine or even one organisation fails, the others keep answering. <b>Who decides what is in the list?</b> A non-profit called ICANN coordinates it, so all the copies stay the same.</p>
+<p><b>And Google?</b> It is not one of the twelve. Google runs a popular <b>resolver</b>, 8.8.8.8, which is the assistant that asks the questions.</p></div>
+</div></section>
+
+<section class="band" id="dns-watch" data-t="Watch"><div class="in">
+<h2>Watch them find example.com</h2><p class="lead">The servers never talk to each other. The resolver asks each one, and each answer tells it who to ask next.</p>
+<div class="stage"><svg class="scene" id="dns-scene" role="img" aria-label="A laptop asks a resolver for the address of example.com. The resolver asks the root, the .com and the example.com servers in turn, then the laptop connects to the website"></svg>
+<div><div class="cap" id="dns-cap" aria-live="polite"></div>
+<input type="range" id="dns-scrub" min="0" max="8" value="0" aria-label="Step in the lookup">
+<div class="ctl"><button id="dns-back">Back</button><button id="dns-play" class="go">Play</button><button id="dns-next">Next</button></div>
+<div class="speed"><label for="dns-speed">Speed</label><select id="dns-speed"><option value="12000">Slow</option><option value="8500" selected>Normal</option><option value="5000">Fast</option></select></div>
+</div></div><div class="talk"><div><h3>The conversation so far</h3><ol id="dns-talk"></ol></div><div><h3 id="dns-lh"></h3><div id="dns-list"></div></div></div></div></section>
+
+<section class="band alt" id="dns-names" data-t="Names"><div class="in"><h2>Why does the search start with .com?</h2>
+<p class="lead">Because it is the biggest group. A postal address works the same way: “12 Rose Street, Paris, France”. To deliver it, you first find the country, then the city, then the building. In a website name, the ending is the country.</p>
+<p class="lead">Pick a name and follow the three steps from top to bottom.</p>
+<div class="view" id="dns-pick"></div><ol class="parts" id="dns-parts"></ol></div></section>
+
+<section class="band" id="dns-saved" data-t="Saved"><div class="in"><h2>The second visit skips the questions</h2>
+<p class="lead">Your laptop and the resolver both keep the answer for a while. This saved copy is called a cache.</p>
+<div class="lane"><h3>First visit</h3><div class="hops"><i>Ask resolver</i><i>Ask root</i><i>Ask .com</i><i>Ask the site’s DNS</i><i class="end2">Open the site</i></div></div>
+<div class="lane"><h3>Second visit</h3><div class="hops"><i class="sv">Saved answer</i><i class="end2">Open the site</i></div></div>
+<div class="why"><div><h3>Saved answers expire</h3><p>The website’s owner decides how long an answer may be kept, often minutes or hours.</p></div><div><h3>Changes take time</h3><p>When a site moves to a new address, some people reach the old one until their saved copy expires.</p></div><div><h3>When DNS fails</h3><p>The website may be working fine, but your browser cannot find it. It looks as if the internet is down.</p></div></div></div></section>
+
+<section class="band cream" id="dns-practice" data-t="Practice"><div class="in"><h2>Your turn: be the resolver</h2>
+<p class="lead">A laptop asks you for <b>www.example.org</b>. You are the assistant now. Find the address by asking the right server each time.</p>
+<div class="game"><div><p class="big ask2" id="dns-q"></p><div class="books" id="dns-opt"></div><p class="hint" id="dns-hint" aria-live="polite"></p><button id="dns-again">Start again</button></div><ol class="log" id="dns-log"></ol></div></div></section>
+
+<section class="band" id="dns-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="dns-quiz"></div>
+<div class="end"><p><b>Remember:</b> DNS turns names into IP addresses. The resolver does the asking: root knows the endings, .com knows its sites’ DNS servers, and the site’s DNS server knows the address.</p><a class="go" href="#ports">Next lesson: Ports</a></div>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: a busy resolver usually has the root and .com answers saved already, so it can skip those questions. The addresses in this lesson are samples.</p>
+</div></section></main>
+<main id="ports" hidden>
+<section class="band alt" id="ports-what" data-t="What"><div class="in">
+<h1>Ports</h1><p class="lead">The IP address brings a packet to the right machine. But that machine runs many programs at once. A port is a number that says which program the packet is for.</p>
+<h2 class="gap">Think of an office building</h2>
+<div class="who t3" id="ports-cast"></div>
+<div class="note"><h3>A port is only a number</h3><p>It is not the socket where you plug in a cable, even though people call that a port too. Nothing on the machine moves or opens. The number is written in the packet, next to the address.</p></div>
+</div></section>
+
+<section class="band" id="ports-watch" data-t="Watch"><div class="in">
+<h2>Watch a packet find its room</h2><p class="lead">This building is one server. Each room is a program running on it.</p>
+<div class="stage"><svg class="scene" id="ports-scene" role="img" aria-label="A server drawn as a building with four rooms. A packet arrives at the entrance, and the operating system uses its port number to send it to the right program"></svg>
+<div><div class="cap" id="ports-cap" aria-live="polite"></div>
+<input type="range" id="ports-scrub" min="0" max="6" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="ports-back">Back</button><button id="ports-play" class="go">Play</button><button id="ports-next">Next</button></div>
+<div class="speed"><label for="ports-speed">Speed</label><select id="ports-speed"><option value="11500">Slow</option><option value="8000" selected>Normal</option><option value="4600">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="ports-common" data-t="Common"><div class="in"><h2>You use ports every day without typing them</h2>
+<p class="lead">Popular services have a usual port, so your apps already know which one to use. What do you want to do?</p>
+<div class="view" id="ports-pick"></div>
+<p class="big addr" id="ports-addr"></p><p class="exp" id="ports-exp" aria-live="polite"></p>
+<h3 class="gap2">There are 65,536 port numbers, from 0 to 65,535</h3>
+<div class="why" style="margin-top:14px"><div><h3>0 to 1,023</h3><p>Kept for well-known services, such as 443 for secure websites and 25 for mail.</p></div><div><h3>1,024 to 49,151</h3><p>Used by many other programs. The PostgreSQL database uses 5432.</p></div><div><h3>49,152 to 65,535</h3><p>Meant for short use. Your browser borrows a high number like these for each connection, then gives it back.</p></div></div></div></section>
+
+<section class="band cream" id="ports-practice" data-t="Practice"><div class="in"><h2>Your turn: be the receptionist</h2>
+<p class="lead">Packets are arriving at your building, 203.0.113.10. Remember which program uses which port, and send each packet to the right room. If you get stuck, a wrong tap gives you a clue.</p>
+<div class="game"><div><p class="big ask2" id="ports-q"></p><div class="books" id="ports-opt"></div><p class="hint" id="ports-hint" aria-live="polite"></p><button id="ports-again">Start again</button></div><ol class="log" id="ports-log"></ol></div></div></section>
+
+<section class="band" id="ports-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="ports-quiz"></div>
+<div class="end"><p><b>Remember:</b> the IP address finds the machine. The port finds the program on that machine.</p><a class="go" href="#nat">Next lesson: NAT</a></div>
+</div></section></main>
+<main id="nat" hidden>
+<section class="band alt" id="nat-what" data-t="What"><div class="in">
+<h1>NAT</h1><p class="lead">NAT stands for Network Address Translation. It lets all the devices in your home share one public address. Your router does it for every packet that leaves or comes back.</p>
+<h2 class="gap">Think of a company mailroom</h2>
+<p class="lead">You write a letter at your desk. The mailroom sends it with the company’s address and a reference number, and notes the number in a list. When the reply arrives, the list shows whose desk it belongs to.</p>
+<div class="who" id="nat-cast"></div>
+<div class="note"><h3>Why not send the private address as it is?</h3><p>Millions of homes have a device called 192.168.1.10, so the internet does not deliver to private addresses. A reply could never find its way back to you. A home usually gets just one public IPv4 address, and everyone has to share it.</p></div>
+</div></section>
+
+<section class="band" id="nat-watch" data-t="Watch"><div class="in">
+<h2>Watch the router swap the address</h2><p class="lead">The router stands on the border: your home is below, the internet is above.</p>
+<div class="stage"><svg class="scene" id="nat-scene" role="img" aria-label="A home router on the border between a private home network and the internet. It swaps the private address on each packet for the public one, and keeps a list so replies reach the right device"></svg>
+<div><div class="cap" id="nat-cap" aria-live="polite"></div>
+<input type="range" id="nat-scrub" min="0" max="6" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="nat-back">Back</button><button id="nat-play" class="go">Play</button><button id="nat-next">Next</button></div>
+<div class="speed"><label for="nat-speed">Speed</label><select id="nat-speed"><option value="12000">Slow</option><option value="8500" selected>Normal</option><option value="5000">Fast</option></select></div>
+</div></div>
+<h3 class="gap2">Who knows which port number?</h3><div class="who t3" id="nat-knows" style="margin-top:14px"></div>
+</div></section>
+
+<section class="band alt" id="nat-change" data-t="Changes"><div class="in"><h2>Only your side of the label changes</h2>
+<p class="lead">Every packet says who it is from and who it is to. The router changes one of the two and leaves the other alone.</p>
+<div class="view" id="nat-dir"></div><div class="swap" id="nat-swap"></div>
+<div class="why"><div><h3>It saves addresses</h3><p>A home, or even a whole office, can work with one public IPv4 address.</p></div><div><h3>You have two addresses</h3><p>Your laptop’s settings show the private one. A “What is my IP” website shows the public one.</p></div><div><h3>Strangers get no answer</h3><p>If a packet arrives that nobody asked for, it is not in the list, so the router drops it. That helps, but you still need a firewall.</p></div></div></div></section>
+
+<section class="band cream" id="nat-practice" data-t="Practice"><div class="in"><h2>Your turn: be the router</h2>
+<p class="lead">Your public address is <b>198.51.100.7</b>. Use your list to decide what to do with each packet.</p>
+<div class="game"><div><p class="big ask2" id="nat-q"></p><div class="books" id="nat-opt"></div><p class="hint" id="nat-hint" aria-live="polite"></p><button id="nat-again">Start again</button></div><div class="nlist" id="nat-list"></div></div></div></section>
+
+<section class="band" id="nat-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="nat-quiz"></div>
+<div class="end"><p><b>Remember:</b> the router swaps your private address for its public one, and writes down a port number so it knows who gets the reply.</p><a class="go" href="#dhcp">Next lesson: DHCP</a></div>
+</div></section></main>
+<main id="dhcp" hidden>
+<section class="band alt" id="dhcp-what" data-t="What"><div class="in">
+<h1>DHCP</h1><p class="lead">Who gave your laptop the address 192.168.1.10? DHCP did. It gives every new device an address automatically, the moment it joins the network. The letters stand for Dynamic Host Configuration Protocol.</p>
+<h2 class="gap">Think of checking in at a hotel</h2>
+<p class="lead">You arrive without a room. Reception finds a free one and gives you a key card. You keep the room until check-out, and you can ask to stay longer.</p>
+<div class="who" id="dhcp-cast"></div>
+<div class="note"><h3>What if there were no DHCP?</h3><p>You would have to type an address into every phone, laptop and TV yourself, and make sure that no two are the same. Two devices with one address is like two guests with the same room: neither can use it properly.</p></div>
+</div></section>
+
+<section class="band" id="dhcp-watch" data-t="Watch"><div class="in">
+<h2>Watch your laptop check in</h2><p class="lead">The phone and the TV already have an address. Your laptop has just joined the Wi-Fi.</p>
+<div class="stage"><svg class="scene" id="dhcp-scene" role="img" aria-label="A laptop without an address asks for one. The DHCP server inside the router offers a free address, the laptop accepts, and it may use the address for a limited time"></svg>
+<div><div class="cap" id="dhcp-cap" aria-live="polite"></div>
+<input type="range" id="dhcp-scrub" min="0" max="6" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="dhcp-back">Back</button><button id="dhcp-play" class="go">Play</button><button id="dhcp-next">Next</button></div>
+<div class="speed"><label for="dhcp-speed">Speed</label><select id="dhcp-speed"><option value="11500">Slow</option><option value="8000" selected>Normal</option><option value="4800">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="dhcp-card" data-t="Settings"><div class="in"><h2>The key card holds four settings</h2>
+<p class="lead">An address alone is not enough. DHCP also tells your laptop how to use the network.</p>
+<ol class="rows four" id="dhcp-set"></ol>
+<h3 class="gap2">What stops working if one is missing?</h3><div class="view" id="dhcp-miss" style="margin-top:14px"></div><p class="exp" id="dhcp-out" aria-live="polite"></p>
+<div class="why" style="margin-top:20px"><div><h3>Your address can change</h3><p>After a long time away, you may get a different one. That is normal.</p></div><div><h3>Some devices keep theirs</h3><p>A printer should always be in the same place, so it is often given a fixed address.</p></div><div><h3>See it yourself</h3><p>Open the Wi-Fi details on your phone. You will find these settings there, all filled in by DHCP.</p></div></div></div></section>
+
+<section class="band cream" id="dhcp-practice" data-t="Practice"><div class="in"><h2>Your turn: work at reception</h2>
+<p class="lead">You are the DHCP server. Your list shows which addresses are in use. You can give out 192.168.1.10 to 192.168.1.50.</p>
+<div class="game"><div><p class="big ask2" id="dhcp-q"></p><div class="books one" id="dhcp-opt"></div><p class="hint" id="dhcp-hint" aria-live="polite"></p><button id="dhcp-again">Start again</button></div><div class="nlist" id="dhcp-list"></div></div></div></section>
+
+<section class="band" id="dhcp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="dhcp-quiz"></div>
+<div class="end"><p><b>Remember:</b> DHCP lends each new device a free address and the settings it needs. When the time is up, the address can go to someone else.</p><a class="go" href="#router">Next lesson: Router</a></div>
+</div></section></main>
+<main id="router" hidden>
+<section class="band alt" id="router-what" data-t="What"><div class="in">
+<h1>Router</h1><p class="lead">A router connects different networks and passes packets between them. Your home is one network, and the website is in another one far away. Routers find the way from one to the other.</p>
+<h2 class="gap">Think of driving to a city far away</h2>
+<p class="lead">At every junction you read the signpost and take the next road. No sign shows the whole trip. You arrive because each junction points you a little closer.</p>
+<div class="who" id="router-cast"></div>
+<div class="note"><h3>Is this the Wi-Fi box in my home?</h3><p>Yes, and that box does several jobs at once. It is a router, it gives you Wi-Fi, it runs NAT and DHCP, two helpers that you will meet later. The internet has many more routers. They are much bigger, and their main job is moving packets.</p></div>
+</div></section>
+
+<section class="band" id="router-two" data-t="Two networks"><div class="in"><h2>Start small: two networks, one router</h2>
+<p class="lead">An office has two networks. The first floor uses 192.168.1.x and the second floor uses 192.168.2.x. The letter x stands for any number. Who needs the router?</p>
+<div class="view" id="router-duo"></div><svg id="router-pair" role="img" aria-label="Two office networks joined by one router. Packets inside one network stay there. Packets to the other network pass through the router"></svg>
+<p class="exp" id="router-why" aria-live="polite"></p></div></section>
+
+<section class="band alt" id="router-watch" data-t="Watch"><div class="in">
+<h2>Follow a packet from router to router</h2><p class="lead">Now the real internet, with many networks and many routers. The packet goes to 203.0.113.10. Read the signpost at each stop under the map.</p>
+<div class="stage"><div><svg class="scene" id="router-scene" role="img" aria-label="A packet travels from a laptop through four routers to a website. Each router reads its list to choose the next stop"></svg><div class="nlist sign" id="router-sign" aria-live="polite"></div></div>
+<div><div class="cap" id="router-cap" aria-live="polite"></div>
+<input type="range" id="router-scrub" min="0" max="6" value="0" aria-label="Step in the trip">
+<div class="ctl"><button id="router-back">Back</button><button id="router-play" class="go">Play</button><button id="router-next">Next</button></div>
+<div class="speed"><label for="router-speed">Speed</label><select id="router-speed"><option value="12500">Slow</option><option value="9000" selected>Normal</option><option value="5200">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band" id="router-table" data-t="Signpost"><div class="in"><h2>How to read a signpost</h2>
+<p class="lead">A router’s list is called a routing table. It compares the start of the address with each line. If no line fits, it uses the last one: “everything else”.</p>
+<div class="view" id="router-pick"></div><div class="nlist sign wide" id="router-lines"></div><p class="exp" id="router-exp" aria-live="polite"></p>
+<div class="why" style="margin-top:20px"><div><h3>Only the next stop</h3><p>No router knows the full route. Each one makes one small decision.</p></div><div><h3>Routers share news</h3><p>Big routers tell each other when a road opens or closes, and update their lists by themselves.</p></div><div><h3>See it yourself</h3><p>Open a command window and type <b>tracert example.com</b> on Windows, or <b>traceroute example.com</b> on a Mac. It lists the routers on the way.</p></div></div></div></section>
+
+<section class="band cream" id="router-practice" data-t="Practice"><div class="in"><h2>Your turn: be the router</h2>
+<p class="lead">Packets keep arriving at your junction. Read your signpost and send each one down the right road.</p>
+<div class="game"><div><p class="big ask2" id="router-q"></p><div class="books" id="router-opt"></div><p class="hint" id="router-hint" aria-live="polite"></p><button id="router-again">Start again</button></div><div class="nlist" id="router-list"></div></div></div></section>
+
+<section class="band" id="router-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="router-quiz"></div>
+<div class="end"><p><b>Remember:</b> a router reads the destination address, checks its list, and sends the packet to the next stop. Many small steps make the whole trip.</p><button class="go openmap">Open the course map</button></div>
+</div></section></main>
+<main id="subnet" hidden>
+<section class="band alt" id="subnet-what" data-t="What"><div class="in">
+<h1>Subnetting</h1><p class="lead">Subnetting means dividing one big network into smaller ones. Each small network is called a subnet. That keeps things tidy, quiet and safer.</p>
+<h2 class="gap">Think of a big office hall</h2>
+<p class="lead">Three hundred people work in one hall. Everyone hears everyone, and anybody can walk up to the accounting desk. So the company builds walls and makes departments, with one door between them.</p>
+<div class="who" id="subnet-cast"></div>
+<div class="note"><h3>Do I need this at home?</h3><p>Usually not. A home has a handful of devices, so one network is enough. Offices, schools and data centres have hundreds or thousands of devices, and there it makes a big difference.</p></div>
+</div></section>
+
+<section class="band" id="subnet-watch" data-t="Watch"><div class="in">
+<h2>Watch the hall become departments</h2><p class="lead">The sign on each room shows the start of the address. The number under a device is its own part, like a desk number.</p>
+<div class="stage"><svg class="scene" id="subnet-scene" role="img" aria-label="Nine devices in one big network are divided into three departments. Messages for everyone stay inside a department, and traffic between departments passes the router, which can block it"></svg>
+<div><div class="cap" id="subnet-cap" aria-live="polite"></div>
+<input type="range" id="subnet-scrub" min="0" max="6" value="0" aria-label="Step in the lesson">
+<div class="ctl"><button id="subnet-back">Back</button><button id="subnet-play" class="go">Play</button><button id="subnet-next">Next</button></div>
+<div class="speed"><label for="subnet-speed">Speed</label><select id="subnet-speed"><option value="11500">Slow</option><option value="8000" selected>Normal</option><option value="4800">Fast</option></select></div>
+</div></div></div></section>
+
+<section class="band alt" id="subnet-size" data-t="Size"><div class="in"><h2>What does /24 mean?</h2>
+<p class="lead">An address has 32 bits, as you saw in the IP lesson. The number after the slash says how many of them name the subnet. The rest are for the devices. This way of writing is called CIDR. Move the slider and watch the line between the two parts.</p>
+<p class="big" id="subnet-net"></p>
+<div class="b32" id="subnet-bits" aria-hidden="true"></div>
+<label class="sl"><span>Subnet bits</span><input type="range" id="subnet-pre" min="16" max="30" value="24"></label>
+<div class="two" id="subnet-parts"></div>
+<p class="exp" id="subnet-exp" aria-live="polite"></p>
+<h3 class="gap2">A bigger number means a smaller network</h3>
+<div class="sqs"><svg id="subnet-sq" viewBox="0 0 160 160" role="img" aria-label="A square made of 256 small squares, one of them marked"></svg><div><p><mark class="k1">One small square</mark> is a <b>/24</b> network, with 256 addresses.</p><p><mark class="k2">The whole square</mark> is a <b>/16</b> network, with 65,536 addresses. That is 256 times as many.</p><p>Each step of one, for example from /24 to /25, cuts the network in half.</p></div></div>
+</div></section>
+
+<section class="band cream" id="subnet-practice" data-t="Practice"><div class="in"><h2>Your turn: plan the office network</h2>
+<p class="lead">Four small jobs for a network administrator. Every subnet here is a /24, unless the question says something else.</p>
+<div class="game"><div><p class="big ask2" id="subnet-q"></p><div class="books one" id="subnet-opt"></div><p class="hint" id="subnet-hint" aria-live="polite"></p><button id="subnet-again">Start again</button></div><ol class="log" id="subnet-log"></ol></div></div></section>
+
+<section class="band" id="subnet-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
+<div class="quiz" id="subnet-quiz"></div>
+<div class="end"><p><b>Remember:</b> a subnet is a department of a bigger network. The number after the slash says how much of the address is the department’s name.</p><button class="go openmap">Open the course map</button></div>
+</div></section></main>
+<footer class="band"><div class="in"><p>Created by Lorenc Çala. Built with Claude.</p></div></footer>
+
+<dialog id="menu" aria-labelledby="mh"><div class="band"><div class="in"><div class="mt"><h2 id="mh">Course map</h2><button class="go" id="close">Close</button></div>
+<p class="lead">20 lessons, in order. Start at 1 and follow the numbers.</p><div id="go-on"></div><ol id="lines"></ol></div></div></dialog>
+
+<script src="common.js"></script>
+<script src="osi.js"></script>
+<script src="packets.js"></script>
+<script src="ip.js"></script>
+<script src="dns.js"></script>
+<script src="ports.js"></script>
+<script src="nat.js"></script>
+<script src="dhcp.js"></script>
+<script src="router.js"></script>
+<script src="subnet.js"></script>
+<script>start()</script>
+</body></html>

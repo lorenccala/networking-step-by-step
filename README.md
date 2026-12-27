@@ -1,1 +1,45 @@
-# networking-step-by-step
+# Networking step by step
+
+An animated course that explains computer networking to beginners, in plain language.
+
+Each lesson has a short explanation with an everyday comparison, a step-by-step animation, a hands-on exercise and a quick quiz. It works on computers, tablets and phones.
+
+## Lessons
+
+| | Lesson | Status |
+|---|---|---|
+| 1 | OSI model | Ready |
+| 2 | Packets | Ready |
+| 3 | IP addresses | Ready |
+| 4 | Router | Ready |
+| 5 | DNS | Ready |
+| 6 | Ports | Ready |
+| 7 | NAT | Ready |
+| 8 | Subnetting | Ready |
+| 9 | DHCP | Ready |
+| 10 | MAC addresses | Coming soon |
+| 11 | ARP | Coming soon |
+| 12 | Switch | Coming soon |
+| 13 | TCP | Coming soon |
+| 14 | UDP | Coming soon |
+| 15 | HTTP and HTTPS | Coming soon |
+| 16 | TLS | Coming soon |
+| 17 | Firewalls | Coming soon |
+| 18 | VPN | Coming soon |
+| 19 | Proxies | Coming soon |
+| 20 | Load balancers | Coming soon |
+
+## Open it
+
+Download the repository and open `index.html` in a browser. There is nothing to install or build. The fonts load from Google Fonts, so the page looks best online.
+
+## Files
+
+- `index.html`: the text of all lessons
+- `site.css`: the design
+- `common.js`: icons, step player, quiz and course map
+- One script per lesson: `osi.js`, `packets.js`, `ip.js`, `router.js`, `dns.js`, `ports.js`, `nat.js`, `subnet.js`, `dhcp.js`
+
+To add a lesson, write its section in `index.html` and its script, then give it an id in the `PATH` list in `common.js`.
+
+Created by Lorenc Çala. Built with Claude.
