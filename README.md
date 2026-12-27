@@ -1,6 +1,6 @@
 # Networking step by step
 
-An animated course that explains computer networking to beginners, in plain language.
+You can only protect a network you understand. This animated course refreshes the networking fundamentals behind cybersecurity and the daily work of a sectoral CSIRT, in plain language.
 
 **Open the course:** https://lorenccala.github.io/networking-step-by-step/
 

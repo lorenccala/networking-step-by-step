@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Networking step by step</title>
-<meta name="description" content="An animated beginner course on computer networking that opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP and UDP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
+<meta name="description" content="An animated course that refreshes the networking fundamentals behind cybersecurity and CSIRT work. It opens on an illustrated map: one road with 20 numbered topics, layers to switch on and lines between related topics. Lessons on the OSI model, packets, IP addresses, routers, DNS, ports, NAT, subnetting, DHCP, MAC addresses, ARP, switches, TCP and UDP. Learners step a message through seven layers, watch a photo get cut into packets and rebuilt, flip bits to change an address, follow a DNS lookup, do short exercises and take quizzes. The map is dark, with fine line emblems, moving contour lines and a red signal; the lessons are light, with flat black icons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="site.css?v=1b974f6b">
+<link rel="stylesheet" href="site.css?v=0a7e5945">
 </head><body>
 <header><a class="home-link" href="#home"><b>Networking step by step</b></a>
 <nav aria-label="This lesson"></nav>
@@ -13,7 +13,7 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="band" id="intro"><div class="in"><div>
 <h1>Networking step by step</h1>
-<p class="lead">This course explains how computer networks work, in plain language. You learn how data travels from your laptop to a website and back, how devices find each other, and how connections stay reliable and safe. It is made for beginners, with animations, exercises and short quizzes in every lesson.</p>
+<p class="lead">You can only protect a network you understand. This course refreshes the fundamentals behind cybersecurity and the daily work of a sectoral <abbr title="Computer Security Incident Response Team">CSIRT</abbr>: how data travels, how devices find each other, and how connections stay reliable and safe. Every lesson has an animation, an exercise and a short quiz.</p>
 <div id="go-on"></div></div>
 <div class="legend"><h2>Legend</h2><ul>
 <li><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 11h64M0 19h64" stroke="#c98b66"/><path d="M0 15h64" stroke="#f34345" stroke-width="2"/></svg>Open line: lessons you can take now</li>
@@ -50,7 +50,7 @@
 <section class="band" id="check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="quiz"></div>
 <div class="end"><p><b>Remember:</b> going down, layers add information. Going up, the matching layers read it and take it off.</p><a class="go" href="#packets">Next lesson: Packets</a></div>
-<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: on real networks, layers 5 to 7 are often handled together by one app, and layer 2 also adds a small error check at the end.</p>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified: on real networks, layers 5 to 7 are often handled together by one app, and layer 2 also adds a small error check at the end.</p>
 </div></section></main>
 <main id="packets" hidden>
 <section class="band" id="packets-watch" data-t="Watch"><div class="in">
@@ -82,7 +82,7 @@
 <section class="band" id="packets-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="p-quiz"></div>
 <div class="end"><p><b>Remember:</b> big data is cut into packets. The header says where each one goes, and the payload is the data itself.</p><a class="go" href="#ip">Next lesson: IP addresses</a></div>
-<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: the piece number is really added by TCP, which has its own lesson later. Its header sits inside the packet, next to the one with the addresses.</p>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified: the piece number is really added by TCP, which has its own lesson later. Its header sits inside the packet, next to the one with the addresses.</p>
 </div></section></main>
 <main id="ip" hidden>
 <section class="band" id="ip-watch" data-t="Watch"><div class="in">
@@ -122,7 +122,7 @@
 <section class="band" id="ip-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="ip-quiz"></div>
 <div class="end"><p><b>Remember:</b> an IP address tells the network where to deliver a packet. Private ones work inside your home, and public ones work across the internet.</p><a class="go" href="#dns">Next lesson: DNS</a></div>
-<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: some IPv4 addresses are reserved, so slightly fewer can be used. An address also belongs to a network connection rather than a whole device, so a laptop can have one for Wi-Fi and another for its cable.</p>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified: some IPv4 addresses are reserved, so slightly fewer can be used. An address also belongs to a network connection rather than a whole device, so a laptop can have one for Wi-Fi and another for its cable.</p>
 </div></section></main>
 <main id="dns" hidden>
 <section class="band alt" id="dns-who" data-t="Who"><div class="in">
@@ -165,7 +165,7 @@
 <section class="band" id="dns-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="dns-quiz"></div>
 <div class="end"><p><b>Remember:</b> DNS turns names into IP addresses. The resolver does the asking: root knows the endings, .com knows its sites’ DNS servers, and the site’s DNS server knows the address.</p><a class="go" href="#ports">Next lesson: Ports</a></div>
-<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: a busy resolver usually has the root and .com answers saved already, so it can skip those questions. The addresses in this lesson are samples.</p>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified: a busy resolver usually has the root and .com answers saved already, so it can skip those questions. The addresses in this lesson are samples.</p>
 </div></section></main>
 <main id="ports" hidden>
 <section class="band alt" id="ports-what" data-t="What"><div class="in">
@@ -488,7 +488,7 @@
 <section class="band" id="tcp-check" data-t="Quiz"><div class="in"><h2>Quick check</h2><p class="lead">Three questions. A wrong answer tells you why, and you can try again.</p>
 <div class="quiz" id="tcp-quiz"></div>
 <div class="end"><p><b>Remember:</b> TCP says hello first, numbers every piece, waits for “got it”, and sends again what is lost.</p><a class="go" href="#home">Open the course map</a></div>
-<p class="lead" style="font-size:15px;margin-top:28px">Simplified for beginners: TCP really counts bytes, not pieces, and an ACK names the next byte it is waiting for.</p>
+<p class="lead" style="font-size:15px;margin-top:28px">Simplified: TCP really counts bytes, not pieces, and an ACK names the next byte it is waiting for.</p>
 </div></section></main>
 <main id="udp" hidden>
 <section class="band alt" id="udp-what" data-t="What"><div class="in">
