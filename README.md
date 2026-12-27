@@ -52,4 +52,10 @@ To add a lesson, write its section in `index.html` and its script, then give it 
 
 After changing a script or the styles, run `python3 stamp.py`. It puts a new version number behind the file names in `index.html`, so browsers do not keep using old copies.
 
+## Credit
+
+With thanks to AlgoMaster, whose [networking video](https://www.youtube.com/watch?v=qUHyCjOo8Z8) inspired this course. The choice and order of the 20 topics, and some of the examples, come from there.
+
+The texts, drawings, animations, exercises and security notes were made for this course, and nothing from the video itself is included. This is an independent project: AlgoMaster was not involved in it, has not reviewed it and is not responsible for its content. Any mistakes are ours.
+
 © 2026 Lorenc Çala
