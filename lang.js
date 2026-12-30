@@ -5,7 +5,9 @@ const LANG=(()=>{let l='';try{l=localStorage.getItem('net-course-lang')}catch{}
 const WORDS={},MISSING=new Set();
 if(LANG=='sq'){document.documentElement.lang='sq';document.write(`<script src="${document.currentScript.dataset.sq}"><\/script>`)}
 // one text; {0}, {1} … are filled in
-const tr=(s,...v)=>{let w=s;if(LANG=='sq'){if(s in WORDS)w=WORDS[s];else if(/[a-z]{2}/i.test(s)&&!/^(var\(|<svg|#)/.test(s))MISSING.add(s)}return v.length?w.replace(/\{(\d)\}/g,(_,i)=>v[i]):w};
+const tr=(s,...v)=>{let w=s;if(LANG=='sq'){const m=s.trim();if(m in WORDS)w=s.replace(m,()=>WORDS[m]);else if(/[a-z]{2}/i.test(s)&&!/^(var\(|<svg|#)/.test(s))MISSING.add(m)}return v.length?w.replace(/\{(\d)\}/g,(_,i)=>v[i]):w};
+// a name in the middle of an English sentence; in Albanian these stand at the start
+const low=s=>LANG=='sq'?s:s.toLowerCase();
 // every text inside lists and objects
 const trs=x=>typeof x=='string'?tr(x):Array.isArray(x)?x.map(trs):x&&typeof x=='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,trs(v)])):x;
 // the texts written directly in index.html

@@ -7,13 +7,13 @@ const PH=`<rect width="240" height="160" fill="#86c9dc"/><circle cx="196" cy="34
 <path d="M192 116h40l-8 14h-24z" fill="#e8503a"/><path d="M211 78v36h-20zM215 86v28h15z" fill="#fff"/>`;
 const tile=(k,a='',o=80)=>`<svg viewBox="${(k-1)%3*80} ${k>3?80:0} ${o} ${o}" ${a}>${PH}</svg>`;
 const vid=a=>`<svg viewBox="0 0 80 80" ${a}><rect width="80" height="80" fill="#fbd3e7"/><path d="M28 20v40l32-20z" fill="#1b1a1d"/></svg>`;
-const CAP=[['On the web server','You ask for a photo','It is stored in one piece. Sent as one big block, it would hold up everyone else on the same line.'],
+const CAP=trs([['On the web server','You ask for a photo','It is stored in one piece. Sent as one big block, it would hold up everyone else on the same line.'],
 ['On the web server','It is cut into pieces','Six here, to keep it simple. A real photo can need thousands.'],
 ['On the web server','Each piece gets a label','The label is the header. It says where the piece comes from and where it must go. The number shows its place in the photo.'],
 ['On the way','They share the line','Packets leave one by one and mix with other traffic. The pink ones are your neighbour’s video. Everyone takes turns.'],
 ['On the way','They can take different paths','Each packet travels on its own. Routers choose the way, and the lines on one route may be slower than on the other.'],
 ['At your laptop','They arrive out of order','Piece 3 overtook piece 2, and piece 5 overtook piece 4. That is normal.'],
-['At your laptop','The photo is whole again','Your laptop uses the numbers to put the pieces in order, and takes the labels off.']];
+['At your laptop','The photo is whole again','Your laptop uses the numbers to put the pieces in order, and takes the labels off.']]);
 const DUR=[0,900,900,3600,2600,3800,1700],ORD=[1,3,2,5,4,6];
 let st={step:0,placed:[],fixed:false,ans:[null,null,null]},G,t=0,raf=0;
 const save=()=>{try{localStorage.setItem('net-course-packets',JSON.stringify(st))}catch{}};
@@ -30,13 +30,13 @@ function draw(force){
           :{a:[.08,.24],b:[.08,.78],r1:[.25,.5],r2:[.49,.5],lo:[.635,.86],hi:[.635,.14],r3:[.78,.5],c:[.91,.24],d:[.91,.78]};
  const seg=(p,q)=>`L${P(lerp(p[0],q[0],.28),p[1])}L${P(lerp(p[0],q[0],.72),q[1])}L${P(...q)}`; // metro-style bends
  const path=(...a)=>'M'+P(...a[0])+a.slice(1).map((q,i)=>seg(a[i],q)).join('');
- const at=q=>P(...n[q]),dev=(f,q,w,name)=>{const [x,y]=at(q);return flat(x-w*k/2+4,y-50*k-3,w*k-8,98*k,'var(--bg)',0)+f(x-w*k/2,y-50*k,k)+`<text class="halo" x="${x}" y="${sm&&(q=='c'||q=='d')?y+50*k+13:y-50*k-(f==server?8:9)}" text-anchor="middle" font-size="${sm?13:15}">${name}</text>`};
+ const at=q=>P(...n[q]),dev=(f,q,w,name)=>{const [x,y]=at(q);return `${flat(x-w*k/2+4,y-50*k-3,w*k-8,98*k,'var(--bg)',0)+f(x-w*k/2,y-50*k,k)}<text class="halo" x="${x}" y="${sm&&(q=='c'||q=='d')?y+50*k+13:y-50*k-(f==server?8:9)}" text-anchor="middle" font-size="${sm?13:15}">${name}</text>`};
  e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const full=(s,m,d)=>path(n[s],n.r1,n.r2,n[m],n.r3,n[d]),lw=sm?4:6;
  e.innerHTML=`<g id="p-net"><g fill="none" stroke="${INK}" stroke-width="${lw}" stroke-linejoin="round">${['ahic','aloc','bhid','blod'].map(q=>`<path id="p-${q}" d="${full(q[0],q.slice(1,3)=='hi'?'hi':'lo',q[3])}"/>`).join('')}</g><g id="p-pk"></g>
  ${['r1','r2','hi','lo','r3'].map(q=>router(...at(q),sm?.7:W<760?.8:1)).join('')}
- <text x="${at('hi')[0]}" y="${at('hi')[1]+(sm?28:38)}" text-anchor="middle" font-size="${sm?13:15}">Router</text>
- ${dev(server,'a',110,'Photo server')}${dev(server,'b',110,'Video server')}${dev(laptop,'c',156,'Your laptop')}${dev(phone,'d',56,W<760?'Neighbour':'Neighbour’s phone')}</g><g id="p-big"></g>`;
+ <text x="${at('hi')[0]}" y="${at('hi')[1]+(sm?28:38)}" text-anchor="middle" font-size="${sm?13:15}">${tr('Router')}</text>
+ ${dev(server,'a',110,tr('Photo server'))}${dev(server,'b',110,tr('Video server'))}${dev(laptop,'c',156,tr('Your laptop'))}${dev(phone,'d',56,W<760?tr('Neighbour'):tr('Neighbour’s phone'))}</g><g id="p-big"></g>`;
  const len=document.createElementNS('http://www.w3.org/2000/svg','path');len.setAttribute('d',path(n.a,n.r1,n.r2));
  const S3=len.getTotalLength();
  PK.forEach(p=>{p.path=$(`p-${p.k?'a':'b'}${p.low?'lo':'hi'}${p.k?'c':'d'}`);p.T=p.path.getTotalLength();
@@ -80,28 +80,28 @@ const pl=player('p-',6,()=>st.step,s=>CAP[s],go);
 
 // ---------- inside a packet, taking turns ----------
 $('p-tile').innerHTML=tile(3);
-const lane=a=>[...a].map((c,k)=>`<i class="${c=='M'?'m':''}"><small>${k+1}</small>${c=='M'?'Msg':'Photo'}</i>`).join('');
+const lane=a=>[...a].map((c,k)=>`<i class="${c=='M'?'m':''}"><small>${k+1}</small>${c=='M'?tr('Msg'):tr('Photo')}</i>`).join('');
 $('p-l1').innerHTML=lane('PPPPPPMM');$('p-l2').innerHTML=lane('PMPMPPPP');
 
 // ---------- practice: pick your packets, then ask for the missing one ----------
 const ME='192.168.1.10',IN=[[4,ME],[0,'192.168.1.12'],[1,ME],[6,ME],[0,'192.168.1.11'],[3,ME],[2,ME],[0,'192.168.1.12']];
-const FIX=[['Ask for the whole photo again','That works, but it wastes time. Five of the six pieces are already here.'],['Ask for piece 5 again','Correct. Only the missing piece is sent again, and the photo is complete.'],['Show the pieces that arrived','Then the photo would have a hole in it. The missing piece can be sent again.']];
+const FIX=trs([['Ask for the whole photo again','That works, but it wastes time. Five of the six pieces are already here.'],['Ask for piece 5 again','Correct. Only the missing piece is sent again, and the photo is complete.'],['Show the pieces that arrived','Then the photo would have a hole in it. The missing piece can be sent again.']]);
 function game(msg){const n=st.placed.length,all=n==5;
  $('p-in').style.display=all?'none':'';
- $('p-in').innerHTML=IN.map(([k,to],i)=>`<button data-i="${i}" class="${st.placed.includes(k)?'used':''}"><span>To<br><b>${to}</b><br>Piece ${k||[0,7,0,0,2,0,0,8][i]}</span>${k?tile(k,'preserveAspectRatio="xMidYMid slice"'):vid('preserveAspectRatio="xMidYMid slice"')}</button>`).join('');
+ $('p-in').innerHTML=IN.map(([k,to],i)=>`<button data-i="${i}" class="${st.placed.includes(k)?'used':''}"><span>${tr('To')}<br><b>${to}</b><br>${tr('Piece {0}',k||[0,7,0,0,2,0,0,8][i])}</span>${k?tile(k,'preserveAspectRatio="xMidYMid slice"'):vid('preserveAspectRatio="xMidYMid slice"')}</button>`).join('');
  $('p-board').className='board'+(st.fixed?' full':'');
  $('p-board').innerHTML=[1,2,3,4,5,6].map(k=>`<div>${st.placed.includes(k)||k==5&&st.fixed?tile(k):k}</div>`).join('');
  $('p-ask').innerHTML=all&&!st.fixed?FIX.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join(''):'';
- $('p-hint').textContent=msg||(st.fixed?FIX[1][1]:all?'All your packets are in place, but piece 5 never arrived. What should the laptop do?':n?`${n} placed. The order you pick them does not matter, because the number shows where each one goes.`:'Look at the “To” line on each packet.')}
+ $('p-hint').textContent=msg||(st.fixed?FIX[1][1]:all?tr('All your packets are in place, but piece 5 never arrived. What should the laptop do?'):n?tr('{0} placed. The order you pick them does not matter, because the number shows where each one goes.',n):tr('Look at the “To” line on each packet.'))}
 $('p-in').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [k,to]=IN[b.dataset.i];
  if(k){st.placed.push(k);save();game();($('p-ask').querySelector('button')||$('p-in').querySelector('button:not(.used)')).focus({preventScroll:true})}
- else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('p-hint').textContent=`That one is for ${to}, not for you. Your address ends in 10.`}};
+ else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('p-hint').textContent=tr('That one is for {0}, not for you. Your address ends in 10.',to)}};
 $('p-ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i==1){st.fixed=true;save();game();$('p-again').focus({preventScroll:true})}else $('p-hint').textContent=FIX[i][1]};
 $('p-again').onclick=()=>{st.placed=[];st.fixed=false;save();game()};
 
-const Q=[{q:'Which part of a packet tells the network where to deliver it?',o:[['The payload','That is the data itself, like the page inside the envelope.'],['The piece number','That helps your laptop sort the pieces once they arrive.'],['The addresses in the header','Yes. The header is the outside of the envelope.']],a:2},
+const Q=trs([{q:'Which part of a packet tells the network where to deliver it?',o:[['The payload','That is the data itself, like the page inside the envelope.'],['The piece number','That helps your laptop sort the pieces once they arrive.'],['The addresses in the header','Yes. The header is the outside of the envelope.']],a:2},
 {q:'Pieces arrive in the order 1, 3, 2. What happens?',o:[['The laptop sorts them by number','Yes. Arriving out of order is normal.'],['The photo is broken','No. Every piece is there, and each one has a number.'],['The server sends everything again','There is no need. Nothing is missing.']],a:0},
-{q:'How can your photo and a neighbour’s video share one line?',o:[['The video waits until the photo is done','That is what would happen without packets.'],['Their packets take turns','Yes. Small pieces from many people are mixed on the same line.'],['Each one gets its own cable','Not on a shared line. That would need far too many cables.']],a:1}];
+{q:'How can your photo and a neighbour’s video share one line?',o:[['The video waits until the photo is done','That is what would happen without packets.'],['Their packets take turns','Yes. Small pieces from many people are mixed on the same line.'],['Each one gets its own cable','Not on a shared line. That would need far too many cables.']],a:1}]);
 makeQuiz($('p-quiz'),Q,st,save);
 lessons.packets={stop:pl.stop,done:()=>st.fixed&&st.ans.every((a,i)=>a===Q[i].a)};
 pl.say();pl.stop();game();
