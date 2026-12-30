@@ -26,14 +26,15 @@ function draw(){
  const L=sm?[50,ground+74]:[W*.15,ly],H=sm?L[1]+74:Math.max(ground+14,ly+50*k+58);
  const T=(x,y,s,z=f,a='start',w='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" ${w}>${s}</text>`,pill=(id,x,y,w,s,c,h=sm?22:26)=>`<g id="${id}">${flat(x-w/2,y,w,h,c,13)}${T(x,y+h/2+5,s,sm?13:15,'middle')}</g>`;
  e.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const ix=rx+2*cs+(sm?16:24),room=(i,c,icon,name,x=rx)=>`${flat(x,fy(i)-rh/2,rx+rw-x,rh,c,9,`id="ports-r${i}" stroke="${INK}" stroke-width="0"`)}<g transform="translate(${ix} ${fy(i)}) scale(${sm?.72:mid?.85:1})">${icon}</g>${name}`;
+ const ix=rx+2*cs+(sm?16:24),ox=LANG=='sq'&&!sm?bx+46:ix,room=(i,c,icon,name,x=rx,ix2=ix)=>`${flat(x,fy(i)-rh/2,rx+rw-x,rh,c,9,`id="ports-r${i}" stroke="${INK}" stroke-width="0"`)}<g transform="translate(${ix2} ${fy(i)}) scale(${sm?.72:mid?.85:1})">${icon}</g>${name}`;
  e.innerHTML=`${flat(bx,top,bw,5*fl+8,'#fff',12,`stroke="${INK}" stroke-width="4"`)}
  <path d="M${L[0]} ${L[1]}${sm?`L${sx} ${ground}V${ly}`:`H${sx}`}V${fy(0)}" fill="none" stroke="${INK}" stroke-width="${sm?4:6}" stroke-linejoin="round"/>${RM.map((r,i)=>`<path d="M${sx} ${fy(i)}H${rx+9}" stroke="${INK}" stroke-width="${sm?4:6}"/>`).join('')}
  ${T(bx+6,top-14,tr('One server'),sm?15:18)}${pill('ports-ip',bx+bw-(sm?56:68),top-(sm?31:36),sm?104:124,IP,'var(--l3)')}
- ${RM.map((r,i)=>room(i,r[3],r[2],`${T(ix+(sm?22:32),fy(i)+6,r[0])}<g class="pl">${flat(rx+rw-(sm?54:74),fy(i)-(sm?12:15),sm?48:64,sm?24:30,INK,7)}${T(rx+rw-(sm?30:42),fy(i)+(sm?5:6),':'+r[1],sm?14:17,'middle','style="fill:#fff"')}</g>`)).join('')}
- ${room(4,'var(--bg)',desk,T(ix+(sm?22:32),ly-(sm?2:4),sm?tr('Operating system'):tr('Operating system'),sm?13:f)+T(ix+(sm?22:32),ly+(sm?14:17),'',sm?13:15,'start','id="ports-os" style="font-weight:600"'),bx+10)}
- ${flat(L[0]-70*k,L[1]-50*k,140*k,96*k,'var(--bg)',0)}${laptop(L[0]-78*k,L[1]-50*k,k)}${T(Math.max(L[0],48),L[1]+50*k+(sm?14:17),tr('Your laptop'),sm?13:16,'middle')}${pill('ports-me',Math.max(L[0],sm?70:80),L[1]+50*k+(sm?20:25),sm?134:152,tr('Browser: port 51000'),'#fff')}
+ ${RM.map((r,i)=>room(i,r[3],r[2],`${T(ix+(sm?22:32),fy(i)+6,r[0],LANG=='sq'&&mid&&!sm?14:f,'start','class="rn"')}<g class="pl">${flat(rx+rw-(sm?54:74),fy(i)-(sm?12:15),sm?48:64,sm?24:30,INK,7)}${T(rx+rw-(sm?30:42),fy(i)+(sm?5:6),':'+r[1],sm?14:17,'middle','style="fill:#fff"')}</g>`)).join('')}
+ ${room(4,'var(--bg)',desk,T(ox+(sm?22:32),ly-(sm?2:4),sm?tr('Operating system'):tr('Operating system'),sm?13:f)+T(ox+(sm?22:32),ly+(sm?14:17),'',sm?13:15,'start','id="ports-os" style="font-weight:600"'),bx+10,ox)}
+ ${flat(L[0]-70*k,L[1]-50*k,140*k,96*k,'var(--bg)',0)}${laptop(L[0]-78*k,L[1]-50*k,k)}${T(Math.max(L[0],48),L[1]+50*k+(sm?14:17),tr('Your laptop'),sm?13:16,'middle')}${pill('ports-me',Math.max(L[0],LANG=='sq'?(sm?84:92):sm?70:80),L[1]+50*k+(sm?20:25),LANG=='sq'?(sm?160:178):sm?134:152,tr('Browser: port 51000'),'#fff')}
  ${[0,1,2].map(i=>`<g class="ck"><rect y="-15" height="30" rx="8" stroke="${INK}" stroke-width="3"/><text y="6" font-size="16" text-anchor="middle"></text></g>`).join('')}`;
+ e.querySelectorAll('.rn').forEach(x=>twoLines(x,rx+rw-(sm?54:74)-6-ix-(sm?22:32)));
  const S=sm?[W-90,L[1]]:[Math.max(90,L[0]),L[1]-50*k-24],E=sm?[84,ground+20]:[bx-(mid?26:34),ly];
  const inn=i=>[...(sm?[[sx,ground+16]]:[]),[sx,ly],[sx,fy(i)],[rx+cs,fy(i)]];
  G={W,sc:sm?.82:1,S,E,inn,out:sm?[S,E]:[S,L,E],ck:[...e.querySelectorAll('.ck')],pl:[...e.querySelectorAll('.pl')]};

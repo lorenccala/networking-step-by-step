@@ -38,7 +38,7 @@ function render(){
  const g=$('vpn-pk');g.style.display=p?'':'none';if(p){g.setAttribute('transform',`translate(${p[0]} ${p[1]}) scale(${G.sc})`);g.innerHTML=wrap?boxed:letter}
  const grow=s==2?ez(u):1;$('vpn-tube').style.display=on?'':'none';G.tube.forEach(q=>q.setAttribute('d',`M${G.l0} ${G.y}H${G.l0+(G.v0-G.l0)*grow+.1}`));
  $('vpn-direct').style.opacity=on?.18:1;$('vpn-srv').style.opacity=on?1:.3;$('vpn-main').style.opacity=on?1:.18;$('vpn-zone').style.display=work?'':'none';
- $('vpn-land').textContent=work?tr('The company'):tr('The internet');$('vpn-goal').textContent=work?(G.sm?tr('Files'):tr('Company files')):tr('Website');$('vpn-ip').textContent=work?'172.16.4.20':'203.0.113.10';$('vpn-ipb').setAttribute('fill',work?'var(--l4)':'var(--l3)');
+ $('vpn-land').textContent=work?tr('The company'):tr('The internet');$('vpn-goal').textContent=work?(G.sm||LANG=='sq'&&G.W<700?tr('Files'):tr('Company files')):tr('Website');$('vpn-ip').textContent=work?'172.16.4.20':'203.0.113.10';$('vpn-ipb').setAttribute('fill',work?'var(--l4)':'var(--l3)');
  const a=s==0?0:s==1?u>.3?1:0:s==2?u>.9?2:0:s==3?u>.5?3:2:3,w=s==1&&u>.95?1:s==4&&u>.95?2:s==5?u>.95?3:4:0,key=a+''+w+work;if(key!=shown){shown=key;tell(a,w,work)}}
 const row=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`,none=`<div class="one"><b>${tr('Nothing yet')}</b></div>`;
 const tell=(a,w,work)=>{$('vpn-a').className='msg'+(a==1?' bad':a>1?' vio':'');$('vpn-a').innerHTML=`<h3>${tr('The café sees')}</h3>${a==0?none:a==1?row(tr('Goes to'),'example.com')+row(tr('Content'),tr('Locked by HTTPS')):a==2?row(tr('Goes to'),VPNIP)+row(tr('Content'),tr('Encrypted')):row(tr('Goes to'),VPNIP)+row(tr('Content'),tr('Encrypted'))+row(tr('Website'),tr('No idea'))}`;

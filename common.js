@@ -62,7 +62,7 @@ function start(){
  const halt=()=>Object.values(lessons).forEach(l=>l.stop());
  // in every lesson: where it sits on the road, and what comes next
  BUILT.forEach((l,i)=>{const m=$(l.id),n=BUILT[i+1],b=m.querySelector('.end').lastElementChild;
-  m.querySelector('h1').insertAdjacentHTML('beforebegin',`<p class="crumb"><b>${tr('Lesson {0} of {1}',l.no,PATH.length)}</b></p>`+(LANG=='sq'&&!SQ_READY.includes(l.id)?'<p class="note-sq">Ky mësim është ende vetëm në anglisht.</p>':''));
+  m.querySelector('h1').insertAdjacentHTML('beforebegin',`<p class="crumb"><b>${tr('Lesson {0} of {1}',l.no,PATH.length)}</b></p>`);
   b.outerHTML=n?`<a class="go" href="#${n.id}">${tr('Next: lesson {0}, {1}',n.no,n.name)}</a>`:`<a class="go" href="#final">${tr('Take the final challenge')}</a>`});
  atlas.build();startLang();
  // The page opens on the map. Coming back from a lesson, the map opens at that lesson's stop.

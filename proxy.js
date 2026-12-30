@@ -83,7 +83,7 @@ $('proxy-opt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const
  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('proxy-hint').textContent=j[3]}};
 $('proxy-again').onclick=()=>{st.n=0;save();game()};
 
-const Q=trs([{q:'You use a forward proxy. Which address does the website see?',o:[['The private address of your laptop','That one stays inside the company.'],['The address of the forward proxy','Yes. The proxy asks with its own address.'],['No address','Then the website could not answer.']],a:1},
+const Q=trs([{q:'You use a forward proxy. Which address does the website see?',o:[['The private address of your laptop','That one stays inside the company.'],['The address of the forward proxy','Yes. The proxy asks with its own address.'],['No address¦quiz','Then the website could not answer.']],a:1},
 {q:'Where does a reverse proxy stand?',o:[['In front of the servers','Yes. It is the front door of a website.'],['In front of the employees','That is the forward proxy.'],['Inside every laptop','A proxy stands between the two sides.']],a:0},
 {q:'Why can a reverse proxy answer faster than the server?',o:[['It has a better cable','The cable is not the reason.'],['It skips the security checks','It does not have to skip anything.'],['It may still have a copy of the answer','Yes. That is the cache.']],a:2}]);
 makeQuiz($('proxy-quiz'),Q,st,save);

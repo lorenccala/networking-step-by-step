@@ -37,6 +37,7 @@ function draw(force){
  ${['r1','r2','hi','lo','r3'].map(q=>router(...at(q),sm?.7:W<760?.8:1)).join('')}
  <text x="${at('hi')[0]}" y="${at('hi')[1]+(sm?28:38)}" text-anchor="middle" font-size="${sm?13:15}">${tr('Router')}</text>
  ${dev(server,'a',110,tr('Photo server'))}${dev(server,'b',110,tr('Video server'))}${dev(laptop,'c',156,tr('Your laptop'))}${dev(phone,'d',56,W<760?tr('Neighbour'):tr('Neighbour’s phone'))}</g><g id="p-big"></g>`;
+ e.querySelectorAll('.halo').forEach(x=>twoLines(x,2*Math.min(+x.getAttribute('x'),W-x.getAttribute('x'))-4,1.1));
  const len=document.createElementNS('http://www.w3.org/2000/svg','path');len.setAttribute('d',path(n.a,n.r1,n.r2));
  const S3=len.getTotalLength();
  PK.forEach(p=>{p.path=$(`p-${p.k?'a':'b'}${p.low?'lo':'hi'}${p.k?'c':'d'}`);p.T=p.path.getTotalLength();

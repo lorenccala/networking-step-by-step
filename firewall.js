@@ -1,5 +1,5 @@
 { // Lesson 17: firewalls. Packets come to a gate in a wall; the rules under the picture are checked from top to bottom. Drawn from one number, t = 0..5.
-const HOME='198.51.100.7',BAD='192.0.2.66',RULES=trs([['Answers to questions from inside','Allow'],['Port 443, from anyone','Allow'],[tr('Port 22, only from {0}',HOME),'Allow'],['Everything else','Block']]);
+const HOME='198.51.100.7',BAD='192.0.2.66',RULES=trs([['Answers to questions from inside','Allow'],['Port 443, from anyone','Allow'],[tr('Port 22, only from {0}',HOME),'Allow'],['Everything else¦rule','Block']]);
 const CAP=trs([['The gate','One gate, one list of rules','A firewall stands between the internet and the company. It looks at every packet and reads its rules from top to bottom.'],
 ['A visitor','To port 443: come in','The visitor wants to open the website. Rule 1 does not fit, rule 2 does. The packet may pass.'],
 ['A stranger','To port 22: stopped','Port 22 is for remote login. The stranger’s address does not fit rule 3, so the last rule decides: block.'],
@@ -31,8 +31,8 @@ function draw(){
 // the packet card; p.x is its centre
 function card(p,s,c){const g=G.ck;g.style.display=p?'':'none';if(!p)return;const w=s.length*(G.sm?7.4:8.8)+(G.sm?18:26);g.setAttribute('transform',`translate(${p.x} ${G.y})`);const r=g.firstChild;r.setAttribute('x',-w/2);r.setAttribute('width',w);r.style.fill=c;g.lastChild.textContent=s}
 function render(){
- const s=t==0?0:Math.max(1,Math.ceil(t)),u=t==0?0:t-s+1,p=PK[s].map((x,i)=>i==2&&G.sm?x.replace(/^(To|Te) /,''):x),hit=p[3],block=hit==3,w=p[2].length*(G.sm?7.4:8.8)+(G.sm?18:26),x0=G.a+w/2,x1=G.b-w/2,stop=G.wx-G.ww/2-w/2-(G.sm?6:10);
- $('firewall-who').textContent=p[0];$('firewall-ip').textContent=p[1];card(null);let row=-1,done=false,shut=false;
+ const s=t==0?0:Math.max(1,Math.ceil(t)),u=t==0?0:t-s+1,p=PK[s].map((x,i)=>i==2&&G.sm?x.replace(/^(To|Për) /,''):x),hit=p[3],block=hit==3,w=p[2].length*(G.sm?7.4:8.8)+(G.sm?18:26),x0=G.a+w/2,x1=G.b-w/2,stop=G.wx-G.ww/2-w/2-(G.sm?6:10);
+ $('firewall-who').textContent=G.sm&&s==5?tr('Update server¦short'):p[0];$('firewall-ip').textContent=p[1];card(null);let row=-1,done=false,shut=false;
  const mv=(from,to,a,b)=>({x:from+(to-from)*part(u,a,b)});
  if(s>0&&s<5){
   if(u<.3)card(mv(x0,stop,0,.28),p[2],'#fff');
