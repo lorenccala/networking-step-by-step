@@ -8,6 +8,8 @@ The course opens on a map: one line through all 20 topics, with layers to switch
 
 Each lesson has a short explanation with an everyday comparison, a step-by-step animation, a hands-on exercise, a note on why the topic matters for security, and a quick quiz. It works on computers, tablets and phones.
 
+The course is in English and Albanian (shqip). It opens in the language of the visitor's browser, and the EN | SQ button switches at any time. Technical terms stay in English in both.
+
 ## Lessons
 
 | | Lesson | Status |
@@ -47,8 +49,10 @@ Or download the repository and open `index.html` in a browser. There is nothing 
 - `map.js`: the home page map
 - One script per lesson: `osi.js`, `packets.js`, `ip.js`, `router.js`, `dns.js`, `ports.js`, `nat.js`, `subnet.js`, `dhcp.js`, `mac.js`, `arp.js`, `switch.js`, `tcp.js`, `udp.js`, `http.js`, `tls.js`, `firewall.js`, `vpn.js`, `proxy.js`, `balance.js`
 - `final.js`: the final challenge at the end of the map
+- `lang.js`: the language switch
+- `sq.js`: the Albanian texts, each one next to its English text
 
-To add a lesson, write its section in `index.html` and its script, then give it an id in the `PATH` list in `common.js`.
+To add a lesson, write its section in `index.html` and its script, then give it an id in the `PATH` list in `common.js`. After changing an English text, change its line in `sq.js` too, or the Albanian version shows it in English.
 
 After changing a script or the styles, run `python3 stamp.py`. It puts a new version number behind the file names in `index.html`, so browsers do not keep using old copies.
 
