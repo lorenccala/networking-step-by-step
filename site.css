@@ -325,7 +325,7 @@ footer{font-size:15px;color:var(--soft);border-top:1px solid var(--line)}footer 
 #lang{flex:none;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}#lang button{border:0;border-radius:0;min-height:42px;min-width:44px;padding:0 10px;background:none;color:inherit;font-size:15px}#lang [aria-pressed=true]{background:var(--ink);color:var(--bg2);font-weight:700}
 .on-map #lang{margin-left:auto;border-color:#4b4a48;border-radius:3px}.on-map #lang button{color:#eadfce}.on-map #lang [aria-pressed=true]{background:#eadfce;color:#11171b}
 @media(max-width:640px){body:not(.on-map) #lang{border:0}body:not(.on-map) #lang button{border:1px solid var(--line);border-radius:10px}body:not(.on-map) #lang [aria-pressed=true]{display:none}}
-/* Albanian words are longer: the four TLS steps stand two by two on narrow pictures */
-@media(max-width:1180px){html[lang=sq] .hs.four4{grid-template-columns:1fr 1fr}}
+/* The four TLS steps stand two by two on narrow pictures. Albanian words are longer and need a bit more room */
+@media(max-width:1180px){.hs.four4{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){html[lang=sq] .hs.four4 li{column-gap:5px;padding:7px 5px;font-size:14px}html[lang=sq] .ctl{gap:6px}html[lang=sq] .ctl button{padding-left:8px;padding-right:8px}}
 html[lang=sq] .rules>div{grid-template-columns:24px minmax(0,1fr) 62px}html[lang=sq] #tls-opt button{text-align:center;justify-content:center}

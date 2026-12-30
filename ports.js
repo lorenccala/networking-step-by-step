@@ -26,7 +26,7 @@ function draw(){
  const L=sm?[50,ground+74]:[W*.15,ly],H=sm?L[1]+74:Math.max(ground+14,ly+50*k+58);
  const T=(x,y,s,z=f,a='start',w='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" ${w}>${s}</text>`,pill=(id,x,y,w,s,c,h=sm?22:26)=>`<g id="${id}">${flat(x-w/2,y,w,h,c,13)}${T(x,y+h/2+5,s,sm?13:15,'middle')}</g>`;
  e.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const ix=rx+2*cs+(sm?16:24),ox=LANG=='sq'&&!sm?bx+46:ix,room=(i,c,icon,name,x=rx,ix2=ix)=>`${flat(x,fy(i)-rh/2,rx+rw-x,rh,c,9,`id="ports-r${i}" stroke="${INK}" stroke-width="0"`)}<g transform="translate(${ix2} ${fy(i)}) scale(${sm?.72:mid?.85:1})">${icon}</g>${name}`;
+ const ix=rx+2*cs+(sm?16:24),ox=sm?ix:bx+46,room=(i,c,icon,name,x=rx,ix2=ix)=>`${flat(x,fy(i)-rh/2,rx+rw-x,rh,c,9,`id="ports-r${i}" stroke="${INK}" stroke-width="0"`)}<g transform="translate(${ix2} ${fy(i)}) scale(${sm?.72:mid?.85:1})">${icon}</g>${name}`;
  e.innerHTML=`${flat(bx,top,bw,5*fl+8,'#fff',12,`stroke="${INK}" stroke-width="4"`)}
  <path d="M${L[0]} ${L[1]}${sm?`L${sx} ${ground}V${ly}`:`H${sx}`}V${fy(0)}" fill="none" stroke="${INK}" stroke-width="${sm?4:6}" stroke-linejoin="round"/>${RM.map((r,i)=>`<path d="M${sx} ${fy(i)}H${rx+9}" stroke="${INK}" stroke-width="${sm?4:6}"/>`).join('')}
  ${T(bx+6,top-14,tr('One server'),sm?15:18)}${pill('ports-ip',bx+bw-(sm?56:68),top-(sm?31:36),sm?104:124,IP,'var(--l3)')}
